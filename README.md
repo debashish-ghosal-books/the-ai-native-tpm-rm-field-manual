@@ -1,6 +1,6 @@
 # The AI-Native Technical Program Manager's Field Manual
 
-*Program and Release Management in the PMO When Teams Build with AI and Ship AI Features*
+*Program and Release Management in the PMO When Teams Build with AI and Ship Products*
 
 <img src="cover.jpg" alt="Cover of The AI-Native Technical Program Manager's Field Manual" width="200" align="right">
 
