@@ -6,7 +6,7 @@
 
 <img src="cover.jpg" alt="Cover of The AI-Native Technical Program Manager's Field Manual" width="200" align="right">
 
-Companion repository for the book by Debashish Ghosal. This repository is for the files a reader can put to work: the checklists, templates, worksheets, and policy tables from the book's Appendices A to M, and the list of sdlc-squad skills to load for each play from Appendix N. The files cite the book's plays by number, such as Play 2.1. The chapters aren't here.
+Companion repository for the book by Debashish Ghosal. This repository is for the files a reader can put to work: a prompt and a checklist for every play, and the checklists, templates, worksheets, and policy tables from the book's Appendices A to O. The files cite the book's plays by number, such as Play 2.1. The chapters aren't here.
 
 ## About the Book
 
@@ -14,20 +14,27 @@ Not yet published.
 
 The book is for the people who take work across teams and out to customers: technical program managers, program and project managers, release managers, release engineers, and the platform leads who run the build and deploy pipeline, along with the managers and directors who lead them. Engineering teams now write code much faster with AI assistants and agents, but programs still wait on unsigned specs, interface changes between teams, release trains, reviews, and app stores. The book covers both ends of delivery, before the build and after it, including the release of AI features themselves: prompts, models, evaluations, and the day a provider retires a model.
 
-It has 160 numbered plays in 17 chapters, each written as What, Why, and How, and the plays say what people do and what agents do. Scripts cover the hard conversations, and each chapter closes with a field card: what to start and stop, and a four-week rollout. Where a play meets the engineering side of a handoff, it points to the matching play in *The AI-Native Engineering Manager's Field Manual*.
+It has 160 numbered plays in 17 chapters, each written as What, Why, and How with numbered steps and a worked example, and the plays say what people do and what agents do. Scripts cover the hard conversations, and each chapter closes with a field card: what to start and stop, and a four-week rollout. Where a play meets the engineering side of a handoff, it points to the matching play in *The AI-Native Engineering Manager's Field Manual*.
 
 <br clear="right">
+
+## Use a Play in Three Steps
+
+1. **Find it.** Look up the play's number, or the job in front of you, in [Prompts and Checklists, by Play](plays/README.md).
+2. **Run the prompt.** Paste it into the AI tool your company approves, with your own exports where it says [paste]. Take out secrets and personal data first.
+3. **Check what comes back.** Go through the play's checklist before anyone acts on the result. Under the play's title, the links after "Use with" open the template it needs.
 
 ## What's in This Repository
 
 | Folder | What it holds | From the book |
 |---|---|---|
-| [`program/`](program/) | The spec readiness checklist, the dependency contract template, the decision-rights table, the CI and AI cost worksheet, and the steering committee and weekly brief templates | Appendices A, B, E, G, and K |
+| [`plays/`](plays/) | A prompt and a checklist for each of the 160 plays, in one file per chapter | The [P] and [C] markers |
+| [`program/`](program/) | The spec readiness checklist with a business case form, the dependency contract template, the decision-rights table, the CI and AI cost worksheet, and the steering committee and weekly brief templates | Appendices A, B, E, G, and K |
 | [`release/`](release/) | The go/no-go scorecard by risk tier, the staged rollout and rollback runbook, the AI release checklist, and the client release, store submission, and hotfix checklist | Appendices C, H, I, and J |
 | [`policy/`](policy/) | The privacy, security, and AI compliance intake matrix, and the merge-time and supply-chain policy pack | Appendices D and F |
-| [`people/`](people/) | The ladder, competency matrix, and interview exercises for program and release roles | Appendix L |
-| [`rollout/`](rollout/) | The 90-day rollout checklist | Appendix M |
-| [`ai-setups/`](ai-setups/) | The sdlc-squad skill to load in your AI harness for each play, with what to paste in and what to check | Appendix N |
+| [`people/`](people/) | The ladder, competency matrix, and interview exercises, and the official outlines for project, program, and release work matched to the plays | Appendices L and O |
+| [`rollout/`](rollout/) | The 90-day plan for one program | Appendix M |
+| [`ai-setups/`](ai-setups/) | The sdlc-squad skill to load in your AI harness for a play, with what to paste in and what to check | Appendix N, and its long version |
 
 ## About the Author
 
@@ -41,4 +48,4 @@ Debashish Ghosal is a product leader, technologist and technical author with mor
 
 ## License and Copyright
 
-Copyright © 2026 Debashish Ghosal. All rights reserved. You may copy and adapt the checklists, templates, and worksheets in this repository for use inside your own organization. Don't republish or sell them. The full terms are in [LICENSE](LICENSE).
+Copyright © 2026 Debashish Ghosal. All rights reserved. You may copy and adapt the prompts, checklists, templates, and worksheets in this repository for use inside your own organization. Don't republish or sell them. The full terms are in [LICENSE](LICENSE).

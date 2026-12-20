@@ -2,38 +2,42 @@
 
 From *The AI-Native Technical Program Manager's Field Manual*, Appendix C.
 
-Use this scorecard for every release candidate. The pipeline collects the evidence, an agent drafts the recommendation from it, and a named person ratifies the decision. Set the tiers and their required items once with the release team, and store each decision with its bundle for audit (Play 12.9). See Chapter 7.
+Use this scorecard for every release candidate. The pipeline collects the evidence, an agent drafts the recommendation from it, and a named person ratifies the decision. Set the tiers and their required items once with the release team, and store each decision with its bundle for audit (Play 10.2). See Chapter 11.
 
-## Risk Tiers (Play 7.7)
+## Risk Tiers (Play 11.11)
 
-| Tier | What puts a change in it | Approvers | Rollout steps (Play 8.1) |
+| Tier | What puts a change in it | Approvers | Rollout steps (Play 12.1) |
 |---|---|---|---|
-| Top | Payment, identity, personal data, core flows, and any change to an AI feature customers use, including its prompts, model, or retrieval data | | |
-| [Middle] | [reach and reversibility] | | |
-| [Lower] | [reach and reversibility] | | |
+| Top | Payment, identity, personal data, or core flows. A new AI feature, a new model, a new source of retrieval data, and any change to an AI feature that takes actions or answers on money, health, or legal rights | The release manager or the tier's named owner, on the evidence bundle | Internal users, an opted-in group, then wider stages, with the full watch time at each |
+| Middle | Any other change a customer can see, including prompt and setting edits inside an AI feature's approved purpose | The code owner or the AI feature's owner, plus a second person for a prompt edit | Internal users, one small external stage, then everyone |
+| Lower | Changes no customer can see that a flag or a rollback reverses in minutes, such as a change to an internal tool | One code owner | Straight to everyone, with automatic rollback on |
 
-The pipeline computes the tier from what the change touches, such as file paths, services, and configuration keys. A person may raise a tier, and only the release team may lower one.
+These tiers are a starting point, and the release team adjusts them to what has failed before. The pipeline computes the tier from what the change touches, such as file paths, services, and configuration keys. A person may raise a tier, and only the release team may lower one.
 
-## Evidence Bundle (Plays 7.1, 7.2, 7.3, 7.11, and 9.13)
+## Evidence Bundle (Plays 10.2, 10.3, 10.5, 11.1 to 11.4, 11.6, 11.9, and 11.15)
 
-Mark the tiers that require each item. Any blocking item that's missing or failed means no-go, and a verbal sign-off counts as missing until it's written.
+The tiers below are a starting point. Any blocking item that's missing or failed means no-go, and a verbal sign-off counts as missing until it's written.
 
 | Item | Required in tiers | Blocking? | Result | Source |
 |---|---|---|---|---|
-| Tests and verification results | | | | |
-| Evaluation results against the thresholds for each category, including refusals (Play 9.13) | | | | |
-| Security scans | | | | |
-| Flag states, with both states tested | | | | |
-| Rollback test | | | | |
-| Error budget remaining | | | | |
-| Open incidents on the affected services | | | | |
-| Cost per request against the limit and against the current release (Play 7.2) | | | | |
-| Written sign-offs | | | | |
-| Support guide with known failure types and the escalation path (Play 7.3) | | | | |
-| Marketing and sales claims checked against evaluation results (Play 7.3) | | | | |
-| Legal review of terms and in-product notices for generated content (Play 7.3) | | | | |
-| Customer notice for AI behavior changes, sent before the change reaches them (Play 7.11) | | | | |
-| Standard change type, or change-board review (Play 7.8) | | | | |
+| Tests and verification results | All | Yes | | |
+| Evaluation results against the thresholds for each category, including refusals (Play 11.9) | Every AI change | Yes | | |
+| Security scans | All | Yes | | |
+| Flag states, with both states tested | Top, middle | Yes | | |
+| Rollback test | Top | Yes | | |
+| Error budget remaining | Top, middle | Top only | | |
+| Open incidents on the affected services | Top, middle | The approver decides | | |
+| Cost per request against the limit and against the current release (Play 11.2) | Every AI change | Yes | | |
+| Written sign-offs | Top | Yes | | |
+| Capacity test at twice the expected peak against the model provider's limits, with each dependency failed on purpose (Play 11.4) | New AI features, and any launch that changes the peak | Yes | | |
+| Results per customer group, with counts, and each gap explained (Play 10.3) | AI features that decide or answer about a person | Yes | | |
+| Support guide with known failure types and the escalation path (Play 11.6) | New AI features | Yes | | |
+| Marketing and sales claims checked against evaluation results (Play 11.6) | New AI features and new claims | Yes | | |
+| Legal review of terms and in-product notices for generated content (Play 11.6) | New AI features | Yes | | |
+| Customer notice for AI behavior changes, sent before the change reaches them (Play 11.15) | Every change the contracts or the notice rule cover | Yes | | |
+| Red-team findings, each fixed or formally accepted with an owner (Play 11.3) | New AI features, and new actions for an existing one | Yes | | |
+| Evidence that each regulatory obligation is met, for every market the release reaches (Play 10.5) | Top | Yes | | |
+| Standard change type, or change-board review (Play 11.12) | All | Yes | | |
 
 ## Recommendation and Decision
 
@@ -48,15 +52,15 @@ Mark the tiers that require each item. Any blocking item that's missing or faile
 - **Ratified by:** [name, role] · **Decision:** [go, no-go, or go with conditions] · **Date:** [date]
 - **Bundle stored at:** [location in the audit store]
 
-## Standard Change Types (Play 7.8)
+## Standard Change Types (Play 11.12)
 
 | Type | Tier | Evidence that counts as approval | Approvals | Rollout steps | Approved by the board on |
 |---|---|---|---|---|---|
 | | | | | | |
 
-The pipeline records each standard change with its evidence. The board reviews a sample of standard changes each month and every change outside a standard type, such as a first change to a top-tier system. Agent changes use the same types, with a person's approval (Play 6.8).
+The pipeline records each standard change with its evidence. The board reviews a sample of standard changes each month and every change outside a standard type, such as a first change to a top-tier system. Agent changes use the same types, with a person's approval (Play 3.2).
 
-## First Days After Launch (Play 7.5)
+## First Days After Launch (Play 11.7)
 
 - **Watch period:** [days] · **Launch owner:** [name]
 - **Measures and targets:** tickets per thousand users [target] · error rate [target] · adoption against target [target] · share of AI answers rated bad [target]
@@ -65,9 +69,31 @@ The pipeline records each standard change with its evidence. The board reviews a
 |---|---|---|---|---|
 | | | | | |
 
-Close the watch with a short report to the steering meeting.
+**Exit criteria,** written before launch. The watch ends when all are met, or on the latest end date, when the sponsor decides.
 
-## Retrospective Close-Out (Play 7.4)
+| Exit criterion | Target | Today | Met? |
+|---|---|---|---|
+| Tickets per thousand users | | | |
+| Open severity 1 or 2 problems | 0 | | |
+| Cost per request, five days running | | | |
+| Run team handled an incident or a drill alone | 1 | | |
+| Evaluation set has a named keeper | Yes | | |
+
+**Handover,** signed by the run team:
+
+- [ ] Runbook, dashboards, on-call rota, and known problems
+- [ ] Prompts, AI configuration, and evaluation set, each with a named keeper
+- [ ] Model version, retirement date, provider contact, rate limit, and cost limit
+- [ ] One full week run by them, with the program team only watching
+
+**Closure,** signed by the sponsor:
+
+- [ ] Access removed for the program's people and its agents
+- [ ] Temporary environments and contracts ended, and unspent budget returned
+- [ ] Benefit check dates given to a named owner (Play 7.6)
+- [ ] Lessons turned into checks (Play 11.8), and the audit record complete (Play 10.2)
+
+## Retrospective Close-Out (Play 11.8)
 
 | Finding | Check, gate, or evaluation case that would have caught it | Owner | Date |
 |---|---|---|---|
@@ -77,8 +103,8 @@ A retrospective closes when each finding has a check, a gate, or for an AI failu
 
 ## Prompts
 
-- **Recommendation (Play 7.1):** "Here are the evidence bundle and the required items for tier [tier]. For each required item, say whether it's present and passing, failed, or missing, and cite its source. Recommend GO, NO-GO, or GO WITH CONDITIONS. A missing or failed blocking item means NO-GO, and a verbal sign-off counts as missing."
-- **Ticket groups (Play 7.5):** "Group these support tickets by cause. For each group, give the count and links to three example tickets. Put any ticket you can't place in a group called 'unclear.'"
-- **Release notes (Play 7.10):** "Draft release notes from these merged pull request descriptions, one line for each change a user would notice, each with its link. Don't describe anything that isn't in the descriptions."
+- **Recommendation (Play 11.1):** "Here are the evidence bundle and the required items for tier [tier]. For each required item, say whether it's present and passing, failed, or missing, and cite its source. Recommend GO, NO-GO, or GO WITH CONDITIONS. A missing or failed blocking item means NO-GO, and a verbal sign-off counts as missing."
+- **Ticket groups (Play 11.7):** "Group these support tickets by cause. For each group, give the count and links to three example tickets. Put any ticket you can't place in a group called 'unclear.'"
+- **Release notes (Play 11.14):** "Draft release notes from these merged pull request descriptions, one line for each change a user would notice, each with its link. Don't describe anything that isn't in the descriptions."
 
-Appendix N gives the sdlc-squad skills for the go/no-go checklist and the postmortem (Plays 7.1, 7.4, and 7.8).
+[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for the go/no-go checklist and the postmortem (Plays 11.1, 11.8, and 11.12).

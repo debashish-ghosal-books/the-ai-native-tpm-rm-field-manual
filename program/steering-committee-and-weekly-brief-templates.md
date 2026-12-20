@@ -2,9 +2,9 @@
 
 From *The AI-Native Technical Program Manager's Field Manual*, Appendix K.
 
-Use these templates for the weekly brief, the steering meeting, the handoff between sites, the war room, the executive readout, and the board report. An AI session drafts each one from the exports, and a person checks it against the source before it goes out. Every number comes from a tracker query or a spreadsheet, and the model writes only the commentary. See Chapters 5 and 14.
+Use these templates for the weekly brief, the steering meeting, the handoff between sites, the war room, the executive readout, and the board report. An AI session drafts each one from the exports, and a person checks it against the source before it goes out. Every number comes from a tracker query or a spreadsheet, and the model writes only the commentary. See Chapters 2 and 17.
 
-## Part 1: Weekly Brief (Plays 1.1, 5.1, 5.2, and 5.9)
+## Part 1: Weekly Brief (Plays 2.1, 2.2, and 2.10)
 
 **Program:** [name] · **Week ending:** [date] · **Owner:** [name] · **Checked by:** [name] · **Rating:** [no greener than the reddest item on the critical path]
 
@@ -26,21 +26,29 @@ Use these templates for the weekly brief, the steering meeting, the handoff betw
 |---|---|---|---|---|
 | | | | | |
 
-**4. Leading signals** (Play 5.3): scope added since the start, review queue age, tickets reopened, rework on agent changes, slack used on dependencies, and evaluation scores against threshold for AI work.
+**4. Leading signals** (Play 6.4)
+
+| Signal | Alert at (starting points) | Today | Owner's reply: expected, watching, or a risk |
+|---|---|---|---|
+| Scope growth | 10% over the baseline | | |
+| Review queue age | Twice its eight-week median | | |
+| Rework within 14 days | Twice its eight-week share | | |
+| Float used on critical and near-critical work | Any loss of three days or more | | |
+| Evaluation trend for AI work | Two weeks in a row below the pass mark | | |
 
 **5. Open unknowns:** every `[CONFIRM]` item, verbatim, blocking first.
 
 **Rating definitions,** given to the session before the data: green is on track against the baseline. Yellow is a named risk with an open mitigation and a named mitigation owner. Red is a missed milestone or no credible path, and a risk with no mitigation owner counts as red.
 
-## Part 2: Check Before Sending (Plays 5.1 and 5.2)
+## Part 2: Check Before Sending (Play 2.2)
 
 - [ ] Every item in the export has a row, counted by type against the export, and any missing ID was looked up.
-- [ ] Every red and yellow item, every item on the critical path, and a random sample of green items was checked against its source.
+- [ ] Every red and yellow item, every item on the critical path, and five green items picked at random were checked against their source.
 - [ ] Words such as "minor," "slight," or "on track" were replaced with the number they stand for.
 - [ ] Every change the brief claims since last week appears in the data.
 - [ ] Every correction is in the correction log.
 
-**Correction log** (Plays 1.8 and 5.1)
+**Correction log** (Plays 1.4 and 2.2)
 
 | Date | Claim | Source that contradicted it | Reviewer |
 |---|---|---|---|
@@ -48,7 +56,7 @@ Use these templates for the weekly brief, the steering meeting, the handoff betw
 
 A sudden rise in corrections points to a change in the data, the prompt, or the model version.
 
-## Part 3: Steering Meeting (Play 5.9)
+## Part 3: Steering Meeting (Play 2.10)
 
 - **Sent:** the checked brief, a day ahead.
 - **Length:** [thirty minutes as a starting point]. Cancel the meeting when there are no asks.
@@ -59,15 +67,15 @@ A sudden rise in corrections points to a change in the data, the prompt, or the 
 |---|---|---|---|---|
 | | | | | |
 
-## Part 4: Dates as Ranges (Plays 5.6 and 5.7)
+## Part 4: Dates as Ranges (Plays 6.3 and 6.8)
 
-| Item | Kind of work | Remaining items | Median per sprint | Slowest recent sprint | Likely date | Cautious date | Confirmed by the team |
+| Item | Kind of work | Items left | New items a week | Items finished in each recent week | Half of the runs finish by | 85% of the runs finish by | Confirmed by the team |
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
-Use only the sprints since the team's AI use settled. Customers and sales get the cautious end, and the teams get the likely end. An AI feature commits to its evaluation gate date, and the launch date follows once it passes (Play 9.13).
+Use only the weeks since the team's AI tools and practices last changed, at least six of them. The two dates come from 10,000 simulated runs of a script you keep and run yourself (Play 6.3). Teams get the first date, and customers and sales get the second. An AI feature commits to its evaluation gate date, and the launch date follows once it passes (Play 11.9).
 
-## Part 5: Handoff Between Sites (Play 5.5)
+## Part 5: Handoff Between Sites (Play 2.8)
 
 **From:** [site, person] · **To:** [site, person] · **Date:** [date]
 
@@ -79,7 +87,7 @@ Use only the sprints since the team's AI use settled. Customers and sales get th
 |---|---|---|---|
 | | | | |
 
-## Part 6: War Room (Play 5.4)
+## Part 6: War Room (Play 2.7)
 
 - **Decider:** [name] · **Coordinator:** [name] · **Update interval:** [thirty minutes as a starting point]
 - **AI scribe:** keeps the timeline from the war room chat, with a source for each entry, and drafts each update. The coordinator checks each draft against the chat before it goes out.
@@ -88,47 +96,57 @@ Use only the sprints since the team's AI use settled. Customers and sales get th
 |---|---|---|---|
 | | | | |
 
-After the room closes, the timeline is the input to the retrospective (Play 7.4).
+After the room closes, the timeline is the input to the retrospective (Play 11.8).
 
-## Part 7: Executive Readout (Plays 1.8, 14.1, and 14.6)
+## Part 7: Executive Readout (Plays 1.4, 7.8, and 17.1)
 
-| Stage | Wait before the AI rollout | Wait now | Change |
+| Stage | Median days before | Median days now | Change |
 |---|---|---|---|
-| | | | |
+| Request and spec | | | |
+| Build | | | |
+| Review | | | |
+| Test | | | |
+| Approvals | | | |
+| Release | | | |
+| Total | | | |
 
-- **AI and build cost per delivered change** (Play 4.5)**:**
-- **Change failure rate and recovery time, by author type and kind of change** (Play 8.7)**:**
+**Projects compared:** [number before], [number now], of the same kind
+
+- **AI and build cost per delivered change** (Play 7.3)**:**
+- **Change failure rate and recovery time, by author type and kind of change** (Play 12.8)**:**
 - **The wait to fix next,** with its cost and expected effect**:**
-- **What the PMO added:** waits removed, corrections in AI drafts, unknowns resolved before a decision, and launches held on evidence, each against the Play 1.3 baseline.
+- **What the PMO added:** waits removed, corrections in AI drafts, unknowns resolved before a decision, and launches held on evidence, each against the Play 1.1 baseline.
 - **Other changes in the same period** that share the credit, such as staffing or tools**:**
 
-## Part 8: Board Report (Play 14.5)
+## Part 8: Board Report (Play 17.7)
 
+- **What we promised last time, and what happened:**
 - **Since the last report:** change in lead time, stability, and AI cost per unit, with one sentence on the cause of each.
+- **What we need from the board:** [a decision, or "nothing this quarter"]
 - **Launches that matter:**
 
 | AI risk | Owner | Status |
 |---|---|---|
 | Provider concentration | | |
-| Model retirements due in the next two quarters (Play 9.14) | | |
+| Model retirements due in the next two quarters (Play 13.4) | | |
 | AI incidents with customer impact | | |
 | Open compliance reviews | | |
 
-Use the measures the executives already use (Play 5.8), so the board sees the same numbers.
+Use the measures the executives already use (Play 2.9), so the board sees the same numbers.
 
-## Part 9: Operating Rhythm After Day 90 (Play 14.8)
+## Part 9: Operating Rhythm After Day 90 (Play 17.7)
 
 | Cadence | Item | Owner |
 |---|---|---|
 | Weekly | Checked brief, asks-only steering meeting, stability and cost measures | |
 | Monthly | Evaluation set review, drift results, agent audit-log review, on-call load | |
-| Quarterly | Decision-rights table (Appendix E), charter, task sort, AI tool and project review, board report | |
-| Yearly | Review the rhythm itself; review the AI risk appetite (Play 14.3) | |
+| Quarterly | Decision-rights table ([Appendix E](decision-rights.md)), charter, task sort, AI tool and project review, board report | |
+| Yearly | Review the rhythm itself; review the AI risk appetite (Play 17.3) | |
 
 ## Prompts
 
-- **Status (Play 1.1):** "Here are the rating definitions, then the exports and last week's report. Rate every item, citing the ticket, pull request, or run behind each rating, dated before [review date]. Where you find no evidence, write [CONFIRM: evidence] instead of a color. List the changes since last week."
-- **Handoff (Play 5.5):** "From today's tracker changes, pull requests, and chat, draft the handoff: what changed, what's blocked, decisions waiting, and agent tasks still running with their owners. Cite the source for each line."
-- **War room update (Play 5.4):** "From the war room chat since [time], update the timeline with a source for each entry, and draft a status update: what's known, what's being done, and the next update time. Don't state a cause the chat doesn't state."
+- **Status (Play 2.1):** "Here are the rating definitions, then the exports and last week's report. Rate every item, citing the ticket, pull request, or run behind each rating, dated before [review date]. Where you find no evidence, write [CONFIRM: evidence] instead of a color. List the changes since last week."
+- **Handoff (Play 2.8):** "From today's tracker changes, pull requests, and chat, draft the handoff: what changed, what's blocked, decisions waiting, and agent tasks still running with their owners. Cite the source for each line."
+- **War room update (Play 2.7):** "From the war room chat since [time], update the timeline with a source for each entry, and draft a status update: what's known, what's being done, and the next update time. Don't state a cause the chat doesn't state."
 
-Appendix N gives the sdlc-squad skills for the status review, the standup blocker log, early-warning signals, the handoff, and completion by sprint (Plays 1.1, 5.2, 5.3, 5.5, and 5.6).
+[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for the status review, the standup blocker log, early-warning signals, the handoff, and completion by sprint (Plays 2.1, 2.2, 2.8, 6.3, and 6.4).

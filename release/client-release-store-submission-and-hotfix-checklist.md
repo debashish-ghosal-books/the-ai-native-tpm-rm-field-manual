@@ -2,9 +2,9 @@
 
 From *The AI-Native Technical Program Manager's Field Manual*, Appendix J.
 
-Use this checklist for every mobile, desktop, TV, and console release. A shipped build stays on devices, so the checks happen before submission, and anything that may need a fast change lives on the server. Agents draft release notes, listing text, crash groups, and migration changes, and a person approves each one. Re-read the stores' AI rules each quarter and add any new requirement to Part 3 (Play 11.4). See Chapter 11.
+Use this checklist for every mobile, desktop, TV, and console release. A shipped build stays on devices, so the checks happen before submission, and anything that may need a fast change lives on the server. Agents draft release notes, listing text, crash groups, and migration changes, and a person approves each one. Re-read the stores' AI rules each quarter and add any new requirement to Part 3 (Play 15.4). See Chapter 15.
 
-## Part 1: Train and Branch Cut (Plays 11.11 and 11.12)
+## Part 1: Train and Branch Cut (Plays 15.11 and 15.12)
 
 | Item | Entry |
 |---|---|
@@ -20,23 +20,30 @@ Use this checklist for every mobile, desktop, TV, and console release. A shipped
 - [ ] Every platform built on each change to shared code before the cut.
 - [ ] Each client feature was reviewed for parts that may need to change fast, such as AI prompts, copy, and pricing, and those parts are under server control.
 
-## Part 2: Build Checks (Plays 11.1, 11.3, 11.5 to 11.7, 11.9, and 11.10)
+## Part 2: Build Checks (Plays 15.1, 15.3, 15.5 to 15.7, 15.9, and 15.10)
 
-- [ ] Every new screen and AI feature has a server switch, tested off and on. The fallback works with the server unreachable (Play 11.1).
-- [ ] Prompts, model choice, and AI settings come from the server with a version number. Each on-device model has a server switch that falls back to a server model or turns the feature off (Play 11.1).
-- [ ] The contract suite for each supported app version passed against the new server (Play 11.3).
-- [ ] Download size and startup time are within budget per platform, counting AI SDKs and on-device models. On-device models download on first use, with checksums verified (Play 11.5).
-- [ ] Purchase, renewal, restore, and cancellation passed in each store's sandbox. Each plan's AI limits are enforced on the server (Play 11.6).
-- [ ] No two experiments overlap on a screen without a tested combination. Prompt and model experiments passed the evaluation gate (Play 11.7).
-- [ ] The build passed on the beta OS, and each behavior change that needs a decision has an owner (Play 11.9).
-- [ ] The full pre-certification pass ran for consoles and TVs, and the results are stored with the release (Play 11.10).
-- [ ] Debug symbols are uploaded for every build, including builds agents triggered (Play 11.2).
+- [ ] Every new screen and AI feature has a server switch, tested off and on. The fallback works with the server unreachable (Play 15.1).
+- [ ] Prompts, model choice, and AI settings come from the server with a version number. Each on-device model has a server switch that falls back to a server model or turns the feature off (Play 15.1).
+- [ ] The contract suite for each supported app version passed against the new server (Play 15.3).
+- [ ] Download size and startup time are within budget per platform, counting AI SDKs and on-device models. On-device models download on first use, with checksums verified (Play 15.5).
+- [ ] Purchase, renewal, restore, and cancellation passed in each store's sandbox. Each plan's AI limits are enforced on the server (Play 15.6).
+- [ ] No two experiments overlap on a screen without a tested combination. Prompt and model experiments passed the evaluation gate (Play 15.7).
+- [ ] The build passed on the beta OS, and each behavior change that needs a decision has an owner (Play 15.9).
+- [ ] The full pre-certification pass ran for consoles and TVs, and the results are stored with the release (Play 15.10).
+- [ ] For managed desktops and store terminals, the table below is filled in, and the installer works with the customer's own tools (Play 15.10).
+- [ ] Debug symbols are uploaded for every build, including builds agents triggered (Play 15.2).
 
-## Part 3: Store Submission (Play 11.4)
+**Devices someone else controls** (Play 15.10)
+
+| Customer or store group | Versions they run now | When updates may install | How long they test first | Network addresses open | AI features their admin switched off |
+|---|---|---|---|---|---|
+| | | | | | |
+
+## Part 3: Store Submission (Play 15.4)
 
 - [ ] The pipeline uploads the build and metadata, and the listing text is in version control.
 - [ ] An agent drafted the "what's new" text from the merged changes, and a person approved it.
-- [ ] Every claim about an AI feature matches the evaluation results (Play 9.15).
+- [ ] Every claim about an AI feature matches the evaluation results (Play 11.6).
 - [ ] For each AI feature, the data it sends and the provider it goes to match the consent screen, the in-app reporting, and the store privacy disclosures.
 
 **Store AI rules,** re-read each quarter:
@@ -47,7 +54,7 @@ Use this checklist for every mobile, desktop, TV, and console release. A shipped
 | Google Play | AI-Generated Content policy | | | |
 | [other store or platform] | | | | |
 
-## Part 4: Staged Store Rollout (Play 11.2)
+## Part 4: Staged Store Rollout (Play 15.2)
 
 | Signal, compared with the previous version at the same stage | Pause threshold | Halt threshold |
 |---|---|---|
@@ -55,9 +62,9 @@ Use this checklist for every mobile, desktop, TV, and console release. A shipped
 | New crash types | | |
 | AI error rate | | |
 
-The pipeline pauses or halts the rollout through the store's API and pages the release owner. An AI session groups new crash reports by cause, with the stack traces and the changes most likely behind each group, and an engineer confirms before the fix starts.
+The pipeline pauses or halts the rollout through the store's API and pages the release owner. Google Play can halt a staged rollout. The App Store's phased release can only be paused and covers automatic updates only, so users can still install the build by hand, and a bad build there needs the server switch (Part 2) or a new build. An AI session groups new crash reports by cause, with the stack traces and the changes most likely behind each group, and an engineer confirms before the fix starts.
 
-## Part 5: Over-the-Air Updates (Play 11.8)
+## Part 5: Over-the-Air Updates (Play 15.8)
 
 | May ship over the air | Needs a store release |
 |---|---|
@@ -66,20 +73,20 @@ The pipeline pauses or halts the rollout through the store's API and pages the r
 - [ ] The update package was built in the pipeline, signed, and rolled out in stages with the halt rules from Part 4.
 - [ ] The update each device runs is recorded, so crash reports and support can tell versions apart.
 
-## Part 6: Emergency Hotfix (Plays 11.1, 11.11, 11.13, and 12.8)
+## Part 6: Emergency Hotfix (Plays 9.8, 15.1, 15.11, and 15.13)
 
-1. For an AI problem, turn the feature off with the server switch first (Play 11.1).
-2. If that isn't enough, take the hotfix path: priority runners, the tests for the affected area, and every supply-chain check and signing step kept (Play 12.8).
+1. For an AI problem, turn the feature off with the server switch first (Play 15.1).
+2. If that isn't enough, take the hotfix path: priority runners, the tests for the affected area, and every supply-chain check and signing step kept (Play 9.8).
 3. An agent may draft the fix, and a person approves and merges it.
-4. Request the store's expedited review where it applies (Play 11.11).
+4. Request the store's expedited review where it applies (Play 15.11).
 5. Roll out in stages with the halt rules from Part 4.
 6. Force an upgrade only for a listed case (below), with a dismissible prompt first.
 7. Review the use of the hotfix path within a week.
 
-**Forced-upgrade cases** (Play 11.13): [a security flaw], [a broken purchase path], [an on-device AI model that can't be switched off from the server]. Account access, data export, and purchases keep working on blocked versions, and the upgrade screen is tested on every platform before it's needed.
+**Forced-upgrade cases** (Play 15.13): [a security flaw], [a broken purchase path], [an on-device AI model that can't be switched off from the server]. Account access, data export, and purchases keep working on blocked versions, and the upgrade screen is tested on every platform before it's needed.
 
 ## Prompts
 
-- **What's new (Play 11.4):** "From these merged changes, draft the 'what's new' text for users in plain language. Describe only changes a user will notice, and quote the evaluation summary for any claim about an AI feature."
-- **Crash groups (Play 11.2):** "Group these crash reports by cause. For each group, give the count, a representative stack trace, and the merged changes most likely behind it, with links. Mark groups you can't tie to a change."
-- **Certification changes (Play 11.10):** "Compare these two versions of the platform requirements, and list each requirement that was added, removed, or changed, quoting both versions." Use this only where the agreement with the platform owner allows sharing its documents with your AI provider.
+- **What's new (Play 15.4):** "From these merged changes, draft the 'what's new' text for users in plain language. Describe only changes a user will notice, and quote the evaluation summary for any claim about an AI feature."
+- **Crash groups (Play 15.2):** "Group these crash reports by cause. For each group, give the count, a representative stack trace, and the merged changes most likely behind it, with links. Mark groups you can't tie to a change."
+- **Certification changes (Play 15.10):** "Compare these two versions of the platform requirements, and list each requirement that was added, removed, or changed, quoting both versions." Use this only where the agreement with the platform owner allows sharing its documents with your AI provider.

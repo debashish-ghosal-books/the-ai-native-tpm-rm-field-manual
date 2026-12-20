@@ -2,112 +2,68 @@
 
 From *The AI-Native Technical Program Manager's Field Manual*, Appendix M.
 
-This checklist puts the first weeks from every chapter's field card into one sequence, following the three phases of Play 14.7. Days 1 to 30 measure and list what exists, Days 31 to 60 turn on the gates for one program, and Days 61 to 90 add the release evidence and measures, extend the gates, and present the first readout. Skip the areas your company doesn't have, such as client apps or a public API, and keep active launches running throughout. Give every row an owner and a date before Day 1. See Chapter 14.
+This is the plan for one program, in the order of Play 17.6. It has fifteen rows, because a longer list doesn't get done next to real launches. Days 1 to 30 measure, Days 31 to 60 turn on three gates, and Days 61 to 90 add the release evidence, measure again, and choose what comes next. Give every row an owner and a date before Day 1, add up the hours per person, and cut rows until they fit. See Chapter 17.
 
-## Before Day 1
+## Days 1 to 30: Measure, and Change Only Who Agents Sign In As
 
-| Item | Plays | Owner | Done by |
+| # | Item | Done when | Plays | Owner | Date |
+|---|---|---|---|---|---|
+| 1 | Pick the program, with a willing sponsor, a launch four to nine months away, and an AI feature | Sponsor has said yes in writing | 17.6 | | |
+| 2 | Write the policy, three rules on half a page, and have the sponsor send it | Every team lead has it, with the date the gates turn on | 17.2 | | |
+| 3 | List what each group loses, and plan the conversations | Each group has been asked, and the question about jobs is answered | 17.5 | | |
+| 4 | Give every agent its own identity, owner, and permission list ([Appendix F](../policy/merge-time-and-supply-chain-policy-pack.md), Part 4) | No agent uses a person's account | 3.2, 3.6 | | |
+| 5 | Take the five baselines below | All five are filled in, each with its source and count | 1.1, 2.3, 4.2, 5.1, 7.3 | | |
+
+| Baseline | Where it comes from | Day 30 | Day 90 |
 |---|---|---|---|
-| Name the executive sponsor | 14.2 | | |
-| Get the sdlc-squad kit into your AI harness and write your organization file (Appendix N) | Appendix N | | |
+| Median days from request to customer, by stage | Ticket, code, and release dates for ten to twenty finished projects (Play 1.1) | | |
+| Share of tracker items that match the source | The four weekly checks, over every item in scope (Play 2.3) | | |
+| Specs that would pass the gate, out of the last ten | [Appendix A](../program/spec-readiness-checklist.md), scored by two people (Play 4.2) | | |
+| Interface breaks last quarter | Incident and chat history (Play 5.1) | | |
+| AI and build cost per merged change | Bills and change counts (Play 7.3) | | |
 
-## Days 1 to 30: Measure and List
+**Day 30 check:** nobody has been blocked by anything yet, and you can show the three longest waits.
 
-Change no process in this phase. Every list becomes the baseline the later phases are measured against.
+## Days 31 to 60: Three Gates, Each Warning Before It Blocks
 
-| Item | Plays | Owner | Done by |
-|---|---|---|---|
-| Pick the first program for the rollout | 14.7 | | |
-| Pull dates for recent programs, tag each change by author type, map the waits, and publish the three longest | 1.3 | | |
-| Pull the stage waits from before the AI rollout and now | 14.1 | | |
-| Write the rating definitions, and run the AI-drafted status report next to the usual one | 1.1 | | |
-| Add the row count against the export and the oldest-blockers table; start the check and the correction log | 5.1, 5.2, 1.8 | | |
-| Sit in on one release and list its manual steps | 1.2 | | |
-| List every agent and agent tool, and the account each uses; draft the permission list | 6.8 | | |
-| List every AI feature with its prompts, model versions, and where each is edited | 9.2 | | |
-| Add each AI vendor to the dependency table with its retirement policy | 9.1, 9.14 | | |
-| List the interfaces on the critical path of the top two programs, with owners and consumers | 3.8 | | |
-| Report reruns and runner minutes per merged change by author type | 4.1 | | |
-| List the AI tools and pilots you know about | 4.7 | | |
-| Tag changes by author type and kind, and compute the split failure rates and recovery times | 8.7 | | |
-| List the AI signals each AI feature should watch | 8.1 | | |
-| List each AI feature's model endpoints and hosting by region | 10.5 | | |
-| List the AI prompts and settings built into client apps, and plan their move to the server | 11.1 | | |
-| Record store review times and update curves from recent releases | 11.11 | | |
-| List the long-lived secrets in pipelines | 12.4 | | |
-| Run the task sort with each release and program manager | 13.1 | | |
-| Draft the decision list and the charter with its AI rules, and review both with product, engineering, legal, security, and go-to-market | 1.4, 1.5 | | |
-| Draft the policy for the sponsor, and propose the shared goals | 14.2, 14.4 | | |
+| # | Item | Done when | Plays | Owner | Date |
+|---|---|---|---|---|---|
+| 6 | Spec gate, warning only for two weeks, then blocking ([Appendix A](../program/spec-readiness-checklist.md)) | The gate answers within one working day | 4.2, 4.3 | | |
+| 7 | Contracts for the dependencies on the critical path, and the contract check in the providers' pipelines ([Appendix B](../program/dependency-contract-template.md)) | A test change that breaks a field gets blocked | 5.1, 5.2 | | |
+| 8 | Evaluation gate for the AI feature, with prompts and the pinned model version in one file ([Appendix I](../release/ai-release-checklist.md)) | A prompt change can't ship without passing by category | 13.1, 13.2, 13.4 | | |
+| 9 | AI-drafted status report, checked against the source, in place of the old one ([Appendix K](../program/steering-committee-and-weekly-brief-templates.md)) | Two weeks side by side, then the old one stops | 2.1, 2.2 | | |
+| 10 | Exceptions logged, and the list sent to the sponsor | Each exception has an end date | 17.2 | | |
 
-**Day 30 checkpoint:** publish the charter and the decision-rights table (Appendix E). Present the three longest waits and the baseline measures. Agree on a date to settle shared schemas with the other TPMs and release managers (Play 1.7).
+**Day 60 check:** count the warnings, how many were wrong, and the exceptions. A gate whose warnings are wrong more than one time in five (a starting point) goes back to warning only until it's fixed.
 
-## Days 31 to 60: Gates on the First Program
+## Days 61 to 90: Evidence, the Same Measures, and the Next Program
 
-Play 14.7 names four gates for this phase: the spec gate, the contract check, agent identities, and the evaluation gate. The other rows support them.
+| # | Item | Done when | Plays | Owner | Date |
+|---|---|---|---|---|---|
+| 11 | Evidence bundle for top-tier releases, assembled by the pipeline ([Appendix C](../release/launch-readiness-and-go-no-go-scorecard.md)) | One go/no-go has been decided from the bundle alone | 11.1, 11.11 | | |
+| 12 | Rollback tested for code and for AI configuration ([Appendix H](../release/staged-rollout-and-rollback-runbook.md)) | Both restored in staging, with the time written down | 12.3 | | |
+| 13 | The five baselines taken again, plus the first split of failures by kind of change | Day 90 column filled in, and weak numbers marked as weak | 1.1, 12.8 | | |
+| 14 | Readout to the executives: what moved, what didn't, and the next wait to remove ([Appendix K](../program/steering-committee-and-weekly-brief-templates.md), Part 7) | They chose the next program and the next wait | 17.1 | | |
+| 15 | Calendar for the weekly, monthly, and quarterly rhythm ([Appendix K](../program/steering-committee-and-weekly-brief-templates.md), Part 9) | Every item has an owner, and the rollout meeting is cancelled | 17.7 | | |
 
-| Item | Plays | Owner | Done by |
-|---|---|---|---|
-| **Spec gate:** run the test-outline check and the unsourced-claims check on specs entering the build (Appendix A) | 2.1, 2.2 | | |
-| Add the change request for late changes, and start the weekly conflict check on one shared service | 2.7, 2.5 | | |
-| Draft the intake tiers with the AI and data questions | 2.10 | | |
-| **Contract check:** rewrite the program's dependencies as contracts, and add the breaking-change check to the providers' pipelines (Appendix B) | 3.2, 3.1 | | |
-| Set the escalation rule, and have an agent draft the first escalations | 3.4 | | |
-| **Agent identities:** move agents to their own identities with the permission list enforced (Appendix F) | 6.8 | | |
-| Add the agent-ready tracker state and the merge checklist | 6.1, 6.2 | | |
-| Set the agent retry cap and the runner priority classes | 4.1, 4.2 | | |
-| **Evaluation gate:** move prompts and settings into version control, pin model versions, and gate the top AI feature's pipeline on its evaluation set (Appendix I) | 9.2, 9.7, 9.3 | | |
-| Release AI configuration through its own pipeline, and set cost limits for AI features in production | 7.6, 7.2 | | |
-| Replace the status meeting's readout with the checked AI-drafted report | 1.1, 5.1 | | |
-| Set the leading signals for the next milestone, and produce the first range forecast | 5.3, 5.6 | | |
-| Publish the AI tool intake form and the approved list (Appendix D) | 4.6 | | |
-| Draft the first manual release step as pipeline code, and review it as code | 1.2 | | |
-| Put a proxy registry in front of package installs for one critical-path repository | 12.1 | | |
-| Add the infrastructure and workflow policy checks, and move the first pipelines to short-lived credentials | 12.3, 12.4 | | |
-| Add the specification diff for the main public API, and schema validation for AI fields | 10.1, 10.2 | | |
-| Wire the automatic store rollout halt and symbol upload, and check each AI feature against the stores' AI rules (Appendix J) | 11.2, 11.4 | | |
-| Draft the ladder and the two interview exercises, and start the know-how capture (Appendix L) | 13.4, 13.6, 13.7, 13.2 | | |
+## What to Add Next, by the Wait You Want to Remove
 
-**Day 60 checkpoint:** compare the first-try spec pass rate, caught and missed breaking changes, main-branch breaks, and runner minutes per merged change with the Day 30 baseline. Report exceptions to the sponsor (Play 14.2).
+Pick one line after Day 90, for this program or the next one. Company-wide platform work gets its own plan and its own owner, and shouldn't ride on one program.
 
-## Days 61 to 90: Release Evidence, Measures, and the Next Programs
+| If the longest wait or the worst surprise is | Add | Plays |
+|---|---|---|
+| Requests sit before anyone decides | Intake tiers, business case, experiments with an end date | 4.10 to 4.12 |
+| Two teams build things that conflict | Weekly conflict check, decision records, interface registry | 4.5, 4.8, 5.9 |
+| Dates slip without warning | Weekly forecast from finished items, leading signals, critical path | 6.2 to 6.4 |
+| Finished code waits for review or for a machine | Limit on open agent changes, merge queue, retry cap, priority lanes | 8.3, 8.4, 8.7, 8.8 |
+| Approvals take longer than the work | Standard changes approved in advance, compliance patterns, AI vendor intake | 5.12, 10.4, 11.12 |
+| Releases depend on one person's steps | Release steps as code, capture of know-how | 8.9, 16.1 |
+| Customers find the problems first | Staged rollout on AI signals, synthetic checks, drift watch | 12.1, 12.6, 13.5 |
+| AI bills surprise finance | Forecast at completion, cost limits, tool and seat review | 7.2, 7.4, 13.6 |
+| A security review found agents with too much access | Package proxy, short-lived credentials, split of agents that read outside text, signed builds | 9.1, 9.4, 9.5, 9.7 |
+| A model is being retired | Retirement plan, model comparison, shadow run | 13.3, 13.4, 13.7 |
+| Partners or their agents break on your API | Specification diff, published structure for AI fields, deprecation policy | 14.1 to 14.3, 14.11 |
+| App releases can't be fixed fast | Server switches, rollout halt from the pipeline, forced-upgrade rule | 15.1, 15.2, 15.13 |
+| The team is tired, or good people are leaving | Ladder, coaching, on-call protection | 16.3, 16.5, 16.6 |
 
-| Item | Plays | Owner | Done by |
-|---|---|---|---|
-| **Go/no-go bundle:** define the bundle for the top tier, and have the pipeline assemble it and an agent draft the recommendation (Appendix C) | 7.1, 7.7 | | |
-| Add AI signals to the rollback triggers, and version code with AI configuration (Appendix H) | 8.2 | | |
-| Add the migration check, the flag registration rule, and synthetic journeys for the core flows | 8.6, 8.3, 8.5 | | |
-| **Split stability measures:** publish change failure rate and recovery time by author type and kind of change | 8.7 | | |
-| **Unit costs:** measure CI minutes, tokens per request, and spend per seat, and build the forecast (Appendix G) | 4.5 | | |
-| Set cost circuit breakers, and draft the first compliance pattern with privacy and legal | 9.9, 9.16 | | |
-| Run the exit criteria on every AI pilot | 4.9 | | |
-| Run the first retrospective that ends in checks and evaluation cases, and hand release-note drafting to an agent | 7.4, 7.10 | | |
-| Turn on merge queues for critical-path repositories, and review the audit log for agent merges or approvals | 6.3, 6.8 | | |
-| Publish the intake tiers, and run a pre-mortem on the next top-tier program | 2.10, 2.11 | | |
-| Compute the dependency chain for the top programs, and show it at the steering meeting | 3.9 | | |
-| Move the steering meeting to asks only, and publish the first scorecard (Appendix K) | 5.9, 5.8 | | |
-| Add signing and provenance with agent identities to one release, and check that no agent can reach signing keys or store accounts | 12.7, 12.10 | | |
-| Keep earlier web assets after deploys, and record deploys, flag changes, and AI configuration releases as events | 10.4, 10.10 | | |
-| Draft the API version and deprecation policy, and the tenant ring and preview plan | 10.9, 10.8 | | |
-| Add size budgets, sandbox purchase tests, and contract tests for supported app versions | 11.5, 11.6, 11.3 | | |
-| Write the forced-upgrade rule, and put the train's cut dates on the launch calendar | 11.13, 11.12 | | |
-| Hold coaching conversations with the people whose tasks moved most, and review on-call load | 13.10, 13.13 | | |
-| Extend the four gates to the next programs | 14.7 | | |
-| Present the first readout: stage waits, AI and build cost per delivered change, and split stability, with the next wait to remove | 14.1 | | |
-
-**Day 90 checkpoint:** move the rollout's activities into the weekly, monthly, and quarterly rhythm, each with an owner on a shared calendar (Play 14.8, and Appendix K, Part 9). Pick the next wait to remove from the readout.
-
-## Measures to Compare at Each Checkpoint
-
-| Measure | Day 30 baseline | Day 60 | Day 90 | Plays |
-|---|---|---|---|---|
-| Longest wait from request to customers | | | | 1.3 |
-| Corrections in AI-drafted reports | | | | 1.8 |
-| First-try spec pass rate | | | | 2.1 |
-| Breaking changes caught and missed | | | | 3.1 |
-| Runner minutes per merged change, by author type | | | | 4.1 |
-| Main-branch breaks | | | | 6.3 |
-| Change failure rate and recovery time, by author type and kind | | | | 8.7 |
-| Evaluation pass rate for AI features | | | | 9.3 |
-| AI and build cost per delivered change | | | | 4.5 |
-
-Appendix N gives the sdlc-squad skills that many of these rows use, by play.
+[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) lists the plays that also have an sdlc-squad setup.
