@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** at intake, before an AI feature gets a date
 
+**Who:** TPM, with the data's owner and privacy
+
 ### Prompt
 
 ```text
@@ -24,6 +26,7 @@ Report:
 6. Ten questions for the data owner.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Show the count behind every percentage.
 - Say what you can't tell from the export. Don't say whether the data is "good".
 ```
@@ -42,6 +45,8 @@ Rules:
 ## Play 4.2: Hold the start of work until every acceptance criterion can run as a test.
 
 **When:** at intake, for every spec before work starts
+
+**Who:** TPM
 
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -78,6 +83,8 @@ Rules:
 
 **When:** before any AI-drafted PRD goes to review
 
+**Who:** TPM
+
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -112,6 +119,8 @@ Rules:
 ## Play 4.4: Write latency, cost-per-request, and refusal requirements into every AI feature's spec.
 
 **When:** while the spec for an AI feature is being written
+
+**Who:** TPM, with product and engineering
 
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -149,6 +158,10 @@ Spec: [paste]
 
 **When:** every week, at intake
 
+**Who:** TPM
+
+**Schedule:** yes, once it has worked by hand
+
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md)
 
 ### Prompt
@@ -183,6 +196,8 @@ Rules:
 ## Play 4.6: Treat an agent-built prototype as a question, and attach a readiness gap list.
 
 **When:** the day a prototype or demo arrives at intake
+
+**Who:** TPM, with the engineering manager
 
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -222,6 +237,8 @@ Rules:
 
 **When:** every time someone asks for a change after work has started
 
+**Who:** TPM
+
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -259,6 +276,8 @@ Rules:
 
 **When:** before two or more teams start on the same program
 
+**Who:** TPM, with the team leads
+
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -293,6 +312,8 @@ Rules:
 
 **When:** while the spec is being written, then at each release
 
+**Who:** TPM, with design
+
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -326,6 +347,8 @@ Rules:
 
 **When:** before an AI program gets people or budget
 
+**Who:** PMO lead, with the sponsor and finance
+
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md)
 
 ### Prompt
@@ -340,7 +363,7 @@ Check and report:
 1. Is the problem stated as a number with a source and a date?
 2. Is there a non-AI option that a sensible person would consider, compared on the same measure? If not, suggest two.
 3. Is running cost included for every option: usage, people who review answers, keeping test cases current, support?
-4. At what success rate does the AI option earn the same as the non-AI option? Set out the formula and the inputs, and leave the result for a spreadsheet.
+4. At what success rate does the AI option pay back its extra build cost, over the non-AI option, in the payback time finance allows? Set out the formula and the inputs, and leave the result for a spreadsheet.
 5. Is there a stop condition with a number, a date and a named person?
 6. List every assumption that would change the decision if it were 20% worse.
 
@@ -354,7 +377,8 @@ Rules:
 - [ ] The problem has a number, a source, and a date
 - [ ] Do nothing, the best non-AI option, and the AI option compared on one measure
 - [ ] Running cost includes the people who check answers
-- [ ] Break-even computed in a spreadsheet and checked by finance
+- [ ] Break-even computed in a spreadsheet, with the extra build cost in it, and checked by finance
+- [ ] Payback time set by finance, and the stop condition at or above the break-even
 - [ ] Stop condition has a number, a date, and one decider
 - [ ] The person who owns the benefit after launch is named
 - [ ] The page says which parts run to a fixed plan and which run as experiments
@@ -362,6 +386,8 @@ Rules:
 ## Play 4.11: Tier intake so strategic programs and single-team changes take different paths.
 
 **When:** at every request, with the tier rules reviewed each quarter
+
+**Who:** PMO lead
 
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -399,6 +425,8 @@ Rules:
 ## Play 4.12: Keep AI experiments apart from committed deliveries, with exit criteria set before they start.
 
 **When:** before an AI experiment starts, and on its last day
+
+**Who:** PMO lead
 
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 

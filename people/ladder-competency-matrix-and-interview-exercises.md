@@ -16,6 +16,8 @@ Use these tools to define the program and release roles, hire for them, and coac
 
 Fill in the decisions and checks for each level from your own programs. The examples show the kind of entry, not the bar for your company.
 
+Release managers use the same four levels. Where a row below names only program work, use the release entries from the example in Play 16.3.
+
 | Level | Decides | Checks | Designs | Scope |
 |---|---|---|---|---|
 | [Entry] | Whether a checked report is ready to send | AI-drafted reports against the export (Play 2.2); raises a flag on an item rated green against the evidence (Play 16.5) | Checklists for a team's recurring tasks | One team's work |

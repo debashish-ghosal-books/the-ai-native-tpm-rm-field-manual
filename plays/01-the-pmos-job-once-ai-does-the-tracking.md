@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** each quarter, and before any process change
 
+**Who:** TPM
+
 **Use with:** [90-day checklist](../rollout/90-day-rollout-checklist.md)
 
 ### Prompt
@@ -45,6 +47,8 @@ Exports:
 ## Play 1.2: Sort your recurring tasks into agent work and your own work.
 
 **When:** once to start, then each quarter as tools improve
+
+**Who:** TPM and release manager
 
 **Use with:** [Ladder and interview exercises](../people/ladder-competency-matrix-and-interview-exercises.md)
 
@@ -86,6 +90,8 @@ Output: a table with task, the four answers, the placement, and for AGENT DRAFTS
 
 **When:** once, then a review each quarter
 
+**Who:** PMO lead
+
 ### Prompt
 
 ```text
@@ -122,6 +128,8 @@ Rules:
 ## Play 1.4: Show what the PMO adds once AI drafts the status reports.
 
 **When:** log corrections each week, report each quarter
+
+**Who:** PMO lead
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
 

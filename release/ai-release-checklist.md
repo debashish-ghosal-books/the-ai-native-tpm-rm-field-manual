@@ -37,6 +37,7 @@ Rule out models on terms first, then test three to five on your own evaluation s
 - [ ] Every must-refuse case was refused.
 - [ ] Compared with the live version case by case, the cases that got worse minus the cases that got better is no more than twice the square root of the two added together (a starting point).
 - [ ] No category with fewer than 50 cases was used as a gate. Two people read every changed answer there.
+- [ ] 100 recent questions the team hasn't worked on were scored this month, and the score is within about six points of the set's (a starting point).
 - [ ] Where a model scores the answers, its scores match a sample scored by people, rechecked after any change to the scoring model.
 - [ ] The fallback ran on the same set, and its scores are recorded next to the primary's.
 - [ ] Cost per request is within its limit (Play 11.2).
@@ -94,7 +95,7 @@ Fill the dates in from the bottom up, starting from the provider's date.
 | Evaluation set run on the successor, within a week | | |
 | Prompts adjusted, and the set passes by category | | |
 | Shadow run on live requests (Play 13.3) | | |
-| Customer notice sent (Play 11.15) | | |
+| Customer notice sent, with the results from the shadow run (Play 11.15) | | |
 | Switch through the rollout stages ([Appendix H](staged-rollout-and-rollback-runbook.md)), finished at least two weeks early (a starting point) | | |
 | Provider's retirement date | | |
 

@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** at the start of a program, then every week
 
+**Who:** TPM
+
 ### Prompt
 
 ```text
@@ -41,6 +43,10 @@ Rules:
 
 **When:** at planning, then a fresh count each month
 
+**Who:** TPM and release manager
+
+**Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
+
 ### Prompt
 
 ```text
@@ -68,11 +74,14 @@ Rules:
 - [ ] Queue limit agreed with the engineering manager
 - [ ] No new agent tasks started while the queue is over its limit
 - [ ] One action under way to widen the step, with an owner
+- [ ] Days wanted from each shared person added up across programs, with clashes settled at steering
 - [ ] Counted again this month
 
 ## Play 6.3: Rebuild forecasts when AI has made old velocity data a poor guide.
 
 **When:** every week, before you give anyone a date
+
+**Who:** TPM
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -113,6 +122,10 @@ Rules:
 
 **When:** every morning, by alert
 
+**Who:** TPM
+
+**Schedule:** yes, once it has worked by hand
+
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -146,6 +159,10 @@ Rules:
 ## Play 6.5: Keep one risk and issue log, with a trigger that turns each risk into an issue.
 
 **When:** a trigger check every morning, ten minutes of review each week
+
+**Who:** TPM
+
+**Schedule:** yes, once it has worked by hand
 
 ### Prompt
 
@@ -182,6 +199,8 @@ Rules:
 
 **When:** once, before the first production change on a top-tier program
 
+**Who:** TPM, with the release manager
+
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -215,6 +234,8 @@ Rules:
 ## Play 6.7: Plan reviewer time for scoring AI output as a dependency with dates.
 
 **When:** at planning, for every AI feature with test cases
+
+**Who:** TPM
 
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
 
@@ -252,6 +273,8 @@ Rules:
 
 **When:** each month, when the plan is revisited
 
+**Who:** PMO lead
+
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
 
 ### Prompt
@@ -281,11 +304,14 @@ Rules:
 - [ ] Customers and sales hold the cautious date
 - [ ] AI features show the evaluation date first, and a launch date only after they pass
 - [ ] Every moved range has a reason
+- [ ] Communication plan names who tells each group, and which messages AI may draft
 - [ ] Plan revisited this month
 
 ## Play 6.9: Score every forecaster, human or AI, on how often the real date landed in the range.
 
 **When:** a log entry at every forecast, a score each quarter
+
+**Who:** PMO lead
 
 ### Prompt
 

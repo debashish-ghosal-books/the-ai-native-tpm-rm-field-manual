@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** before any new screen or AI feature goes into a client build
 
+**Who:** app team, at the release manager's request
+
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
 ### Prompt
@@ -37,6 +39,8 @@ Rules:
 ## Play 15.2: Halt a staged store rollout automatically on crash and AI error signals.
 
 **When:** during every staged store rollout
+
+**Who:** release manager, with the app team
 
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
@@ -75,6 +79,8 @@ Rules:
 
 **When:** at every server change an app depends on
 
+**Who:** app team, at the release manager's request
+
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
 ### Prompt
@@ -109,6 +115,8 @@ Rules:
 ## Play 15.4: Automate store submissions, and check each store's AI rules before you submit.
 
 **When:** before every store submission that touches an AI feature
+
+**Who:** release manager
 
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
@@ -147,6 +155,8 @@ Rules:
 
 **When:** at every pull request, with a report at each release
 
+**Who:** app team, at the release manager's request
+
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
 ### Prompt
@@ -183,6 +193,8 @@ Rules:
 
 **When:** at every release of an app that sells anything
 
+**Who:** QA, at the release manager's request
+
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
 ### Prompt
@@ -218,6 +230,8 @@ Rules:
 
 **When:** before any experiment starts on a client screen
 
+**Who:** release manager, with product
+
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
 ### Prompt
@@ -252,6 +266,8 @@ Rules:
 ## Play 15.8: Use over-the-air updates only within store rules, and put them through the same gates as a build.
 
 **When:** before any update that doesn't go through the store
+
+**Who:** release manager, with the app team
 
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
@@ -289,6 +305,8 @@ Rules:
 
 **When:** from the first beta of a new system version until its launch
 
+**Who:** app team, at the release manager's request
+
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
 ### Prompt
@@ -325,6 +343,8 @@ Rules:
 
 **When:** at program start for each device group, then at every build
 
+**Who:** release manager
+
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
 ### Prompt
@@ -344,6 +364,7 @@ Give:
 5. what to switch off for a group until its IT team agrees.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - The date it arrives is the window, not our release date.
 - Unknown facts go in a list of questions per group.
 ```
@@ -362,12 +383,14 @@ Rules:
 
 **When:** at release planning, and before you promise a date for a fix
 
+**Who:** release manager
+
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
 ### Prompt
 
 ```text
-Compute how long a client fix takes to reach our users.
+Show how long a client fix takes to reach our users.
 
 Last six releases: submitted, approved, rollout steps with dates: [paste]
 Share of active users on each version by day after release: [paste]
@@ -381,6 +404,7 @@ Give:
 5. dates in the next quarter when a fix would be slower than usual.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Report the platforms separately.
 - If 90% is never reached, say so.
 ```
@@ -397,6 +421,8 @@ Rules:
 ## Play 15.12: Run one release train across client platforms, with a branch cut agents can't bypass.
 
 **When:** at every release train
+
+**Who:** release manager
 
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
@@ -430,6 +456,8 @@ Rules:
 ## Play 15.13: Force upgrades only by written rule, with the AI cases spelled out.
 
 **When:** once as a written rule, then each time someone asks for a forced upgrade
+
+**Who:** release manager, with product
 
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 

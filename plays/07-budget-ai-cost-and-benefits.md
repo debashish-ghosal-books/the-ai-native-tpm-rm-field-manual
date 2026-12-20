@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** once per recurring AI task, then at every model change
 
+**Who:** TPM
+
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 
 ### Prompt
@@ -42,6 +44,8 @@ Rules:
 ## Play 7.2: Baseline the budget, forecast the cost at completion, and reserve for usage you can't predict.
 
 **When:** every month, with a weekly look at usage
+
+**Who:** PMO lead, with finance
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 
@@ -80,6 +84,8 @@ Rules:
 
 **When:** at annual planning, then each quarter against actual spend
 
+**Who:** PMO lead, with finance and the platform team
+
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 
 ### Prompt
@@ -114,6 +120,8 @@ Rules:
 ## Play 7.4: Find duplicate AI tools, unused seats, and overlapping initiatives across business units.
 
 **When:** seats each month, tools and initiatives each quarter
+
+**Who:** PMO lead
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -151,6 +159,8 @@ Rules:
 
 **When:** at the quarterly portfolio review
 
+**Who:** PMO lead
+
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 
 ### Prompt
@@ -185,12 +195,15 @@ Rules:
 - [ ] Each first NO has a fix, an owner, and a date
 - [ ] Each second NO stopped the project
 - [ ] Demand on shared reviewers and evaluation owners added up
+- [ ] AI and non-AI projects ranked on one list, by cost of delay divided by weeks of the busiest reviewer
 - [ ] New projects started only with released people and budget
 - [ ] Lessons from stopped projects written down
 
 ## Play 7.6: Give every AI benefit an owner after launch, and check whether it arrived.
 
 **When:** before launch, at 30 and 90 days, then each quarter for a year
+
+**Who:** PMO lead, with the benefit's owner
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -231,6 +244,8 @@ Rules:
 
 **When:** at quarterly planning
 
+**Who:** PMO lead, with the engineering managers
+
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -265,6 +280,8 @@ Rules:
 ## Play 7.8: Build headcount and budget cases on waits and unit costs.
 
 **When:** before every budget request
+
+**Who:** PMO lead
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md) · [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
 

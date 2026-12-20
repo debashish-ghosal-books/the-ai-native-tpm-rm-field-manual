@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** each time a change adds a package, with a weekly look at what was blocked
 
+**Who:** platform team, at the release manager's request
+
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
 ### Prompt
@@ -43,6 +45,8 @@ Rules:
 
 **When:** at each release candidate, on the code AI tools wrote
 
+**Who:** platform team, at the release manager's request
+
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
 ### Prompt
@@ -75,6 +79,8 @@ Rules:
 ## Play 9.3: Check AI-written pipeline and infrastructure code before it merges.
 
 **When:** each time a change touches a pipeline or infrastructure file
+
+**Who:** platform team, at the release manager's request
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
@@ -113,6 +119,8 @@ Rules:
 
 **When:** at setup, then each month and after any leak
 
+**Who:** platform team, with security
+
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -144,6 +152,8 @@ Rules:
 ## Play 9.5: Keep agents that read untrusted input away from secrets and write access.
 
 **When:** before any agent reads text that outsiders can write
+
+**Who:** platform team, with security
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -182,6 +192,8 @@ Rules:
 
 **When:** before an AI SDK or model file enters a build
 
+**Who:** release manager, with security
+
 **Use with:** [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md) · [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
 ### Prompt
@@ -214,6 +226,8 @@ Rules:
 ## Play 9.7: Sign builds, and record which person or agent produced each change.
 
 **When:** in every build, then again before each deployment
+
+**Who:** platform team, at the release manager's request
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
@@ -250,6 +264,8 @@ Rules:
 
 **When:** before the next emergency, then at every use of the path
 
+**Who:** release manager, with the platform team
+
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md) · [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
 ### Prompt
@@ -285,6 +301,8 @@ Rules:
 ## Play 9.9: Keep signing keys and store accounts out of any one person's control, and out of every agent's reach.
 
 **When:** once to set up, then every quarter
+
+**Who:** platform lead, with security
 
 ### Prompt
 

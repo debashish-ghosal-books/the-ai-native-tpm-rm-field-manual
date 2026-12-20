@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** at every pull request that touches a public API
 
+**Who:** platform team, at the release manager's request
+
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -41,6 +43,8 @@ Rules:
 ## Play 14.2: Treat AI-generated fields in API responses as part of the contract.
 
 **When:** before an AI field goes into an API response, then at each model or prompt change
+
+**Who:** API team, at the TPM's request
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
@@ -78,6 +82,8 @@ Rules:
 
 **When:** at every change to a tool other people's agents call
 
+**Who:** API team, at the release manager's request
+
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
 ### Prompt
@@ -114,6 +120,8 @@ Rules:
 
 **When:** at every web release
 
+**Who:** web team, at the release manager's request
+
 ### Prompt
 
 ```text
@@ -148,6 +156,8 @@ Rules:
 
 **When:** before a rollout enters each region
 
+**Who:** release manager, with the platform team
+
 **Use with:** [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md) · [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
 
 ### Prompt
@@ -181,6 +191,8 @@ Rules:
 ## Play 14.6: Split changes that span several services into steps that each deploy alone.
 
 **When:** each time one change touches more than one service
+
+**Who:** TPM, with the service teams
 
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -218,6 +230,8 @@ Rules:
 
 **When:** at every deploy of a service that streams AI answers
 
+**Who:** platform team, at the release manager's request
+
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
 
 ### Prompt
@@ -254,6 +268,8 @@ Rules:
 
 **When:** once per service, when its tests and rollback are good enough
 
+**Who:** release manager, with the platform team
+
 ### Prompt
 
 ```text
@@ -287,6 +303,10 @@ Rules:
 
 **When:** at program start, then at each quarterly release of the core system
 
+**Who:** TPM, with the core system's owner
+
+**Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
+
 ### Prompt
 
 ```text
@@ -317,11 +337,16 @@ Rules:
 - [ ] New features never call the core system directly
 - [ ] Core system's dates, freeze, and test windows on the program calendar
 - [ ] One owner for the boundary between the two
+- [ ] Cutover runbook written hour by hour, and rehearsed in full three weeks ahead
+- [ ] One person decides go or turn back, at a time that leaves room for the restore
+- [ ] Agents paused on every system in the runbook until the window closes
 - [ ] Manual workarounds have an end date
 
 ## Play 14.10: Put enterprise tenants in later rings with a preview window, and let their admins control AI features.
 
 **When:** once to set up, then at every change enterprise customers will notice
+
+**Who:** release manager, with the account teams
 
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
 
@@ -357,6 +382,8 @@ Rules:
 ## Play 14.11: Publish an API version and deprecation policy, and run each deprecation as a program.
 
 **When:** once for the policy, then one program per retired version
+
+**Who:** TPM, with the API owner
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
@@ -395,6 +422,8 @@ Rules:
 ## Play 14.12: Mark every deploy, flag change, and AI configuration release on the dashboards, by tenant.
 
 **When:** once to set up, then used at every incident and support question
+
+**Who:** platform team, at the release manager's request
 
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
 

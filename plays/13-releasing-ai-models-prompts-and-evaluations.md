@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** at every change to a prompt, a model, or retrieval
 
+**Who:** feature's team, at the release manager's request
+
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
 
 ### Prompt
@@ -42,6 +44,8 @@ Rules:
 
 **When:** at every change to a prompt, a model, or retrieval
 
+**Who:** release manager, with the feature's team
+
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
 
 ### Prompt
@@ -61,6 +65,7 @@ Give:
 6. cases that changed result between runs of the same version.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Use the majority of three runs as the result.
 - Don't report an overall average.
 ```
@@ -73,11 +78,14 @@ Rules:
 - [ ] Compared case by case with the live version, not only by score
 - [ ] Threshold per category, and no average used as a gate
 - [ ] Scoring model checked against people on a sample
+- [ ] 100 recent questions the team hasn't seen scored each month and before each go/no-go
 - [ ] Set reviewed monthly, with new failures added
 
 ## Play 13.3: Run a new model or prompt in shadow on live requests before any user sees its answers.
 
 **When:** before switching a feature to a new model or a rewritten prompt
+
+**Who:** feature's team, at the release manager's request
 
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
 
@@ -115,6 +123,10 @@ Rules:
 
 **When:** monthly check, and on the day a provider's notice arrives
 
+**Who:** release manager, with the feature's team
+
+**Schedule:** yes, once it has worked by hand
+
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
 
 ### Prompt
@@ -129,13 +141,14 @@ Holidays, freezes and release dates until the end date: [paste]
 
 Give:
 1. the last day the model works, quoted from the notice, and the days left;
-2. a plan per feature, worked backward: rollout, notice, shadow run, prompt changes, evaluation;
+2. a plan per feature, worked backward: rollout, customer notice with the results in it, shadow run, prompt changes, evaluation;
 3. spare days per feature, smallest first;
 4. features where the fallback could serve while we finish, and what they'd lose;
 5. the decision needed this week, and who makes it.
 
 Rules:
-- Count working days, and leave out freezes.
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
+- Count working days. Leave out freezes, unless the owner has approved the move as an exception.
 - If the spare days are negative, say so in the first line.
 - Don't assume the successor works with today's prompt.
 ```
@@ -148,11 +161,16 @@ Rules:
 - [ ] Retirement date or notice period recorded for every model
 - [ ] Provider's page read this month
 - [ ] Successor evaluated in the week it appears
+- [ ] Customer notice goes out after the shadow run, so it carries the results
 - [ ] Move finishes at least two weeks before the end date
 
 ## Play 13.5: Watch production behavior for drift between releases.
 
 **When:** daily by machine, weekly by a person
+
+**Who:** release manager, with the feature's team
+
+**Schedule:** yes, once it has worked by hand
 
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
 
@@ -191,6 +209,8 @@ Rules:
 
 **When:** before launch, then each month against real use
 
+**Who:** feature's team, at the release manager's request
+
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md) · [AI release checklist](../release/ai-release-checklist.md)
 
 ### Prompt
@@ -228,6 +248,8 @@ Rules:
 
 **When:** at program start, then every six months
 
+**Who:** TPM, with the product owner and the feature's team
+
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
 
 ### Prompt
@@ -248,6 +270,7 @@ Give:
 6. a decision record: choice, reasons, what we gave up, date to look again.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - A model that fails one category fails. Don't average.
 - If no model passes, say so, and name the closest with its gaps.
 ```

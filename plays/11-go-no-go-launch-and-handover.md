@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** at every release candidate
 
+**Who:** release manager
+
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -43,6 +45,8 @@ Rules:
 
 **When:** at every release that touches a prompt, a model, or retrieval
 
+**Who:** release manager, with the platform team
+
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 
 ### Prompt
@@ -63,7 +67,7 @@ Give:
 5. the two cheapest ways to bring it down, and what each could do to quality.
 
 Rules:
-- Show the arithmetic.
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Give the slowest and dearest 5% of requests as well as the average.
 ```
 
@@ -79,6 +83,8 @@ Rules:
 ## Play 11.3: Red-team AI features before launch, with an owner for every finding.
 
 **When:** before launch, and when an AI feature gains a new action or data source
+
+**Who:** TPM, with security
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [AI release checklist](../release/ai-release-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -116,6 +122,8 @@ Rules:
 
 **When:** four to six weeks before launch
 
+**Who:** release manager, with the feature's team
+
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md) · [AI release checklist](../release/ai-release-checklist.md)
 
 ### Prompt
@@ -136,6 +144,7 @@ Give:
 5. questions to settle before the test, with who should answer.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - If a number is missing, name it. Don't assume one.
 - Don't plan any test against production or a live provider account.
 ```
@@ -153,6 +162,8 @@ Rules:
 ## Play 11.5: Run an end-to-end dry run before multi-team launches, with AI features calling the real provider.
 
 **When:** two to three weeks before a launch that spans teams
+
+**Who:** TPM
 
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -190,6 +201,8 @@ Rules:
 
 **When:** two weeks before outside users see an AI feature, then at each model or prompt change
 
+**Who:** TPM
+
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [AI release checklist](../release/ai-release-checklist.md)
 
 ### Prompt
@@ -223,6 +236,8 @@ Rules:
 ## Play 11.7: Support the launch until it meets its exit criteria, then hand it over and close the program.
 
 **When:** daily from launch until the exit criteria are met
+
+**Who:** TPM
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md)
 
@@ -263,6 +278,8 @@ Rules:
 
 **When:** after each release with a failure or a near miss
 
+**Who:** release manager
+
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [AI release checklist](../release/ai-release-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -299,6 +316,8 @@ Rules:
 
 **When:** at program start, then every week until launch
 
+**Who:** TPM, with product and legal
+
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [AI release checklist](../release/ai-release-checklist.md)
 
 ### Prompt
@@ -329,12 +348,15 @@ Rules:
 - [ ] Set from the cost of a wrong answer, not from today's score
 - [ ] Enough cases per category to tell a pass from luck
 - [ ] Scores next to thresholds on the weekly status
+- [ ] 100 fresh questions scored before the go/no-go, none of them seen by the team
 - [ ] Dates given as ranges until the gate passes
 - [ ] Options ready for steering if a category won't make it
 
 ## Play 11.10: Run separate cadences for web, SaaS, and API releases, for client apps, and for AI configuration.
 
 **When:** once to set up, then each month as one calendar
+
+**Who:** release manager
 
 ### Prompt
 
@@ -371,6 +393,8 @@ Rules:
 
 **When:** once to set up, then computed on every change
 
+**Who:** release manager, with the platform team
+
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md)
 
 ### Prompt
@@ -397,6 +421,7 @@ Rules:
 
 - [ ] Tier computed from files, services, and configuration keys
 - [ ] AI changes split between top and middle by what they can do to a customer
+- [ ] Instructions for answers on money, health, or legal rights kept in their own file, and that file is top tier
 - [ ] A person can raise a tier, and only the release team can lower one
 - [ ] Each tier has its own bundle, approvers, and rollout steps
 - [ ] Rules tested against last quarter's incidents
@@ -405,6 +430,8 @@ Rules:
 ## Play 11.12: Replace change-board review of each change with standard changes, approved in advance and backed by pipeline evidence.
 
 **When:** once with the board and the auditors, then a monthly sample
+
+**Who:** release manager, with the change board
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -441,6 +468,8 @@ Rules:
 
 **When:** a month before each peak, and the week after it
 
+**Who:** release manager
+
 ### Prompt
 
 ```text
@@ -469,6 +498,7 @@ Rules:
 - [ ] Window agreed with sales, support, and operations a month ahead
 - [ ] Rules differ by tier, with lower-tier changes still moving
 - [ ] Fallback model and cost limits tested before the window opens
+- [ ] Exception written for a move a provider's retirement date forces, with who approves it
 - [ ] Limit on agent changes waiting
 - [ ] Path for an urgent revert tested
 - [ ] Backlog released in limited batches, retested first
@@ -477,6 +507,8 @@ Rules:
 ## Play 11.14: Hand release notes, risk scoring, and rollout watching to agents, and keep the judgment calls with a person.
 
 **When:** once per task you hand over, then at every release
+
+**Who:** release manager
 
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
 
@@ -513,6 +545,8 @@ Rules:
 ## Play 11.15: Give enterprise customers notice of AI behavior changes before the changes reach them.
 
 **When:** before any AI behavior change reaches a customer with a contract or a process built on it
+
+**Who:** release manager, with the account teams
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md)
 

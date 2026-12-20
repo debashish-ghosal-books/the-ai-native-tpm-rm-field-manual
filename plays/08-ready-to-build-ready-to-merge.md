@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** each time a ticket is about to go to an agent
 
+**Who:** TPM, with the tracker's administrator
+
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -43,6 +45,8 @@ Rules:
 
 **When:** before a change merges
 
+**Who:** release manager, with the engineering managers
+
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -79,6 +83,8 @@ Rules:
 
 **When:** once a repository merges more than about ten changes a day
 
+**Who:** platform team, at the release manager's request
+
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
 ### Prompt
@@ -97,6 +103,7 @@ Give:
 5. median and longest wait in the queue, by author type.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Don't name a cause the log doesn't show.
 - List the three changes to our setup that the data supports, or write "no change supported."
 ```
@@ -114,12 +121,14 @@ Rules:
 
 **When:** weekly, when you plan agent work for the team
 
+**Who:** engineering manager, at the release manager's request
+
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
 ### Prompt
 
 ```text
-Help me set the limit on open agent changes for one team. The numbers are exported, so compute from them and show the sum.
+Help me set the limit on open agent changes for one team. The numbers are exported.
 
 Reviews completed per day for the last 20 working days: [paste]
 Open changes now, with author type, age in days and size: [paste]
@@ -133,6 +142,7 @@ Give:
 5. the size of change, in lines, above which reviews took more than twice as long.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - If there are fewer than 10 days of data, say so and give a range.
 - Don't suggest removing review.
 ```
@@ -149,6 +159,8 @@ Rules:
 ## Play 8.5: Feed verification results into promotion, and trace AI-written tests to the criteria.
 
 **When:** each time a build asks to move toward release
+
+**Who:** release manager, with QA
 
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -186,6 +198,8 @@ Rules:
 
 **When:** each time a change or an agent task needs integration testing
 
+**Who:** platform team, at the release manager's request
+
 ### Prompt
 
 ```text
@@ -220,12 +234,16 @@ Rules:
 
 **When:** every week, from the CI run history
 
+**Who:** release manager, with the platform team
+
+**Schedule:** yes, once it has worked by hand
+
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
 
 ```text
-Find retry loops in this CI history. The counts come from the export, so compute and show them.
+Find retry loops in this CI history. The counts come from the export.
 
 Run history: change ID, author type, job, commit, result, minutes: [paste]
 Our cap: [three] failures in a row on the same job
@@ -238,6 +256,7 @@ Give:
 5. cost of the loops at [price] per minute.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Report code fixes and repeated runs with no code change separately.
 - Don't name a cause without the log line that shows it.
 ```
@@ -255,12 +274,14 @@ Rules:
 
 **When:** before agents get access to the shared runners, then weekly
 
+**Who:** platform team, at the release manager's request
+
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 
 ### Prompt
 
 ```text
-Propose runner classes from this queue data. Compute from the numbers and show the sums.
+Propose runner classes from this queue data.
 
 Builds for the last 10 working days: start request time, start time, minutes, class of work (release, hotfix, person, agent), runner type: [paste]
 Runners we have, by type: [paste]
@@ -274,6 +295,7 @@ Give:
 5. targets built that the change didn't affect, if the data shows it.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Release and hotfix runners are never lent.
 - If the data has no class of work, say what field we need to add.
 ```
@@ -290,6 +312,8 @@ Rules:
 ## Play 8.9: Have AI draft pipeline steps from the release engineers' scripts and history, and review the draft as code.
 
 **When:** once per manual release step, starting with the one only one person can do
+
+**Who:** release engineer
 
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -328,6 +352,8 @@ Rules:
 
 **When:** at setup, then every quarter and at each new repository
 
+**Who:** platform lead
+
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
 ### Prompt
@@ -364,12 +390,14 @@ Rules:
 
 **When:** each time a new agent version, model, or shared instruction file is ready
 
+**Who:** platform lead
+
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
 ### Prompt
 
 ```text
-Compare two versions of a coding agent from a pilot. Compute from the data and show the counts.
+Compare two versions of a coding agent from a pilot. Show the counts behind each measure.
 
 Per merged change, for each version: version, size, retries, review rounds, sent back or not, failure or rollback, cost: [paste]
 Limits agreed before the pilot: [paste]
@@ -382,6 +410,7 @@ Then:
 4. recommend widen, hold or go back, with the reason in one sentence.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Don't average over a measure that's outside its limit.
 - A difference based on fewer than ten events is "too few to compare."
 ```
@@ -398,6 +427,8 @@ Rules:
 ## Play 8.12: Build release defaults into the starter templates that agents copy.
 
 **When:** each time a team creates a service, and once a year for old ones
+
+**Who:** platform lead
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
@@ -431,6 +462,8 @@ Rules:
 ## Play 8.13: Plan build runners and artifact storage for agent load, which arrives around the clock and in bursts.
 
 **When:** every quarter, or when release builds start to wait
+
+**Who:** platform lead
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 

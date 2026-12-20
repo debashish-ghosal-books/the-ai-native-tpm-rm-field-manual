@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** once per program, then a review each quarter
 
+**Who:** TPM and release manager
+
 **Use with:** [Decision rights](../program/decision-rights.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -41,6 +43,8 @@ Rules:
 ## Play 3.2: Let agents open and test changes, and keep approval and merge with people.
 
 **When:** before an agent gets access, then a log review each month
+
+**Who:** release manager, with the platform team
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
@@ -79,6 +83,8 @@ Audit log: [paste]
 
 **When:** a few times each quarter, and after any change to a packet or its prompt
 
+**Who:** TPM or release manager
+
 ### Prompt
 
 ```text
@@ -114,6 +120,8 @@ Rules:
 
 **When:** a count each week, a review each month, and before anyone's leave
 
+**Who:** PMO lead
+
 ### Prompt
 
 ```text
@@ -132,6 +140,7 @@ Show:
 Then, for each type in list 2 or 3, say which of these fits and why: automatic check, batch into one decision, second approver, fewer open changes.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Show the count behind every percentage.
 - Don't conclude that anyone was careless. The data shows load and time only.
 ```
@@ -149,6 +158,10 @@ Rules:
 
 **When:** at every model, vendor, or exception approval, then a weekly check
 
+**Who:** PMO lead
+
+**Schedule:** yes, once it has worked by hand
+
 ### Prompt
 
 ```text
@@ -163,6 +176,7 @@ For each decision:
 - give the days left until its end date.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - If a fact isn't in what I pasted, write NOT CHECKED. Don't rely on what you remember about prices, models or laws.
 - Don't recommend renewing or withdrawing. The owner decides.
 - Put decisions past their end date first.
@@ -180,6 +194,8 @@ Rules:
 ## Play 3.6: Name an owner for every agent, who answers for what it does.
 
 **When:** before an agent identity is created, then each quarter
+
+**Who:** PMO lead, with the platform team
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 

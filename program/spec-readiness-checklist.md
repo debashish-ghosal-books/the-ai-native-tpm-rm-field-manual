@@ -26,8 +26,9 @@ Fill this in before an AI program gets people or budget, on one page.
 | Best option without AI | | | | |
 | AI option | | | | |
 
-- **Break-even:** the success rate at which the AI option earns no more than the one without AI: [rate]
-- **Stop condition:** [result, measured how, by what date]
+- **Payback time finance allows:** [months]
+- **Break-even:** the success rate at which the AI option pays back its extra build cost in that time, compared with the option without AI: [rate]
+- **Stop condition,** at or above the break-even**:** [result, measured how, by what date]
 - **Decided by:** [name] · **Decision date:** [date]
 - **Runs as:** [fixed plan for these parts, short experiments for those]
 - **Benefit owner after launch** (Play 7.6)**:** [name]

@@ -143,6 +143,32 @@ Use the measures the executives already use (Play 2.9), so the board sees the sa
 | Quarterly | Decision-rights table ([Appendix E](decision-rights.md)), charter, task sort, AI tool and project review, board report | |
 | Yearly | Review the rhythm itself; review the AI risk appetite (Play 17.3) | |
 
+## Part 10: Shared People, by Fortnight (Play 6.2)
+
+List anyone two or more programs need in the same two weeks. The days come from each program's plan, and the days available come from the person's manager.
+
+| Person | Program 1 | Program 2 | Program 3 | Days wanted | Days available | Decision, and who made it |
+|---|---|---|---|---|---|---|
+| Security reviewer | | | | | | |
+| Evaluation owner | | | | | | |
+| Privacy or legal reviewer | | | | | | |
+| Release manager | | | | | | |
+| Change window slots | | | | | | |
+
+## Part 11: Communication Plan (Play 6.8)
+
+| Who | What they care about | What they decide | What they hear, and how often | Who tells them | May AI draft it? |
+|---|---|---|---|---|---|
+| Sponsor | | | Weekly brief, and each ask | | Yes, checked by [name] |
+| Finance | | | Monthly forecast | | Yes, from finished numbers |
+| Partner teams | | | Dependency dates, when one moves | | Yes |
+| Change board | | | Standard changes, monthly sample | | Yes |
+| Support | | | What changes for customers, two weeks ahead | | Yes |
+| Customers with contracts | | | AI behavior changes (Play 11.15) | | Yes, with legal's approval |
+| Staff whose work changes | | | What they lose, and when they'll know more (Play 17.5) | Their own manager | No |
+
+Review it when a date moves, since the people who need to hear about it are the ones most often missed.
+
 ## Prompts
 
 - **Status (Play 2.1):** "Here are the rating definitions, then the exports and last week's report. Rate every item, citing the ticket, pull request, or run behind each rating, dated before [review date]. Where you find no evidence, write [CONFIRM: evidence] instead of a color. List the changes since last week."

@@ -10,7 +10,7 @@ This isn't a study guide, and it doesn't cover any exam in full. The organizatio
 
 | Topic, paraphrased | Plays |
 |---|---|
-| Shared vision, stakeholders, and expectations | 1.3, 6.8, 17.2, 17.5 |
+| Shared vision, stakeholders, and communication | 1.3, 2.10, 6.8, 17.2, 17.5 |
 | Conflict and team leadership | 2.7, 16.5, and the scripts in every chapter |
 | Knowledge transfer, transition, and closure | 11.7, 16.1 |
 | Planning approach, and integrated plan | 4.10, 6.1 |

@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** before someone leaves or changes role, and after every incident
 
+**Who:** TPM or release manager
+
 **Use with:** [Ladder and interview exercises](../people/ladder-competency-matrix-and-interview-exercises.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -38,6 +40,8 @@ Rules:
 ## Play 16.2: Build the technical depth the role now needs, starting with a real audit.
 
 **When:** one artifact a month, and in a new hire's first four weeks
+
+**Who:** TPM or release manager
 
 **Use with:** [Ladder and interview exercises](../people/ladder-competency-matrix-and-interview-exercises.md)
 
@@ -73,6 +77,8 @@ Rules:
 ## Play 16.3: Publish one ladder for program and release roles, built around the work AI doesn't do, and reward by it.
 
 **When:** once to publish, then at every review cycle
+
+**Who:** PMO lead
 
 **Use with:** [Ladder and interview exercises](../people/ladder-competency-matrix-and-interview-exercises.md)
 
@@ -110,6 +116,8 @@ Rules:
 ## Play 16.4: Interview with AI allowed, on work that has planted problems.
 
 **When:** for every open program or release role
+
+**Who:** PMO lead
 
 **Use with:** [Ladder and interview exercises](../people/ladder-competency-matrix-and-interview-exercises.md)
 
@@ -149,6 +157,8 @@ Rules:
 
 **When:** within two weeks of a task moving to an agent, then every two weeks for three months
 
+**Who:** PMO lead
+
 ### Prompt
 
 ```text
@@ -185,6 +195,8 @@ Rules:
 
 **When:** monthly, as releases grow
 
+**Who:** PMO lead, with the release manager
+
 **Use with:** [Ladder and interview exercises](../people/ladder-competency-matrix-and-interview-exercises.md)
 
 ### Prompt
@@ -204,7 +216,8 @@ Give:
 6. shifts with more than [number] night pages, without naming people.
 
 Rules:
-- Compute from the log. Don't estimate.
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
+- Use only the log. Don't estimate.
 - Deleting an alert needs the service owner's yes. Say who to ask.
 ```
 

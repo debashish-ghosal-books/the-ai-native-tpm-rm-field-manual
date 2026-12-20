@@ -8,8 +8,8 @@ Use this scorecard for every release candidate. The pipeline collects the eviden
 
 | Tier | What puts a change in it | Approvers | Rollout steps (Play 12.1) |
 |---|---|---|---|
-| Top | Payment, identity, personal data, or core flows. A new AI feature, a new model, a new source of retrieval data, and any change to an AI feature that takes actions or answers on money, health, or legal rights | The release manager or the tier's named owner, on the evidence bundle | Internal users, an opted-in group, then wider stages, with the full watch time at each |
-| Middle | Any other change a customer can see, including prompt and setting edits inside an AI feature's approved purpose | The code owner or the AI feature's owner, plus a second person for a prompt edit | Internal users, one small external stage, then everyone |
+| Top | Payment, identity, personal data, or core flows. A new AI feature, a new model, a new source of retrieval data, a new action an AI feature can take, and any edit to its instructions for answers on money, health, or legal rights | The release manager or the tier's named owner, on the evidence bundle | Internal users, an opted-in group, then wider stages, with the full watch time at each |
+| Middle | Any other change a customer can see, including other prompt and setting edits inside an AI feature's approved purpose | The code owner or the AI feature's owner, plus a second person for a prompt edit | Internal users, one small external stage, then everyone |
 | Lower | Changes no customer can see that a flag or a rollback reverses in minutes, such as a change to an internal tool | One code owner | Straight to everyone, with automatic rollback on |
 
 These tiers are a starting point, and the release team adjusts them to what has failed before. The pipeline computes the tier from what the change touches, such as file paths, services, and configuration keys. A person may raise a tier, and only the release team may lower one.
@@ -22,6 +22,7 @@ The tiers below are a starting point. Any blocking item that's missing or failed
 |---|---|---|---|---|
 | Tests and verification results | All | Yes | | |
 | Evaluation results against the thresholds for each category, including refusals (Play 11.9) | Every AI change | Yes | | |
+| Score on 100 recent questions the team hasn't worked on (Play 13.2) | New AI features and new models | Yes | | |
 | Security scans | All | Yes | | |
 | Flag states, with both states tested | Top, middle | Yes | | |
 | Rollback test | Top | Yes | | |

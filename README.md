@@ -28,9 +28,9 @@ It has 160 numbered plays in 17 chapters, each written as What, Why, and How wit
 
 | Folder | What it holds | From the book |
 |---|---|---|
-| [`plays/`](plays/) | A prompt and a checklist for each of the 160 plays, in one file per chapter | The [P] and [C] markers |
+| [`plays/`](plays/) | A prompt and a checklist for each of the 160 plays, with who does it and whether it can run on a schedule, in one file per chapter | The [P], [C], and [S] markers |
 | [`program/`](program/) | The spec readiness checklist with a business case form, the dependency contract template, the decision-rights table, the CI and AI cost worksheet, and the steering committee and weekly brief templates | Appendices A, B, E, G, and K |
-| [`release/`](release/) | The go/no-go scorecard by risk tier, the staged rollout and rollback runbook, the AI release checklist, and the client release, store submission, and hotfix checklist | Appendices C, H, I, and J |
+| [`release/`](release/) | The go/no-go scorecard by risk tier, the staged rollout and rollback runbook with a cutover runbook, the AI release checklist, and the client release, store submission, and hotfix checklist | Appendices C, H, I, and J |
 | [`policy/`](policy/) | The privacy, security, and AI compliance intake matrix, and the merge-time and supply-chain policy pack | Appendices D and F |
 | [`people/`](people/) | The ladder, competency matrix, and interview exercises, and the official outlines for project, program, and release work matched to the plays | Appendices L and O |
 | [`rollout/`](rollout/) | The 90-day plan for one program | Appendix M |

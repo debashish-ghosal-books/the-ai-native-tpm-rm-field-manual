@@ -9,7 +9,7 @@ Use this runbook for every web, SaaS, and API release, and for every AI configur
 - [ ] Code and AI configuration each have a version, and the release record names the pair that's live now and the last pair that ran within its limits (Plays 12.3 and 13.1).
 - [ ] The rollback was tested in staging, and the result is in the evidence bundle, for every top-tier release (Play 12.3).
 - [ ] Every new flag has an owner, a purpose, and a removal date (Play 12.4).
-- [ ] Every migration is split into expand, migrate, and contract steps, and the pull request states the migration order and what a rollback doesn't undo (Play 12.7).
+- [ ] Every migration is split into expand, migrate, and contract steps, with the code off the old column at least one release before the drop, and the pull request states the migration order and what a rollback doesn't undo (Play 12.7).
 - [ ] A change that spans services has a release plan with the deploy order, the compatibility at each step, and the rollback order. To add a field or a call, deploy the service that provides it first. To remove one, move every user off it first, and remove it last. For a new event, the consumers go out before anyone sends it. The new behavior turns on by flag only after every step is out (Play 14.6).
 - [ ] An agent-rewritten service has run on shadow traffic, with side effects switched off, and a person has explained every difference (Play 12.5).
 - [ ] Alerts exist for slow answers as well as failed ones, and the switch to the fallback model works on both (Plays 11.4 and 12.3).
@@ -94,5 +94,34 @@ The pipeline, the flag system, and the AI configuration pipeline emit a change e
 Use the last 13 weeks, and show the number of changes and failures next to each rate. Compare two columns only when each has at least 100 changes and 10 failures (a starting point).
 
 Flags past their removal date, by owner: [list]. When a flag has stayed at one state for the agreed time, an agent opens the removal change and the owner reviews it.
+
+## Part 9: Cutover Runbook (Play 14.9)
+
+Use it when a release can't go out in stages, such as a quarterly core release, a data move, or the switch to a new system.
+
+**System:** [name] · **Window:** [start] to [end] · **Decides go or turn back:** [name], reachable at [number] · **Last time to turn back:** [time the business opens, minus the restore time, minus one hour]
+
+**Before the window**
+
+- [ ] Rehearsed in full on a copy with real data volumes, with the time written down for every step
+- [ ] Restore from backup rehearsed and timed, since it sets the last time to turn back
+- [ ] Recorded requests ready to replay, with the old system's answers saved
+- [ ] Every team and vendor in the runbook has a named person awake, with a phone number someone has tested
+- [ ] Agents paused on every system in the runbook, and merges held
+- [ ] Customers, support, and the change board told the window and what they'll see
+
+| Time | Step | Who | Rehearsal took | Done at | Stop if |
+|---|---|---|---|---|---|
+| | Pause agents and hold writes | | | | |
+| | Back up, and prove the restore on one table | | | | |
+| | Install or move | | | | |
+| | Replay requests and compare with the old answers | | | | |
+| | **Go or turn back** | | | | |
+| | Release held writes in batches | | | | |
+| | Open, and watch by the hour | | | | |
+
+**Prompt for the comparison:** "Here are the same requests answered by the old system and the new one. Group the pairs that differ by cause, with the count and three examples for each. Put every pair you can't explain in a group called 'unexplained.' Don't say whether to go ahead."
+
+**Afterward:** record how long each step really took, put the differences from the rehearsal in the next runbook, and turn agents back on one system at a time.
 
 [Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for the rollout ladder, rollback triggers per guardrail, SLOs with burn-rate alerts, migration order in pull request descriptions, the merge order and deploy plan, and the postmortem (Plays 12.1, 12.3, 12.7, 12.9, and 14.6).

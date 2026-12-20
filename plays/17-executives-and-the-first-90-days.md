@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** at each executive review, and the day someone asks
 
+**Who:** PMO lead
+
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md) · [90-day checklist](../rollout/90-day-rollout-checklist.md)
 
 ### Prompt
@@ -44,6 +46,8 @@ Rules:
 
 **When:** before the first gate blocks anyone, then monthly on exceptions
 
+**Who:** PMO lead
+
 **Use with:** [90-day checklist](../rollout/90-day-rollout-checklist.md)
 
 ### Prompt
@@ -63,6 +67,7 @@ Give:
 5. the two objections most likely to come, with a fair answer.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Leave out names of people. Name the gap.
 - If a cost is a guess, label it.
 - Include any bypass that did no harm. Leaving it out will be noticed.
@@ -80,6 +85,8 @@ Rules:
 ## Play 17.3: Ask executives for a written AI risk appetite.
 
 **When:** once a year, and after any serious AI incident
+
+**Who:** PMO lead
 
 **Use with:** [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md)
 
@@ -117,6 +124,8 @@ Rules:
 
 **When:** at goal setting, then each quarter
 
+**Who:** PMO lead
+
 ### Prompt
 
 ```text
@@ -149,6 +158,8 @@ Rules:
 ## Play 17.5: Run the people side of the change, starting with who loses something.
 
 **When:** before the rollout starts, then weekly until day 90
+
+**Who:** PMO lead
 
 **Use with:** [90-day checklist](../rollout/90-day-rollout-checklist.md)
 
@@ -189,6 +200,8 @@ Rules:
 
 **When:** once per company, then once per program
 
+**Who:** PMO lead
+
 **Use with:** [90-day checklist](../rollout/90-day-rollout-checklist.md)
 
 ### Prompt
@@ -210,6 +223,7 @@ Give:
 6. the numbers to compare on day 90, and which are too small to prove anything.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Add up the days of work per person. If it's over what's available, cut rows.
 - No gate turns on before its baseline exists.
 ```
@@ -227,6 +241,8 @@ Rules:
 ## Play 17.7: Move from the rollout to a regular operating rhythm, up to the board report.
 
 **When:** on day 90, then on its own calendar
+
+**Who:** PMO lead
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
 

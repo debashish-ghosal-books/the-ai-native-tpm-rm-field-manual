@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** at every release to customers
 
+**Who:** release manager
+
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -41,6 +43,8 @@ Rules:
 ## Play 12.2: Run design-partner betas for AI features, and turn the partners' feedback into evaluation cases.
 
 **When:** four to eight weeks before general release of a new AI feature
+
+**Who:** TPM, with product
 
 **Use with:** [AI release checklist](../release/ai-release-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -79,6 +83,8 @@ Rules:
 
 **When:** once to set up, tested at each top-tier release
 
+**Who:** release manager, with the platform team
+
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -115,6 +121,10 @@ Rules:
 
 **When:** weekly report, with a build check at all times
 
+**Who:** release manager, with the engineering teams
+
+**Schedule:** yes, once it has worked by hand
+
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
 
 ### Prompt
@@ -149,6 +159,8 @@ Rules:
 ## Play 12.5: Test AI-rewritten services on shadow traffic before switching.
 
 **When:** before live traffic moves to a service an agent rewrote
+
+**Who:** engineering team, at the release manager's request
 
 ### Prompt
 
@@ -186,6 +198,8 @@ Rules:
 
 **When:** after every rollout step
 
+**Who:** platform team, at the release manager's request
+
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
 
 ### Prompt
@@ -221,6 +235,8 @@ Rules:
 
 **When:** at every database change
 
+**Who:** platform team, at the release manager's request
+
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -249,7 +265,7 @@ Rules:
 
 - [ ] Check in the build blocks drops, renames, and type changes in one step
 - [ ] Previous version of the code tested against the new database
-- [ ] Remove step comes at least one release later
+- [ ] Code stops using the old column in one release, and the column is dropped in a later one
 - [ ] Locks checked against table size and busy hours
 - [ ] Pull request says what a rollback won't undo
 - [ ] Rule written in the agent instruction file
@@ -258,12 +274,14 @@ Rules:
 
 **When:** monthly, over the last 13 weeks
 
+**Who:** release manager
+
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
 
 ### Prompt
 
 ```text
-Compute and explain our change failure rates by group. Show the counts.
+Explain our change failure rates by group. Show the counts.
 
 Changes in the last 13 weeks: ID, date, author type, kind: [paste]
 Incidents and rollbacks, with the change that caused each: [paste]
@@ -277,6 +295,7 @@ Give:
 5. incidents with no change linked, as a share of the total.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Don't call a rate better or worse when the counts are too small. Say so.
 - Don't explain a rise with a cause that isn't in the data.
 ```
@@ -293,6 +312,8 @@ Rules:
 ## Play 12.9: Define incident severity for harmful or wrong AI output, not only for outages.
 
 **When:** once to set up, then at every report of a harmful answer
+
+**Who:** release manager
 
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 

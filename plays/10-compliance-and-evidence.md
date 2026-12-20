@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** before an AI feature or agent starts logging, then each quarter
 
+**Who:** TPM, with privacy
+
 **Use with:** [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md) · [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -43,6 +45,8 @@ Rules:
 
 **When:** at every release, with a control map reviewed each year
 
+**Who:** release manager, with the platform team
+
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md)
 
 ### Prompt
@@ -79,12 +83,14 @@ Rules:
 
 **When:** before launch, at each new model, and every quarter
 
+**Who:** TPM, with legal and the feature's team
+
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [AI release checklist](../release/ai-release-checklist.md)
 
 ### Prompt
 
 ```text
-Compare this AI feature's results across groups. Compute from the counts and show them.
+Compare this AI feature's results across groups.
 
 Result that matters to the customer: [for example, answered correctly without a call]
 Counts per group: group, people or conversations, successes: [paste]
@@ -98,6 +104,7 @@ Give:
 5. five cases to add to the evaluation set.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Don't guess anyone's group from a name, spelling or address.
 - Don't say the feature is fair or legal. Report the gaps.
 ```
@@ -115,6 +122,8 @@ Rules:
 ## Play 10.4: Pre-approve compliance patterns for common AI use cases.
 
 **When:** once per common AI use, then when a law or a provider's terms change
+
+**Who:** PMO lead, with legal and privacy
 
 **Use with:** [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md) · [AI release checklist](../release/ai-release-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -150,6 +159,8 @@ Rules:
 
 **When:** at program start, then every quarter
 
+**Who:** PMO lead, with legal
+
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md) · [AI release checklist](../release/ai-release-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -184,6 +195,8 @@ Rules:
 ## Play 10.6: Replay one past release for an auditor in an hour.
 
 **When:** every quarter, on a release older than 90 days
+
+**Who:** release manager
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md)
 

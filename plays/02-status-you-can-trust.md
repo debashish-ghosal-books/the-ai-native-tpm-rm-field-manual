@@ -6,6 +6,10 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** every week, on report day
 
+**Who:** TPM
+
+**Schedule:** yes, once it has worked by hand
+
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -49,6 +53,8 @@ Last week's report: [paste]
 
 **When:** every week, before anyone else sees the report
 
+**Who:** TPM
+
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -64,6 +70,7 @@ List A is the export. List B is the drafted report.
 4. Quote every sentence in B that describes size or severity without a number, such as minor, slight, mostly, or on track.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Don't judge which list is right. Don't rewrite the report.
 - Count the rows in A and in B by type, and show both counts.
 - If nothing differs in a section, write NONE.
@@ -93,6 +100,10 @@ Second pass, what's wrong:
 
 **When:** every week, before the report is drafted
 
+**Who:** TPM
+
+**Schedule:** yes, once it has worked by hand
+
 ### Prompt
 
 ```text
@@ -107,6 +118,7 @@ Flag an item under each check it fails:
 4. UNTRACKED: a merged pull request that names no tracker ID.
 
 Rules:
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Show the two facts that conflict, each with its ID and date.
 - Don't fix anything, and don't guess which side is right.
 - If the export has no field for something, say so once at the top.
@@ -130,6 +142,8 @@ Pull requests: [paste]
 ## Play 2.4: Stop AI meeting notes from creating commitments nobody made.
 
 **When:** after every meeting an AI assistant records
+
+**Who:** TPM
 
 ### Prompt
 
@@ -169,6 +183,8 @@ People in the meeting: [paste]
 
 **When:** once per tracker, then a daily query and a review each quarter
 
+**Who:** TPM, with the tracker's administrator
+
 ### Prompt
 
 ```text
@@ -204,6 +220,8 @@ Change history: [paste]
 ## Play 2.6: Bind every AI-drafted program artifact to one shared schema with stable IDs.
 
 **When:** once per artifact type, then at every schema change
+
+**Who:** TPM
 
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -242,6 +260,8 @@ Artifact: [paste]
 
 **When:** the hour a launch blocker or a cross-system outage needs several teams
 
+**Who:** TPM or release manager
+
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
 
 ### Prompt
@@ -277,6 +297,8 @@ Chat since the last update: [paste]
 ## Play 2.8: Hand programs across time zones in writing, including who owns the agents' overnight output.
 
 **When:** at the end of every working day, at each site
+
+**Who:** TPM or release manager
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -314,6 +336,10 @@ Sources: [paste]
 
 **When:** refreshed each week, reviewed each month
 
+**Who:** PMO lead
+
+**Schedule:** yes, once it has worked by hand
+
 ### Prompt
 
 ```text
@@ -344,6 +370,8 @@ Rules:
 ## Play 2.10: Use steering meetings for decisions, and written updates for status.
 
 **When:** a day before every steering meeting
+
+**Who:** PMO lead, with the TPM
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
 

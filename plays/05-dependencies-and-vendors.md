@@ -6,6 +6,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **When:** on every pull request that touches an interface
 
+**Who:** TPM, with the platform team
+
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
 ### Prompt
@@ -41,6 +43,8 @@ Rules:
 
 **When:** the day a dependency is found, then every week
 
+**Who:** TPM
+
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -71,6 +75,8 @@ Rules:
 ## Play 5.3: Generate stubs from the registered contract, so consumer teams can start before the provider ships.
 
 **When:** the day the interface is agreed and the code isn't ready
+
+**Who:** engineering teams, at the TPM's request
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
@@ -105,6 +111,10 @@ Rules:
 ## Play 5.4: Escalate a dependency by rule while there's still slack, with its cost of delay.
 
 **When:** every morning, from the contract fields
+
+**Who:** TPM
+
+**Schedule:** yes, once it has worked by hand
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
@@ -144,6 +154,8 @@ Rules:
 
 **When:** at the start of a migration, then every week until it's done
 
+**Who:** TPM, with the platform team
+
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
 ### Prompt
@@ -180,6 +192,10 @@ Rules:
 
 **When:** a daily check, with a sample reviewed each month
 
+**Who:** TPM, with the platform team
+
+**Schedule:** yes, once it has worked by hand
+
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
 ### Prompt
@@ -215,6 +231,8 @@ Rules:
 
 **When:** as soon as a program plans an AI feature, then each month
 
+**Who:** TPM
+
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md) · [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
 ### Prompt
@@ -245,6 +263,8 @@ Rules:
 ## Play 5.8: Put the documents and data behind a retrieval-based AI feature on the plan, with owners and a refresh schedule.
 
 **When:** before the first index is built, then at every content change
+
+**Who:** TPM, with the documents' owners
 
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
 
@@ -281,6 +301,8 @@ Rules:
 
 **When:** once to set up, then at every new interface and each quarter
 
+**Who:** PMO lead, with the platform team
+
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
 ### Prompt
@@ -315,6 +337,8 @@ Then write a two-line message to each owner asking them to confirm or correct th
 
 **When:** whenever a dependency's date moves, and before each steering meeting
 
+**Who:** PMO lead
+
 ### Prompt
 
 ```text
@@ -345,6 +369,8 @@ Rules:
 ## Play 5.11: Hold AI vendors, delivery partners, and contractors to written service levels.
 
 **When:** each month with every vendor, and at every renewal
+
+**Who:** PMO lead, with procurement
 
 ### Prompt
 
@@ -379,6 +405,8 @@ Rules:
 ## Play 5.12: Bring AI vendors and models in through one review path.
 
 **When:** every time a team asks for a new AI tool, model, or vendor
+
+**Who:** PMO lead, with security, privacy, legal, and procurement
 
 **Use with:** [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md)
 
@@ -415,6 +443,8 @@ Rules:
 
 **When:** each quarter, and the hour a provider's notice or outage arrives
 
+**Who:** PMO lead, with the platform team
+
 ### Prompt
 
 ```text
@@ -431,7 +461,7 @@ Report:
 4. Features with no fallback, or whose fallback is in the same group.
 
 Rules:
-- Set out the sums so I can check them in a spreadsheet.
+- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
 - Don't rank features by importance. The sponsor does that.
 ```
 
@@ -447,6 +477,8 @@ Rules:
 ## Play 5.14: Run a week with the agents switched off, and see which dates move.
 
 **When:** twice a year, never in a release week or a freeze
+
+**Who:** PMO lead, with the release manager
 
 ### Prompt
 
