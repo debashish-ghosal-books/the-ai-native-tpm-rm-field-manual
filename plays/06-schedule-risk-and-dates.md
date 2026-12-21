@@ -47,6 +47,8 @@ Rules:
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
 
+**Skill:** [`tpm-6-2-narrowest-gate`](../skills/tpm-6-2-narrowest-gate/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -84,6 +86,8 @@ Rules:
 **Who:** TPM
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
+
+**Skill:** [`tpm-6-3-forecast-simulation`](../skills/tpm-6-3-forecast-simulation/SKILL.md)
 
 ### Prompt
 
@@ -128,6 +132,8 @@ Rules:
 
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
+**Skill:** [`tpm-6-4-milestone-signals`](../skills/tpm-6-4-milestone-signals/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -163,6 +169,8 @@ Rules:
 **Who:** TPM
 
 **Schedule:** yes, once it has worked by hand
+
+**Skill:** [`tpm-6-5-risk-triggers`](../skills/tpm-6-5-risk-triggers/SKILL.md)
 
 ### Prompt
 
@@ -312,6 +320,8 @@ Rules:
 **When:** a log entry at every forecast, a score each quarter
 
 **Who:** PMO lead
+
+**Skill:** [`tpm-6-9-forecast-scoring`](../skills/tpm-6-9-forecast-scoring/SKILL.md)
 
 ### Prompt
 

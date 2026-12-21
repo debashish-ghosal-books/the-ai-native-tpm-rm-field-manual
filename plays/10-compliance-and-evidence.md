@@ -49,6 +49,8 @@ Rules:
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md)
 
+**Skill:** [`tpm-10-2-audit-summary`](../skills/tpm-10-2-audit-summary/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -86,6 +88,8 @@ Rules:
 **Who:** TPM, with legal and the feature's team
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [AI release checklist](../release/ai-release-checklist.md)
+
+**Skill:** [`tpm-10-3-group-results`](../skills/tpm-10-3-group-results/SKILL.md)
 
 ### Prompt
 
@@ -163,6 +167,8 @@ Rules:
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md) · [AI release checklist](../release/ai-release-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
+**Skill:** [`tpm-10-5-obligation-watch`](../skills/tpm-10-5-obligation-watch/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -199,6 +205,8 @@ Rules:
 **Who:** release manager
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md)
+
+**Skill:** [`tpm-10-6-release-replay`](../skills/tpm-10-6-release-replay/SKILL.md)
 
 ### Prompt
 

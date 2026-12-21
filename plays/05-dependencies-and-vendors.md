@@ -10,6 +10,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
+**Skill:** [`tpm-5-1-interface-change-notice`](../skills/tpm-5-1-interface-change-notice/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -118,6 +120,8 @@ Rules:
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
+**Skill:** [`tpm-5-4-dependency-triggers`](../skills/tpm-5-4-dependency-triggers/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -158,6 +162,8 @@ Rules:
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
+**Skill:** [`tpm-5-5-migration-tracker`](../skills/tpm-5-5-migration-tracker/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -197,6 +203,8 @@ Rules:
 **Schedule:** yes, once it has worked by hand
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
+
+**Skill:** [`tpm-5-6-vendor-changelog-watch`](../skills/tpm-5-6-vendor-changelog-watch/SKILL.md)
 
 ### Prompt
 
@@ -305,6 +313,8 @@ Rules:
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
+**Skill:** [`tpm-5-9-consumer-list`](../skills/tpm-5-9-consumer-list/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -371,6 +381,8 @@ Rules:
 **When:** each month with every vendor, and at every renewal
 
 **Who:** PMO lead, with procurement
+
+**Skill:** [`tpm-5-11-vendor-monthly-review`](../skills/tpm-5-11-vendor-monthly-review/SKILL.md)
 
 ### Prompt
 
@@ -444,6 +456,8 @@ Rules:
 **When:** each quarter, and the hour a provider's notice or outage arrives
 
 **Who:** PMO lead, with the platform team
+
+**Skill:** [`tpm-5-13-shared-model-map`](../skills/tpm-5-13-shared-model-map/SKILL.md)
 
 ### Prompt
 

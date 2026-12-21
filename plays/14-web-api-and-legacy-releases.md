@@ -86,6 +86,8 @@ Rules:
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
+**Skill:** [`tpm-14-3-tool-definition-test`](../skills/tpm-14-3-tool-definition-test/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -387,6 +389,8 @@ Rules:
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
+**Skill:** [`tpm-14-11-deprecation-tracker`](../skills/tpm-14-11-deprecation-tracker/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -426,6 +430,8 @@ Rules:
 **Who:** platform team, at the release manager's request
 
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
+
+**Skill:** [`tpm-14-12-change-suspects`](../skills/tpm-14-12-change-suspects/SKILL.md)
 
 ### Prompt
 

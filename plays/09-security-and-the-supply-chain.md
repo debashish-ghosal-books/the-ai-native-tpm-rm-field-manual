@@ -10,6 +10,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
+**Skill:** [`tpm-9-1-new-package-check`](../skills/tpm-9-1-new-package-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -196,6 +198,8 @@ Rules:
 
 **Use with:** [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md) · [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
+**Skill:** [`tpm-9-6-ai-component-intake`](../skills/tpm-9-6-ai-component-intake/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -303,6 +307,8 @@ Rules:
 **When:** once to set up, then every quarter
 
 **Who:** platform lead, with security
+
+**Skill:** [`tpm-9-9-key-access-check`](../skills/tpm-9-9-key-access-check/SKILL.md)
 
 ### Prompt
 

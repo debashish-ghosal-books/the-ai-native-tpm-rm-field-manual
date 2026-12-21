@@ -8,6 +8,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Who:** TPM, with the data's owner and privacy
 
+**Skill:** [`tpm-4-1-data-readiness-profile`](../skills/tpm-4-1-data-readiness-profile/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -87,6 +89,8 @@ Rules:
 
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
+**Skill:** [`tpm-4-3-prd-source-check`](../skills/tpm-4-3-prd-source-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -164,6 +168,8 @@ Spec: [paste]
 
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md)
 
+**Skill:** [`tpm-4-5-requirement-conflicts`](../skills/tpm-4-5-requirement-conflicts/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -200,6 +206,8 @@ Rules:
 **Who:** TPM, with the engineering manager
 
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
+
+**Skill:** [`tpm-4-6-prototype-gap-list`](../skills/tpm-4-6-prototype-gap-list/SKILL.md)
 
 ### Prompt
 
@@ -390,6 +398,8 @@ Rules:
 **Who:** PMO lead
 
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
+
+**Skill:** [`tpm-4-11-intake-tier`](../skills/tpm-4-11-intake-tier/SKILL.md)
 
 ### Prompt
 

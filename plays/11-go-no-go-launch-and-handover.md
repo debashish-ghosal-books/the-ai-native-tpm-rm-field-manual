@@ -49,6 +49,8 @@ Rules:
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 
+**Skill:** [`tpm-11-2-cost-per-request-check`](../skills/tpm-11-2-cost-per-request-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -205,6 +207,8 @@ Rules:
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [AI release checklist](../release/ai-release-checklist.md)
 
+**Skill:** [`tpm-11-6-claims-check`](../skills/tpm-11-6-claims-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -240,6 +244,8 @@ Rules:
 **Who:** TPM
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md)
+
+**Skill:** [`tpm-11-7-launch-ticket-triage`](../skills/tpm-11-7-launch-ticket-triage/SKILL.md)
 
 ### Prompt
 
@@ -511,6 +517,8 @@ Rules:
 **Who:** release manager
 
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
+
+**Skill:** [`tpm-11-14-release-notes`](../skills/tpm-11-14-release-notes/SKILL.md)
 
 ### Prompt
 

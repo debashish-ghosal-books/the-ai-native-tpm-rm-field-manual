@@ -48,6 +48,8 @@ Rules:
 
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
 
+**Skill:** [`tpm-13-2-evaluation-gate`](../skills/tpm-13-2-evaluation-gate/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -129,6 +131,8 @@ Rules:
 
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
 
+**Skill:** [`tpm-13-4-model-retirement-watch`](../skills/tpm-13-4-model-retirement-watch/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -173,6 +177,8 @@ Rules:
 **Schedule:** yes, once it has worked by hand
 
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
+
+**Skill:** [`tpm-13-5-drift-watch`](../skills/tpm-13-5-drift-watch/SKILL.md)
 
 ### Prompt
 

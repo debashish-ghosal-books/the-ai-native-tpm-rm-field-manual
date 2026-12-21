@@ -10,6 +10,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
+**Skill:** [`tpm-12-1-stage-check`](../skills/tpm-12-1-stage-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -127,6 +129,8 @@ Rules:
 
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
 
+**Skill:** [`tpm-12-4-flag-cleanup`](../skills/tpm-12-4-flag-cleanup/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -161,6 +165,8 @@ Rules:
 **When:** before live traffic moves to a service an agent rewrote
 
 **Who:** engineering team, at the release manager's request
+
+**Skill:** [`tpm-12-5-shadow-diff`](../skills/tpm-12-5-shadow-diff/SKILL.md)
 
 ### Prompt
 
@@ -277,6 +283,8 @@ Rules:
 **Who:** release manager
 
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
+
+**Skill:** [`tpm-12-8-failure-rate-by-kind`](../skills/tpm-12-8-failure-rate-by-kind/SKILL.md)
 
 ### Prompt
 

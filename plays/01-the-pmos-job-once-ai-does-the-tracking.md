@@ -135,8 +135,6 @@ Rules:
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
 
-**Skill:** [`tpm-1-4-quarterly-results`](../skills/tpm-1-4-quarterly-results/SKILL.md)
-
 ### Prompt
 
 ```text

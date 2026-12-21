@@ -10,6 +10,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Use with:** [Ladder and interview exercises](../people/ladder-competency-matrix-and-interview-exercises.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
+**Skill:** [`tpm-16-1-know-how-interview`](../skills/tpm-16-1-know-how-interview/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -198,6 +200,8 @@ Rules:
 **Who:** PMO lead, with the release manager
 
 **Use with:** [Ladder and interview exercises](../people/ladder-competency-matrix-and-interview-exercises.md)
+
+**Skill:** [`tpm-16-6-on-call-load`](../skills/tpm-16-6-on-call-load/SKILL.md)
 
 ### Prompt
 

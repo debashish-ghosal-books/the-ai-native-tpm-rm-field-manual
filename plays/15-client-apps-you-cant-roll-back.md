@@ -44,6 +44,8 @@ Rules:
 
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
+**Skill:** [`tpm-15-2-crash-groups`](../skills/tpm-15-2-crash-groups/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -119,6 +121,8 @@ Rules:
 **Who:** release manager
 
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
+
+**Skill:** [`tpm-15-4-store-ai-rules-check`](../skills/tpm-15-4-store-ai-rules-check/SKILL.md)
 
 ### Prompt
 
@@ -346,6 +350,8 @@ Rules:
 **Who:** release manager
 
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
+
+**Skill:** [`tpm-15-10-managed-device-plan`](../skills/tpm-15-10-managed-device-plan/SKILL.md)
 
 ### Prompt
 

@@ -10,6 +10,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 
+**Skill:** [`tpm-7-1-model-size-test`](../skills/tpm-7-1-model-size-test/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -48,6 +50,8 @@ Rules:
 **Who:** PMO lead, with finance
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
+
+**Skill:** [`tpm-7-2-usage-run-rate`](../skills/tpm-7-2-usage-run-rate/SKILL.md)
 
 ### Prompt
 
@@ -124,6 +128,8 @@ Rules:
 **Who:** PMO lead
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
+
+**Skill:** [`tpm-7-4-tools-and-seats`](../skills/tpm-7-4-tools-and-seats/SKILL.md)
 
 ### Prompt
 

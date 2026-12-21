@@ -122,6 +122,8 @@ Rules:
 
 **Who:** PMO lead
 
+**Skill:** [`tpm-3-4-approver-load`](../skills/tpm-3-4-approver-load/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -162,6 +164,8 @@ Rules:
 
 **Schedule:** yes, once it has worked by hand
 
+**Skill:** [`tpm-3-5-decision-expiry-check`](../skills/tpm-3-5-decision-expiry-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -198,6 +202,8 @@ Rules:
 **Who:** PMO lead, with the platform team
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
+
+**Skill:** [`tpm-3-6-agent-register-review`](../skills/tpm-3-6-agent-register-review/SKILL.md)
 
 ### Prompt
 
