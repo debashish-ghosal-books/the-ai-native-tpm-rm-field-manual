@@ -83,7 +83,7 @@ Rules:
 
 ## Play 10.3: Test AI features for unequal results across groups of people.
 
-**When:** before launch, at each new model, and every quarter
+**When:** before launch and at each new model, then every quarter
 
 **Who:** TPM, with legal and the feature's team
 
@@ -125,7 +125,7 @@ Rules:
 
 ## Play 10.4: Pre-approve compliance patterns for common AI use cases.
 
-**When:** once per common AI use, then when a law or a provider's terms change
+**When:** once per common AI use, then when a law changes or a provider changes its terms
 
 **Who:** PMO lead, with legal and privacy
 
@@ -203,8 +203,6 @@ Rules:
 **When:** every quarter, on a release older than 90 days
 
 **Who:** release manager
-
-**Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md)
 
 **Skill:** [`tpm-10-6-release-replay`](../skills/tpm-10-6-release-replay/SKILL.md)
 

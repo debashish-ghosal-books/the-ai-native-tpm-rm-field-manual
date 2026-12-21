@@ -94,6 +94,8 @@ Last, name the one command the reviewer should rerun, the one closest to this ch
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
+**Skill:** [`tpm-8-3-merge-queue-failures`](../skills/tpm-8-3-merge-queue-failures/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -249,6 +251,8 @@ Rules:
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
+**Skill:** [`tpm-8-7-retry-loop-check`](../skills/tpm-8-7-retry-loop-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -365,6 +369,8 @@ Rules:
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
+**Skill:** [`tpm-8-10-policy-gap-check`](../skills/tpm-8-10-policy-gap-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -402,6 +408,8 @@ Rules:
 **Who:** platform lead
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
+
+**Skill:** [`tpm-8-11-agent-version-compare`](../skills/tpm-8-11-agent-version-compare/SKILL.md)
 
 ### Prompt
 

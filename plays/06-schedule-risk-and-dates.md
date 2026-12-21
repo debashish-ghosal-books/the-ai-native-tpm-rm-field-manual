@@ -8,6 +8,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Who:** TPM
 
+**Skill:** [`tpm-6-1-schedule-gap-check`](../skills/tpm-6-1-schedule-gap-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -39,9 +41,9 @@ Rules:
 - [ ] Variance on the critical path reported in working days
 - [ ] Baseline changed only through a signed change request, with the old one kept
 
-## Play 6.2: Schedule from the narrowest gate, not from the build estimate.
+## Play 6.2: Schedule from the narrowest step, not from the build estimate.
 
-**When:** at planning, then a fresh count each month
+**When:** at planning, a look at the queue each week, and a fresh count each month
 
 **Who:** TPM and release manager
 
@@ -84,6 +86,8 @@ Rules:
 **When:** every week, before you give anyone a date
 
 **Who:** TPM
+
+**Schedule:** yes, once it has worked by hand
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
@@ -279,7 +283,7 @@ Rules:
 
 ## Play 6.8: Plan in rolling quarters with date ranges.
 
-**When:** each month, when the plan is revisited
+**When:** each month, when you revisit the plan
 
 **Who:** PMO lead
 

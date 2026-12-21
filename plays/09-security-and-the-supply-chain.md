@@ -4,7 +4,7 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 ## Play 9.1: Block unapproved packages, licenses, and package names that AI tools invent.
 
-**When:** each time a change adds a package, with a weekly look at what was blocked
+**When:** each time a change adds a package, with a weekly review of the blocked list
 
 **Who:** platform team, at the release manager's request
 
@@ -51,6 +51,8 @@ Rules:
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
+**Skill:** [`tpm-9-2-license-match-triage`](../skills/tpm-9-2-license-match-triage/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -85,6 +87,8 @@ Rules:
 **Who:** platform team, at the release manager's request
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
+
+**Skill:** [`tpm-9-3-infra-change-review`](../skills/tpm-9-3-infra-change-review/SKILL.md)
 
 ### Prompt
 
@@ -158,6 +162,8 @@ Rules:
 **Who:** platform team, with security
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
+
+**Skill:** [`tpm-9-5-agent-access-combinations`](../skills/tpm-9-5-agent-access-combinations/SKILL.md)
 
 ### Prompt
 
@@ -234,6 +240,8 @@ Rules:
 **Who:** platform team, at the release manager's request
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
+
+**Skill:** [`tpm-9-7-release-record-check`](../skills/tpm-9-7-release-record-check/SKILL.md)
 
 ### Prompt
 

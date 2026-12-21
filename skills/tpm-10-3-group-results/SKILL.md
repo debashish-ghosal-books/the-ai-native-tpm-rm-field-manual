@@ -16,10 +16,10 @@ Find unequal results and send them to the feature owner as defects. Don't say th
 
 ## Steps
 
-1. With code, compute each group's rate and divide it by the best group's. Mark groups under 80%, and groups with fewer than 100 cases as TOO FEW TO JUDGE.
-2. Where you don't hold group data, build pairs: change only the wording, the name or the language in each case, run both, and compare the answers.
+1. With code, compute each group's rate and divide it by the best group's. Mark groups under 80%. Where a group has few cases, say so, and double the sample before you call the gap a defect.
+2. Where you don't hold group data, build pairs: change only the wording, the name, or the language in each case, run both, and compare the answers.
 3. Group the failed cases by what they have in common, each pattern with a count and two quotes.
-4. For each pattern, name the likely cause (input handling, prompt, documents or model) and the test that would tell.
+4. For each pattern, name the likely cause (input handling, prompt, documents, or model) and the test that would tell.
 5. Draft five cases per pattern for the evaluation set, as their own category.
 
 ## Output
@@ -28,5 +28,5 @@ The rates, the gaps, the paired-test results, the patterns with causes, and the 
 
 ## Limits
 
-- Never guess anyone's group from a name, spelling or address.
+- Never guess anyone's group from a name, spelling, or address.
 - If you can't run code, give the formulas and leave the results blank.

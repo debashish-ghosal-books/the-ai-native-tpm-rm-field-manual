@@ -102,11 +102,13 @@ Second pass, what's wrong:
 
 ## Play 2.3: Test whether the tracker is true before you build reports on it.
 
-**When:** every week, before the report is drafted
+**When:** every week, before anyone drafts the report
 
 **Who:** TPM
 
 **Schedule:** yes, once it has worked by hand
+
+**Skill:** [`tpm-2-3-tracker-truth-check`](../skills/tpm-2-3-tracker-truth-check/SKILL.md)
 
 ### Prompt
 
@@ -191,6 +193,10 @@ People in the meeting: [paste]
 
 **Who:** TPM, with the tracker's administrator
 
+**Schedule:** yes, once it has worked by hand
+
+**Skill:** [`tpm-2-5-agent-field-audit`](../skills/tpm-2-5-agent-field-audit/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -264,11 +270,13 @@ Artifact: [paste]
 
 ## Play 2.7: Run launch-blocker war rooms with an AI scribe and one named decider.
 
-**When:** the hour a launch blocker or a cross-system outage needs several teams
+**When:** the hour a launch blocker or a cross-system outage needs more than one team
 
 **Who:** TPM or release manager
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
+
+**Skill:** [`tpm-2-7-war-room-scribe`](../skills/tpm-2-7-war-room-scribe/SKILL.md)
 
 ### Prompt
 

@@ -245,6 +245,8 @@ Rules:
 
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
+**Skill:** [`tpm-12-7-migration-rollback-check`](../skills/tpm-12-7-migration-rollback-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -281,6 +283,8 @@ Rules:
 **When:** monthly, over the last 13 weeks
 
 **Who:** release manager
+
+**Schedule:** yes, once it has worked by hand
 
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
 

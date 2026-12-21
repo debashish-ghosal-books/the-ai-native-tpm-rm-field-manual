@@ -239,9 +239,11 @@ Rules:
 
 ## Play 11.7: Support the launch until it meets its exit criteria, then hand it over and close the program.
 
-**When:** daily from launch until the exit criteria are met
+**When:** daily from launch until the feature meets the exit criteria
 
 **Who:** TPM
+
+**Schedule:** yes, once it has worked by hand
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md)
 
@@ -363,6 +365,8 @@ Rules:
 **When:** once to set up, then each month as one calendar
 
 **Who:** release manager
+
+**Skill:** [`tpm-11-10-release-calendar`](../skills/tpm-11-10-release-calendar/SKILL.md)
 
 ### Prompt
 

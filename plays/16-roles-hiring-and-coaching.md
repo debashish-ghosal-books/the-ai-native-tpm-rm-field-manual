@@ -199,6 +199,8 @@ Rules:
 
 **Who:** PMO lead, with the release manager
 
+**Schedule:** yes, once it has worked by hand
+
 **Use with:** [Ladder and interview exercises](../people/ladder-competency-matrix-and-interview-exercises.md)
 
 **Skill:** [`tpm-16-6-on-call-load`](../skills/tpm-16-6-on-call-load/SKILL.md)

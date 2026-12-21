@@ -45,9 +45,11 @@ Rules:
 
 ## Play 7.2: Baseline the budget, forecast the cost at completion, and reserve for usage you can't predict.
 
-**When:** every month, with a weekly look at usage
+**When:** every month, with a weekly check of usage
 
 **Who:** PMO lead, with finance
+
+**Schedule:** yes, once it has worked by hand
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 
@@ -169,6 +171,8 @@ Rules:
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 
+**Skill:** [`tpm-7-5-portfolio-page`](../skills/tpm-7-5-portfolio-page/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -289,7 +293,7 @@ Rules:
 
 **Who:** PMO lead
 
-**Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md) · [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
+**Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
 
 ### Prompt
 

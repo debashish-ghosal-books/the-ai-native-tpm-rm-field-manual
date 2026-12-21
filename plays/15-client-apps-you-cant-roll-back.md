@@ -85,6 +85,8 @@ Rules:
 
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
+**Skill:** [`tpm-15-3-old-app-version-check`](../skills/tpm-15-3-old-app-version-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -431,6 +433,8 @@ Rules:
 **Who:** release manager
 
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
+
+**Skill:** [`tpm-15-12-cherry-pick-review`](../skills/tpm-15-12-cherry-pick-review/SKILL.md)
 
 ### Prompt
 

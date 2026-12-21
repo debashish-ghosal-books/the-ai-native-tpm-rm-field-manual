@@ -88,8 +88,6 @@ Rules:
 
 **Who:** PMO lead
 
-**Use with:** [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md)
-
 ### Prompt
 
 ```text

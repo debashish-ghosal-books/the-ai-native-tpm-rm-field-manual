@@ -46,7 +46,11 @@ Rules:
 
 **Who:** release manager, with the platform team
 
+**Schedule:** yes, once it has worked by hand
+
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
+
+**Skill:** [`tpm-3-2-agent-action-audit`](../skills/tpm-3-2-agent-action-audit/SKILL.md)
 
 ### Prompt
 
@@ -197,7 +201,7 @@ Rules:
 
 ## Play 3.6: Name an owner for every agent, who answers for what it does.
 
-**When:** before an agent identity is created, then each quarter
+**When:** before anyone creates an agent identity, then each quarter
 
 **Who:** PMO lead, with the platform team
 

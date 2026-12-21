@@ -29,7 +29,7 @@ It has 160 numbered plays in 17 chapters, each written as What, Why, and How wit
 | Folder | What it holds | From the book |
 |---|---|---|
 | [`plays/`](plays/) | A prompt and a checklist for each of the 160 plays, with who does it and whether it can run on a schedule, in one file per chapter | The [P], [C], and [S] markers |
-| [`skills/`](skills/) | Agent skills (`SKILL.md`) for the plays that repeat, read several sources, or need code to count, to load in an AI tool with skills such as Claude Code | 58 plays in Chapters 1 to 16 |
+| [`skills/`](skills/) | Agent skills (`SKILL.md`) for the plays that repeat, read several sources, or need code to count, to load in an AI tool with skills such as Claude Code | 79 plays in Chapters 1 to 16 |
 | [`program/`](program/) | The spec readiness checklist with a business case form, the dependency contract template, the decision-rights table, the CI and AI cost worksheet, and the steering committee and weekly brief templates | Appendices A, B, E, G, and K |
 | [`release/`](release/) | The go/no-go scorecard by risk tier, the staged rollout and rollback runbook with a cutover runbook, the AI release checklist, and the client release, store submission, and hotfix checklist | Appendices C, H, I, and J |
 | [`policy/`](policy/) | The privacy, security, and AI compliance intake matrix, and the merge-time and supply-chain policy pack | Appendices D and F |

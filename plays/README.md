@@ -21,11 +21,11 @@ One prompt and one checklist for each of the 160 plays in *The AI-Native Technic
 |---|---|---|
 | 2.1 | [Have an AI session rate status from tracker exports, with evidence for every rating](02-status-you-can-trust.md#play-21-have-an-ai-session-rate-status-from-tracker-exports-with-evidence-for-every-rating) | Every week, on report day |
 | 2.2 | [Check the AI-drafted status report against the source before it goes out, starting with what it left out](02-status-you-can-trust.md#play-22-check-the-ai-drafted-status-report-against-the-source-before-it-goes-out-starting-with-what-it-left-out) | Every week, before anyone else sees the report |
-| 2.3 | [Test whether the tracker is true before you build reports on it](02-status-you-can-trust.md#play-23-test-whether-the-tracker-is-true-before-you-build-reports-on-it) | Every week, before the report is drafted |
+| 2.3 | [Test whether the tracker is true before you build reports on it](02-status-you-can-trust.md#play-23-test-whether-the-tracker-is-true-before-you-build-reports-on-it) | Every week, before anyone drafts the report |
 | 2.4 | [Stop AI meeting notes from creating commitments nobody made](02-status-you-can-trust.md#play-24-stop-ai-meeting-notes-from-creating-commitments-nobody-made) | After every meeting an AI assistant records |
 | 2.5 | [Decide which agent may write which tracker field](02-status-you-can-trust.md#play-25-decide-which-agent-may-write-which-tracker-field) | Once per tracker, then a daily query and a review each quarter |
 | 2.6 | [Bind every AI-drafted program artifact to one shared schema with stable IDs](02-status-you-can-trust.md#play-26-bind-every-ai-drafted-program-artifact-to-one-shared-schema-with-stable-ids) | Once per artifact type, then at every schema change |
-| 2.7 | [Run launch-blocker war rooms with an AI scribe and one named decider](02-status-you-can-trust.md#play-27-run-launch-blocker-war-rooms-with-an-ai-scribe-and-one-named-decider) | The hour a launch blocker or a cross-system outage needs several teams |
+| 2.7 | [Run launch-blocker war rooms with an AI scribe and one named decider](02-status-you-can-trust.md#play-27-run-launch-blocker-war-rooms-with-an-ai-scribe-and-one-named-decider) | The hour a launch blocker or a cross-system outage needs more than one team |
 | 2.8 | [Hand programs across time zones in writing, including who owns the agents' overnight output](02-status-you-can-trust.md#play-28-hand-programs-across-time-zones-in-writing-including-who-owns-the-agents-overnight-output) | At the end of every working day, at each site |
 | 2.9 | [Give leaders one scorecard for programs and releases](02-status-you-can-trust.md#play-29-give-leaders-one-scorecard-for-programs-and-releases) | Refreshed each week, reviewed each month |
 | 2.10 | [Use steering meetings for decisions, and written updates for status](02-status-you-can-trust.md#play-210-use-steering-meetings-for-decisions-and-written-updates-for-status) | A day before every steering meeting |
@@ -39,7 +39,7 @@ One prompt and one checklist for each of the 160 plays in *The AI-Native Technic
 | 3.3 | [Test your approvers with planted errors](03-approvals-that-mean-something.md#play-33-test-your-approvers-with-planted-errors) | A few times each quarter, and after any change to a packet or its prompt |
 | 3.4 | [Set a decision budget for each approver](03-approvals-that-mean-something.md#play-34-set-a-decision-budget-for-each-approver) | A count each week, a review each month, and before anyone's leave |
 | 3.5 | [Give every AI decision an expiry](03-approvals-that-mean-something.md#play-35-give-every-ai-decision-an-expiry) | At every model, vendor, or exception approval, then a weekly check |
-| 3.6 | [Name an owner for every agent, who answers for what it does](03-approvals-that-mean-something.md#play-36-name-an-owner-for-every-agent-who-answers-for-what-it-does) | Before an agent identity is created, then each quarter |
+| 3.6 | [Name an owner for every agent, who answers for what it does](03-approvals-that-mean-something.md#play-36-name-an-owner-for-every-agent-who-answers-for-what-it-does) | Before anyone creates an agent identity, then each quarter |
 
 ## Part II: Commit
 
@@ -65,13 +65,13 @@ One prompt and one checklist for each of the 160 plays in *The AI-Native Technic
 | Play | | When |
 |---|---|---|
 | 5.1 | [Check every interface change against the contract, and let agents open the consumer migrations](05-dependencies-and-vendors.md#play-51-check-every-interface-change-against-the-contract-and-let-agents-open-the-consumer-migrations) | On every pull request that touches an interface |
-| 5.2 | [Write each dependency as a contract an agent can check](05-dependencies-and-vendors.md#play-52-write-each-dependency-as-a-contract-an-agent-can-check) | The day a dependency is found, then every week |
-| 5.3 | [Generate stubs from the registered contract, so consumer teams can start before the provider ships](05-dependencies-and-vendors.md#play-53-generate-stubs-from-the-registered-contract-so-consumer-teams-can-start-before-the-provider-ships) | The day the interface is agreed and the code isn't ready |
+| 5.2 | [Write each dependency as a contract an agent can check](05-dependencies-and-vendors.md#play-52-write-each-dependency-as-a-contract-an-agent-can-check) | The day you find a dependency, then every week |
+| 5.3 | [Generate stubs from the registered contract, so consumer teams can start before the provider ships](05-dependencies-and-vendors.md#play-53-generate-stubs-from-the-registered-contract-so-consumer-teams-can-start-before-the-provider-ships) | The day both teams agree on the interface and the code isn't ready |
 | 5.4 | [Escalate a dependency by rule while there's still slack, with its cost of delay](05-dependencies-and-vendors.md#play-54-escalate-a-dependency-by-rule-while-theres-still-slack-with-its-cost-of-delay) | Every morning, from the contract fields |
 | 5.5 | [Run platform migrations and shared-library upgrades as programs, with agents opening the change in every repository](05-dependencies-and-vendors.md#play-55-run-platform-migrations-and-shared-library-upgrades-as-programs-with-agents-opening-the-change-in-every-repository) | At the start of a migration, then every week until it's done |
 | 5.6 | [Have agents watch partner and vendor API changelogs, and open a ticket that names the affected code](05-dependencies-and-vendors.md#play-56-have-agents-watch-partner-and-vendor-api-changelogs-and-open-a-ticket-that-names-the-affected-code) | A daily check, with a sample reviewed each month |
 | 5.7 | [Put the model provider and other AI vendors on the program plan as dependencies](05-dependencies-and-vendors.md#play-57-put-the-model-provider-and-other-ai-vendors-on-the-program-plan-as-dependencies) | As soon as a program plans an AI feature, then each month |
-| 5.8 | [Put the documents and data behind a retrieval-based AI feature on the plan, with owners and a refresh schedule](05-dependencies-and-vendors.md#play-58-put-the-documents-and-data-behind-a-retrieval-based-ai-feature-on-the-plan-with-owners-and-a-refresh-schedule) | Before the first index is built, then at every content change |
+| 5.8 | [Put the documents and data behind a retrieval-based AI feature on the plan, with owners and a refresh schedule](05-dependencies-and-vendors.md#play-58-put-the-documents-and-data-behind-a-retrieval-based-ai-feature-on-the-plan-with-owners-and-a-refresh-schedule) | Before anyone builds the first index, then at every content change |
 | 5.9 | [Replace spreadsheet trackers with a registry of API and schema contracts](05-dependencies-and-vendors.md#play-59-replace-spreadsheet-trackers-with-a-registry-of-api-and-schema-contracts) | Once to set up, then at every new interface and each quarter |
 | 5.10 | [Show leaders which programs a slipping dependency will hit](05-dependencies-and-vendors.md#play-510-show-leaders-which-programs-a-slipping-dependency-will-hit) | Whenever a dependency's date moves, and before each steering meeting |
 | 5.11 | [Hold AI vendors, delivery partners, and contractors to written service levels](05-dependencies-and-vendors.md#play-511-hold-ai-vendors-delivery-partners-and-contractors-to-written-service-levels) | Each month with every vendor, and at every renewal |
@@ -84,13 +84,13 @@ One prompt and one checklist for each of the 160 plays in *The AI-Native Technic
 | Play | | When |
 |---|---|---|
 | 6.1 | [Keep a critical path and a baseline that run through the waits](06-schedule-risk-and-dates.md#play-61-keep-a-critical-path-and-a-baseline-that-run-through-the-waits) | At the start of a program, then every week |
-| 6.2 | [Schedule from the narrowest gate, not from the build estimate](06-schedule-risk-and-dates.md#play-62-schedule-from-the-narrowest-gate-not-from-the-build-estimate) | At planning, then a fresh count each month |
+| 6.2 | [Schedule from the narrowest step, not from the build estimate](06-schedule-risk-and-dates.md#play-62-schedule-from-the-narrowest-step-not-from-the-build-estimate) | At planning, a look at the queue each week, and a fresh count each month |
 | 6.3 | [Rebuild forecasts when AI has made old velocity data a poor guide](06-schedule-risk-and-dates.md#play-63-rebuild-forecasts-when-ai-has-made-old-velocity-data-a-poor-guide) | Every week, before you give anyone a date |
 | 6.4 | [Watch the leading signals of a slipping milestone](06-schedule-risk-and-dates.md#play-64-watch-the-leading-signals-of-a-slipping-milestone) | Every morning, by alert |
 | 6.5 | [Keep one risk and issue log, with a trigger that turns each risk into an issue](06-schedule-risk-and-dates.md#play-65-keep-one-risk-and-issue-log-with-a-trigger-that-turns-each-risk-into-an-issue) | A trigger check every morning, ten minutes of review each week |
 | 6.6 | [Run a pre-mortem on high-risk launches before the first merge](06-schedule-risk-and-dates.md#play-66-run-a-pre-mortem-on-high-risk-launches-before-the-first-merge) | Once, before the first production change on a top-tier program |
 | 6.7 | [Plan reviewer time for scoring AI output as a dependency with dates](06-schedule-risk-and-dates.md#play-67-plan-reviewer-time-for-scoring-ai-output-as-a-dependency-with-dates) | At planning, for every AI feature with test cases |
-| 6.8 | [Plan in rolling quarters with date ranges](06-schedule-risk-and-dates.md#play-68-plan-in-rolling-quarters-with-date-ranges) | Each month, when the plan is revisited |
+| 6.8 | [Plan in rolling quarters with date ranges](06-schedule-risk-and-dates.md#play-68-plan-in-rolling-quarters-with-date-ranges) | Each month, when you revisit the plan |
 | 6.9 | [Score every forecaster, human or AI, on how often the real date landed in the range](06-schedule-risk-and-dates.md#play-69-score-every-forecaster-human-or-ai-on-how-often-the-real-date-landed-in-the-range) | A log entry at every forecast, a score each quarter |
 
 ### [Chapter 7: Budget, AI Cost, and Benefits](07-budget-ai-cost-and-benefits.md)
@@ -98,7 +98,7 @@ One prompt and one checklist for each of the 160 plays in *The AI-Native Technic
 | Play | | When |
 |---|---|---|
 | 7.1 | [Send routine summaries to small models and hard analysis to larger ones](07-budget-ai-cost-and-benefits.md#play-71-send-routine-summaries-to-small-models-and-hard-analysis-to-larger-ones) | Once per recurring AI task, then at every model change |
-| 7.2 | [Baseline the budget, forecast the cost at completion, and reserve for usage you can't predict](07-budget-ai-cost-and-benefits.md#play-72-baseline-the-budget-forecast-the-cost-at-completion-and-reserve-for-usage-you-cant-predict) | Every month, with a weekly look at usage |
+| 7.2 | [Baseline the budget, forecast the cost at completion, and reserve for usage you can't predict](07-budget-ai-cost-and-benefits.md#play-72-baseline-the-budget-forecast-the-cost-at-completion-and-reserve-for-usage-you-cant-predict) | Every month, with a weekly check of usage |
 | 7.3 | [Forecast token, cloud, and CI demand in annual planning from measured unit costs](07-budget-ai-cost-and-benefits.md#play-73-forecast-token-cloud-and-ci-demand-in-annual-planning-from-measured-unit-costs) | At annual planning, then each quarter against actual spend |
 | 7.4 | [Find duplicate AI tools, unused seats, and overlapping initiatives across business units](07-budget-ai-cost-and-benefits.md#play-74-find-duplicate-ai-tools-unused-seats-and-overlapping-initiatives-across-business-units) | Seats each month, tools and initiatives each quarter |
 | 7.5 | [Review the AI portfolio each quarter, and stop projects that have no path to production](07-budget-ai-cost-and-benefits.md#play-75-review-the-ai-portfolio-each-quarter-and-stop-projects-that-have-no-path-to-production) | At the quarterly portfolio review |
@@ -130,7 +130,7 @@ One prompt and one checklist for each of the 160 plays in *The AI-Native Technic
 
 | Play | | When |
 |---|---|---|
-| 9.1 | [Block unapproved packages, licenses, and package names that AI tools invent](09-security-and-the-supply-chain.md#play-91-block-unapproved-packages-licenses-and-package-names-that-ai-tools-invent) | Each time a change adds a package, with a weekly look at what was blocked |
+| 9.1 | [Block unapproved packages, licenses, and package names that AI tools invent](09-security-and-the-supply-chain.md#play-91-block-unapproved-packages-licenses-and-package-names-that-ai-tools-invent) | Each time a change adds a package, with a weekly review of the blocked list |
 | 9.2 | [Check AI-written code for matches to licensed public code before release](09-security-and-the-supply-chain.md#play-92-check-ai-written-code-for-matches-to-licensed-public-code-before-release) | At each release candidate, on the code AI tools wrote |
 | 9.3 | [Check AI-written pipeline and infrastructure code before it merges](09-security-and-the-supply-chain.md#play-93-check-ai-written-pipeline-and-infrastructure-code-before-it-merges) | Each time a change touches a pipeline or infrastructure file |
 | 9.4 | [Remove long-lived secrets from pipelines, and give agents short-lived credentials](09-security-and-the-supply-chain.md#play-94-remove-long-lived-secrets-from-pipelines-and-give-agents-short-lived-credentials) | At setup, then each month and after any leak |
@@ -146,8 +146,8 @@ One prompt and one checklist for each of the 160 plays in *The AI-Native Technic
 |---|---|---|
 | 10.1 | [Set retention and access rules for prompt and response logs](10-compliance-and-evidence.md#play-101-set-retention-and-access-rules-for-prompt-and-response-logs) | Before an AI feature or agent starts logging, then each quarter |
 | 10.2 | [Collect launch evidence from CI into an audit-ready bundle](10-compliance-and-evidence.md#play-102-collect-launch-evidence-from-ci-into-an-audit-ready-bundle) | At every release, with a control map reviewed each year |
-| 10.3 | [Test AI features for unequal results across groups of people](10-compliance-and-evidence.md#play-103-test-ai-features-for-unequal-results-across-groups-of-people) | Before launch, at each new model, and every quarter |
-| 10.4 | [Pre-approve compliance patterns for common AI use cases](10-compliance-and-evidence.md#play-104-pre-approve-compliance-patterns-for-common-ai-use-cases) | Once per common AI use, then when a law or a provider's terms change |
+| 10.3 | [Test AI features for unequal results across groups of people](10-compliance-and-evidence.md#play-103-test-ai-features-for-unequal-results-across-groups-of-people) | Before launch and at each new model, then every quarter |
+| 10.4 | [Pre-approve compliance patterns for common AI use cases](10-compliance-and-evidence.md#play-104-pre-approve-compliance-patterns-for-common-ai-use-cases) | Once per common AI use, then when a law changes or a provider changes its terms |
 | 10.5 | [Track each AI feature's regulatory obligations as dated milestones in the program](10-compliance-and-evidence.md#play-105-track-each-ai-features-regulatory-obligations-as-dated-milestones-in-the-program) | At program start, then every quarter |
 | 10.6 | [Replay one past release for an auditor in an hour](10-compliance-and-evidence.md#play-106-replay-one-past-release-for-an-auditor-in-an-hour) | Every quarter, on a release older than 90 days |
 
@@ -163,7 +163,7 @@ One prompt and one checklist for each of the 160 plays in *The AI-Native Technic
 | 11.4 | [Test capacity and failure before launch, including the model provider's limits](11-go-no-go-launch-and-handover.md#play-114-test-capacity-and-failure-before-launch-including-the-model-providers-limits) | Four to six weeks before launch |
 | 11.5 | [Run an end-to-end dry run before multi-team launches, with AI features calling the real provider](11-go-no-go-launch-and-handover.md#play-115-run-an-end-to-end-dry-run-before-multi-team-launches-with-ai-features-calling-the-real-provider) | Two to three weeks before a launch that spans teams |
 | 11.6 | [Prepare support, marketing, and legal for how the AI feature behaves](11-go-no-go-launch-and-handover.md#play-116-prepare-support-marketing-and-legal-for-how-the-ai-feature-behaves) | Two weeks before outside users see an AI feature, then at each model or prompt change |
-| 11.7 | [Support the launch until it meets its exit criteria, then hand it over and close the program](11-go-no-go-launch-and-handover.md#play-117-support-the-launch-until-it-meets-its-exit-criteria-then-hand-it-over-and-close-the-program) | Daily from launch until the exit criteria are met |
+| 11.7 | [Support the launch until it meets its exit criteria, then hand it over and close the program](11-go-no-go-launch-and-handover.md#play-117-support-the-launch-until-it-meets-its-exit-criteria-then-hand-it-over-and-close-the-program) | Daily from launch until the feature meets the exit criteria |
 | 11.8 | [End every release retrospective with a new check, and every AI failure with a new evaluation case](11-go-no-go-launch-and-handover.md#play-118-end-every-release-retrospective-with-a-new-check-and-every-ai-failure-with-a-new-evaluation-case) | After each release with a failure or a near miss |
 | 11.9 | [Make evaluation results the launch criteria for an AI feature](11-go-no-go-launch-and-handover.md#play-119-make-evaluation-results-the-launch-criteria-for-an-ai-feature) | At program start, then every week until launch |
 | 11.10 | [Run separate cadences for web, SaaS, and API releases, for client apps, and for AI configuration](11-go-no-go-launch-and-handover.md#play-1110-run-separate-cadences-for-web-saas-and-api-releases-for-client-apps-and-for-ai-configuration) | Once to set up, then each month as one calendar |
@@ -191,10 +191,10 @@ One prompt and one checklist for each of the 160 plays in *The AI-Native Technic
 
 | Play | | When |
 |---|---|---|
-| 13.1 | [Version prompts, models, and retrieval settings as release artifacts](13-releasing-ai-models-prompts-and-evaluations.md#play-131-version-prompts-models-and-retrieval-settings-as-release-artifacts) | At every change to a prompt, a model, or retrieval |
-| 13.2 | [Gate every prompt or model change on an evaluation set, the way you gate code](13-releasing-ai-models-prompts-and-evaluations.md#play-132-gate-every-prompt-or-model-change-on-an-evaluation-set-the-way-you-gate-code) | At every change to a prompt, a model, or retrieval |
+| 13.1 | [Version prompts, models, and retrieval settings as release artifacts](13-releasing-ai-models-prompts-and-evaluations.md#play-131-version-prompts-models-and-retrieval-settings-as-release-artifacts) | At every change to the feature's AI configuration |
+| 13.2 | [Gate every prompt or model change on an evaluation set, the way you gate code](13-releasing-ai-models-prompts-and-evaluations.md#play-132-gate-every-prompt-or-model-change-on-an-evaluation-set-the-way-you-gate-code) | At every change to the feature's AI configuration |
 | 13.3 | [Run a new model or prompt in shadow on live requests before any user sees its answers](13-releasing-ai-models-prompts-and-evaluations.md#play-133-run-a-new-model-or-prompt-in-shadow-on-live-requests-before-any-user-sees-its-answers) | Before switching a feature to a new model or a rewritten prompt |
-| 13.4 | [Pin the model version, keep a tested fallback, and plan the move before the provider retires it](13-releasing-ai-models-prompts-and-evaluations.md#play-134-pin-the-model-version-keep-a-tested-fallback-and-plan-the-move-before-the-provider-retires-it) | Monthly check, and on the day a provider's notice arrives |
+| 13.4 | [Pin the model version, keep a tested fallback, and plan the move before the provider retires it](13-releasing-ai-models-prompts-and-evaluations.md#play-134-pin-the-model-version-keep-a-tested-fallback-and-plan-the-move-before-the-provider-retires-it) | Monthly check, and on the day a provider announces a retirement |
 | 13.5 | [Watch production behavior for drift between releases](13-releasing-ai-models-prompts-and-evaluations.md#play-135-watch-production-behavior-for-drift-between-releases) | Daily by machine, weekly by a person |
 | 13.6 | [Put token and cost circuit breakers on AI features](13-releasing-ai-models-prompts-and-evaluations.md#play-136-put-token-and-cost-circuit-breakers-on-ai-features) | Before launch, then each month against real use |
 | 13.7 | [Choose the model on your own evaluation set, its cost, and its terms](13-releasing-ai-models-prompts-and-evaluations.md#play-137-choose-the-model-on-your-own-evaluation-set-its-cost-and-its-terms) | At program start, then every six months |

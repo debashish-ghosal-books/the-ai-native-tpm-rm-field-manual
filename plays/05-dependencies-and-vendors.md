@@ -43,7 +43,7 @@ Rules:
 
 ## Play 5.2: Write each dependency as a contract an agent can check.
 
-**When:** the day a dependency is found, then every week
+**When:** the day you find a dependency, then every week
 
 **Who:** TPM
 
@@ -76,11 +76,13 @@ Rules:
 
 ## Play 5.3: Generate stubs from the registered contract, so consumer teams can start before the provider ships.
 
-**When:** the day the interface is agreed and the code isn't ready
+**When:** the day both teams agree on the interface and the code isn't ready
 
 **Who:** engineering teams, at the TPM's request
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
+
+**Skill:** [`tpm-5-3-contract-stubs`](../skills/tpm-5-3-contract-stubs/SKILL.md)
 
 ### Prompt
 
@@ -159,6 +161,8 @@ Rules:
 **When:** at the start of a migration, then every week until it's done
 
 **Who:** TPM, with the platform team
+
+**Schedule:** yes, once it has worked by hand
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
@@ -270,11 +274,13 @@ Rules:
 
 ## Play 5.8: Put the documents and data behind a retrieval-based AI feature on the plan, with owners and a refresh schedule.
 
-**When:** before the first index is built, then at every content change
+**When:** before anyone builds the first index, then at every content change
 
 **Who:** TPM, with the documents' owners
 
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
+
+**Skill:** [`tpm-5-8-retrieval-source-review`](../skills/tpm-5-8-retrieval-source-review/SKILL.md)
 
 ### Prompt
 

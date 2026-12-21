@@ -4,7 +4,7 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 ## Play 13.1: Version prompts, models, and retrieval settings as release artifacts.
 
-**When:** at every change to a prompt, a model, or retrieval
+**When:** at every change to the feature's AI configuration
 
 **Who:** feature's team, at the release manager's request
 
@@ -42,7 +42,7 @@ Rules:
 
 ## Play 13.2: Gate every prompt or model change on an evaluation set, the way you gate code.
 
-**When:** at every change to a prompt, a model, or retrieval
+**When:** at every change to the feature's AI configuration
 
 **Who:** release manager, with the feature's team
 
@@ -123,7 +123,7 @@ Rules:
 
 ## Play 13.4: Pin the model version, keep a tested fallback, and plan the move before the provider retires it.
 
-**When:** monthly check, and on the day a provider's notice arrives
+**When:** monthly check, and on the day a provider announces a retirement
 
 **Who:** release manager, with the feature's team
 
@@ -257,6 +257,8 @@ Rules:
 **Who:** TPM, with the product owner and the feature's team
 
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
+
+**Skill:** [`tpm-13-7-model-choice`](../skills/tpm-13-7-model-choice/SKILL.md)
 
 ### Prompt
 
