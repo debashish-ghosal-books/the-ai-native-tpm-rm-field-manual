@@ -2,9 +2,9 @@
 
 From *The AI-Native Technical Program Manager's Field Manual*, Appendix O.
 
-Use this page when your company measures the role against a certification or a standard, or when you want to see what's missing from your own practice. Each line paraphrases a topic from an official public document and names the plays that put it to work. The documents themselves are listed in the book's Sources.
+Use this page when your company measures the role against a certification or a standard, or when you want to see what's missing from your own practice. Each line paraphrases a topic from an official public document and names the plays that put it to work. The book's Sources lists the documents themselves.
 
-This isn't a study guide, and it doesn't cover any exam in full. The organizations named here haven't reviewed or endorsed the book. Outlines change, so check the current one before you rely on a line below.
+The tables map selected topics from each outline to the plays and cover no exam in full. The organizations named here haven't reviewed or endorsed the book. Outlines change, so check the current one before you rely on a line in these tables.
 
 ## Project Manager (PMP Examination Content Outline, July 2026)
 
@@ -50,10 +50,10 @@ This isn't a study guide, and it doesn't cover any exam in full. The organizatio
 | Choice of model and platform | 5.12, 13.7 |
 | Evaluation, iteration, and drift | 11.9, 13.2, 13.3, 13.5 |
 | Moving a model into production and keeping it there | 13.1, 13.4, 13.6 |
-| Privacy, security, and attacks | 9.4, 9.5, 10.1, 11.3 |
+| Privacy and security, including attacks | 9.4, 9.5, 10.1, 11.3 |
 | Bias and fairness | 4.1, 10.3 |
 | Transparency, explanation, and audit trail | 10.2, 10.5, 10.6 |
-| How algorithms and neural networks work | Not covered. That's data science work |
+| How algorithms and neural networks work | Not covered, since that's data science work |
 
 ## PMO Lead (PMI-PMOCP Examination Content Outline, January 2025)
 
@@ -69,11 +69,11 @@ This isn't a study guide, and it doesn't cover any exam in full. The organizatio
 
 | Practice, paraphrased | Plays |
 |---|---|
-| All the work is in the schedule, linked, with people and realistic durations | 6.1, 6.2 |
+| All the work is in the schedule and linked, and each task has people and a realistic duration | 6.1, 6.2 |
 | Critical path is valid and float is reasonable | 5.10, 6.1 |
 | Dates traced across teams and levels | 2.6, 5.2 |
 | Risk analysis of the dates | 6.3 |
-| Updated with real progress, and compared with a baseline | 2.3, 6.1 |
+| Updated with actual progress, and compared with a baseline | 2.3, 6.1 |
 
 ## Release Manager (Google SRE Launch Coordination Checklist, and GitLab's Release Guides)
 
@@ -93,6 +93,6 @@ This isn't a study guide, and it doesn't cover any exam in full. The organizatio
 | Function | Plays |
 |---|---|
 | Govern: rules, owners, and accepted risk | 3.1, 3.2, 3.6, 17.3 |
-| Map: context, use, and who could be harmed | 4.4, 4.10, 6.6, 10.5 |
+| Map: context, use, and who might suffer harm | 4.4, 4.10, 6.6, 10.5 |
 | Measure: testing, including for unequal results | 10.3, 11.3, 13.2, 13.5 |
 | Manage: response, rollback, and retirement | 12.3, 12.9, 13.4 |

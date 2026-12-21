@@ -8,15 +8,15 @@ Use this scorecard for every release candidate. The pipeline collects the eviden
 
 | Tier | What puts a change in it | Approvers | Rollout steps (Play 12.1) |
 |---|---|---|---|
-| Top | Payment, identity, personal data, or core flows. A new AI feature, a new model, a new source of retrieval data, a new action an AI feature can take, and any edit to its instructions for answers on money, health, or legal rights | The release manager or the tier's named owner, on the evidence bundle | Internal users, an opted-in group, then wider stages, with the full watch time at each |
+| Top | Payment, identity, personal data, or core flows. A new AI feature, a new model, a new source of retrieval data, a new action an AI feature can take. Any edit to its instructions for answers on money, health, or legal rights | The release manager or the tier's named owner, on the evidence bundle | Internal users, an opted-in group, then wider stages, with the full watch time at each |
 | Middle | Any other change a customer can see, including other prompt and setting edits inside an AI feature's approved purpose | The code owner or the AI feature's owner, plus a second person for a prompt edit | Internal users, one small external stage, then everyone |
-| Lower | Changes no customer can see that a flag or a rollback reverses in minutes, such as a change to an internal tool | One code owner | Straight to everyone, with automatic rollback on |
+| Lower | Changes customers can't see that a flag or a rollback reverses in minutes, such as a change to an internal tool | One code owner | Straight to everyone, with automatic rollback on |
 
-These tiers are a starting point, and the release team adjusts them to what has failed before. The pipeline computes the tier from what the change touches, such as file paths, services, and configuration keys. A person may raise a tier, and only the release team may lower one.
+These tiers are a starting point, and the release team adjusts them to what has failed before. The pipeline computes the tier from what the change touches, such as file paths, services, and configuration keys. A person can raise a tier, but lowering one needs the release team.
 
 ## Evidence Bundle (Plays 10.2, 10.3, 10.5, 11.1 to 11.4, 11.6, 11.9, and 11.15)
 
-The tiers below are a starting point. Any blocking item that's missing or failed means no-go, and a verbal sign-off counts as missing until it's written.
+Any blocking item that's missing or failed means no-go, and a verbal sign-off counts as missing until it's written.
 
 | Item | Required in tiers | Blocking? | Result | Source |
 |---|---|---|---|---|
@@ -30,21 +30,21 @@ The tiers below are a starting point. Any blocking item that's missing or failed
 | Open incidents on the affected services | Top, middle | The approver decides | | |
 | Cost per request against the limit and against the current release (Play 11.2) | Every AI change | Yes | | |
 | Written sign-offs | Top | Yes | | |
-| Capacity test at twice the expected peak against the model provider's limits, with each dependency failed on purpose (Play 11.4) | New AI features, and any launch that changes the peak | Yes | | |
+| Capacity test at twice the expected peak against the limits the model provider sets, with each dependency failed on purpose (Play 11.4) | New AI features, and any launch that changes the peak | Yes | | |
 | Results per customer group, with counts, and each gap explained (Play 10.3) | AI features that decide or answer about a person | Yes | | |
 | Support guide with known failure types and the escalation path (Play 11.6) | New AI features | Yes | | |
 | Marketing and sales claims checked against evaluation results (Play 11.6) | New AI features and new claims | Yes | | |
 | Legal review of terms and in-product notices for generated content (Play 11.6) | New AI features | Yes | | |
-| Customer notice for AI behavior changes, sent before the change reaches them (Play 11.15) | Every change the contracts or the notice rule cover | Yes | | |
+| Customer notice for AI behavior changes, sent before customers get the change (Play 11.15) | Every change the contracts or the notice rule cover | Yes | | |
 | Red-team findings, each fixed or formally accepted with an owner (Play 11.3) | New AI features, and new actions for an existing one | Yes | | |
-| Evidence that each regulatory obligation is met, for every market the release reaches (Play 10.5) | Top | Yes | | |
+| Evidence of meeting each regulatory obligation, for every market the release goes to (Play 10.5) | Top | Yes | | |
 | Standard change type, or change-board review (Play 11.12) | All | Yes | | |
 
 ## Recommendation and Decision
 
 - **Agent's recommendation:** GO / NO-GO / GO WITH CONDITIONS
 - **Missing or failed items:**
-- **Conditions,** for a go with conditions:
+- **Conditions for a go with conditions:**
 
 | Condition | Owner | By when |
 |---|---|---|
@@ -70,7 +70,7 @@ The pipeline records each standard change with its evidence. The board reviews a
 |---|---|---|---|---|
 | | | | | |
 
-**Exit criteria,** written before launch. The watch ends when all are met, or on the latest end date, when the sponsor decides.
+Write the exit criteria before launch. The watch ends when every criterion hits its target, or on the last allowed end date, when the sponsor decides.
 
 | Exit criterion | Target | Today | Met? |
 |---|---|---|---|
@@ -80,14 +80,14 @@ The pipeline records each standard change with its evidence. The board reviews a
 | Run team handled an incident or a drill alone | 1 | | |
 | Evaluation set has a named keeper | Yes | | |
 
-**Handover,** signed by the run team:
+The run team signs the handover:
 
 - [ ] Runbook, dashboards, on-call rota, and known problems
 - [ ] Prompts, AI configuration, and evaluation set, each with a named keeper
 - [ ] Model version, retirement date, provider contact, rate limit, and cost limit
 - [ ] One full week run by them, with the program team only watching
 
-**Closure,** signed by the sponsor:
+The sponsor signs the closure:
 
 - [ ] Access removed for the program's people and its agents
 - [ ] Temporary environments and contracts ended, and unspent budget returned

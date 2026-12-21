@@ -2,7 +2,7 @@
 
 From *The AI-Native Technical Program Manager's Field Manual*, Appendix B.
 
-Use these templates for every dependency between teams and every interface that more than one team uses. Keep the contract as fields in the tracker and the interface entry in the registry, so the status report, the conflict check, and agents read the same record. People supply every date and owner, and an AI session never fills either one. See Chapters 5 and 14.
+Use these templates for every dependency between teams and every interface that more than one team uses. Keep the contract as fields in the tracker and the interface entry in the registry. Then the status report, the conflict check, and the agents read one record. People supply the dates and the owners, and an AI session doesn't supply either one. See Chapters 5 and 14.
 
 ## Dependency Contract (Plays 5.2 to 5.4)
 
@@ -14,7 +14,7 @@ Use these templates for every dependency between teams and every interface that 
 | Provider's committed date | [date, from the providing team in writing, or "unconfirmed"] |
 | Consumer's needed-by date | |
 | Cost of a week's delay | [from the product owner, never from a model] |
-| Fallback, written as an action | [for example, "ship behind a flag with the old flow"] |
+| Fallback, written as an action | [such as "release behind a flag, with the old flow kept"] |
 | Owners | [named person at the provider], [named person at the consumer] |
 | *Computed:* slack | [working days between the two dates, or "unknown"] |
 | *If used:* stub | [stub, its flag, and its removal task with owner and date] |
@@ -24,7 +24,7 @@ Flag every link with under five working days of slack (a starting point) or unkn
 
 ## Escalation (Play 5.4)
 
-An agent checks four triggers each morning and drafts the escalation when one trips. You read it, talk to the providing team first, and send it the same day if that doesn't fix it.
+An agent checks four triggers each morning and drafts the escalation when one trips. Before it goes anywhere, you read the draft and talk to the providing team, and you send it the same day if that conversation doesn't fix the problem.
 
 | Trigger (starting points) | Who hears first | What you ask for |
 |---|---|---|
@@ -53,10 +53,10 @@ An agent can build the first consumer list from code search and the dependency g
 ## Breaking-Change Checklist (Plays 5.1 and 14.1 to 14.3)
 
 - [ ] The provider's pipeline compares every changed interface file with the registered version, using a tool built for the format, and fails on a break. For OpenAPI, `oasdiff breaking [registered file] [new file] --fail-on ERR`. For Protobuf, `buf breaking --against '.git#branch=main'`.
-- [ ] Removed or renamed fields, changed types, new required inputs, changed error codes, and tighter limits are classed as breaking (Play 14.1).
+- [ ] The check treats removed or renamed fields, changed types, new required inputs, changed error codes, and tighter limits as breaking (Play 14.1).
 - [ ] Every AI-generated field in a response has a published structure with types, allowed values, and maximum lengths, and a change in any of them is breaking. A response that fails validation returns the defined fallback (Play 14.2).
-- [ ] Tool definitions for customers' AI agents are versioned, and a removed tool or a renamed parameter is breaking. The agent task evaluation set passes on the new definitions (Play 14.3).
-- [ ] An intended break ships in steps: add the new field or version, move the consumers, and remove the old one only when the registry and the call logs show no consumer still uses it (Plays 5.1 and 14.6).
+- [ ] Each tool definition for customers' AI agents has a version number, and a removed tool or a renamed parameter is breaking. The evaluation set of agent tasks passes on the new definitions (Play 14.3).
+- [ ] An intended break goes out in steps. First add the new field or version, then move the consumers. Remove the old one after the registry and the call logs show that the consumers have all moved off it (Plays 5.1 and 14.6).
 - [ ] The API owner approved the specification change, and the rule is in the agent instruction files of every repository that serves the API (Play 14.1).
 
 ## Change Notice (Play 5.1)
@@ -64,13 +64,13 @@ An agent can build the first consumer list from code search and the dependency g
 An AI session drafts the notice from the diff and the consumer list, and the provider edits it before it goes out.
 
 - **Interface and versions:**
-- **What changes,** from the diff**:**
-- **Affected call sites** found by code search, with file paths**:**
-- **Migration pull requests,** one per consumer repository**:**
+- **What changes (from the diff):**
+- **Affected call sites (from code search, with file paths):**
+- **Migration pull requests (one per consumer repository):**
 - **Dates:** new version available [date] · old version removed when no consumer still calls it
 - **Provider contact:**
 
-Code search misses some usages, such as dynamic calls and configuration, so each consumer team checks its own list.
+Code search misses some usages, such as calls built at runtime and names kept in configuration files. Each consumer team checks its own list for that reason.
 
 ## Migration Program Tracker (Play 5.5)
 
@@ -86,7 +86,7 @@ Support for the old version ends on [date]. Escalate repositories that miss it b
 |---|---|---|---|---|---|
 | | | | | | |
 
-An agent checks the feeds on a schedule and opens a ticket with the notice, the date, the affected files, and a suggested change. Check its code search on a sample of notices, because a missed usage is the costly mistake. AI model providers follow Plays 5.7 and 13.4.
+An agent checks the feeds on a schedule and opens a ticket with the notice, the date, the affected files, and a suggested change. Check its code search on a sample of notices, because a missed usage breaks in production after the provider makes the change. AI model providers follow Plays 5.7 and 13.4.
 
 ## API Version and Deprecation (Play 14.11)
 

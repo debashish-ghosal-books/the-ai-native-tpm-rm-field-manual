@@ -13,14 +13,14 @@ Use this checklist for every AI feature, at launch and at every later change to 
 | Primary model, pinned to a dated or numbered version | |
 | Fallback model and its latest scores | |
 | Retrieval index version | |
-| Retrieval sources, each with its owning team and refresh schedule | |
-| Model retirement date, or the provider's notice policy | |
-| Date the owner last checked the provider's deprecation page | |
+| Retrieval sources, each with the team that maintains it and its refresh schedule | |
+| Model retirement date, or the notice policy the provider publishes | |
+| Date the owner last checked which models the provider is retiring | |
 | Evaluation thresholds, by category (Play 11.9) | |
 
 ## Part 2: Choosing the Model (Play 13.7)
 
-Rule out models on terms first, then test three to five on your own evaluation set. Choose the cheapest one that passes every category, and make the best one from another provider the fallback.
+Rule out models on terms first, then test three to five on your own evaluation set. Choose the cheapest one that passes every category, and make the highest-scoring one from another provider the fallback.
 
 | Model, exact version | Terms allow it? (region, training, retention, notice) | Result per category, with counts | Cost per conversation at real token counts | Time for the slowest 1 in 20 | Decision |
 |---|---|---|---|---|---|
@@ -32,16 +32,16 @@ Rule out models on terms first, then test three to five on your own evaluation s
 
 - [ ] The change went through a pull request and the pipeline. Nobody edited a prompt in a production console.
 - [ ] The configuration has a new version number, and request logs record it.
-- [ ] Every model name is pinned to a dated or numbered version, and the build failed on any that weren't.
-- [ ] The evaluation set ran three times per case, with the majority taken, and every category is at or above its threshold, with counts shown. The gate checks each category, not just the average.
-- [ ] Every must-refuse case was refused.
-- [ ] Compared with the live version case by case, the cases that got worse minus the cases that got better is no more than twice the square root of the two added together (a starting point).
-- [ ] No category with fewer than 50 cases was used as a gate. Two people read every changed answer there.
-- [ ] 100 recent questions the team hasn't worked on were scored this month, and the score is within about six points of the set's (a starting point).
+- [ ] The configuration pins each model name to a dated or numbered version, and the build fails on any name without one.
+- [ ] The evaluation set ran three times per case, with the majority taken, and every category is at or above its threshold, with counts shown.
+- [ ] The feature refused each must-refuse case.
+- [ ] The team compared the new version with the live one case by case. The cases that got worse minus the cases that got better is no more than twice the square root of the two added together (a starting point).
+- [ ] No category with fewer than 50 cases counted as a gate, and in those categories two people read every changed answer.
+- [ ] This month, reviewers scored 100 recent questions the team hasn't worked on, and the score is within about six points of the set's (a starting point).
 - [ ] Where a model scores the answers, its scores match a sample scored by people, rechecked after any change to the scoring model.
-- [ ] The fallback ran on the same set, and its scores are recorded next to the primary's.
+- [ ] The fallback ran on the same set, and the record shows its scores next to the primary's.
 - [ ] Cost per request is within its limit (Play 11.2).
-- [ ] **A new model or a major prompt change:** it ran in shadow on live requests with side effects off, and the feature owner explained every large difference before any user saw its answers.
+- [ ] **A new model or a major prompt change:** it ran in shadow on live requests with side effects off. The feature owner explained every large difference before any user saw its answers.
 
 ## Part 4: The Evaluation Set (Plays 6.7, 10.3, 11.8, 12.2, and 13.2)
 
@@ -63,15 +63,15 @@ Rule out models on terms first, then test three to five on your own evaluation s
 
 ## Part 5: Before Launch (Plays 10.3 to 10.5, 11.3, 11.4, 11.6, 11.9, and 12.2)
 
-- [ ] The evaluation results meet the thresholds set at the start of the program. Dates stayed ranges until they did, and the bar wasn't quietly lowered.
-- [ ] Results are reported per customer group with counts, and every gap has a cause and a decision (Play 10.3).
-- [ ] The capacity test ran at twice the peak against the provider's limits, and each dependency was failed and slowed on purpose (Play 11.4).
-- [ ] The red-team exercise covered the pre-mortem, the threat model, and the OWASP lists for LLM applications and, where the feature takes actions, for agentic applications. Every finding has an owner and is fixed or formally accepted, and each successful attack is in the evaluation set.
+- [ ] The evaluation results meet the thresholds set at the start of the program. Launch dates stayed ranges until the results met the thresholds, and nobody lowered a threshold to meet a date.
+- [ ] The report shows results per customer group with counts, and every gap has a cause and a decision (Play 10.3).
+- [ ] The capacity test ran at twice the peak against the provider's limits, and the test failed and slowed each dependency on purpose (Play 11.4).
+- [ ] The red-team exercise covered the pre-mortem, the threat model, and the OWASP lists for LLM applications and, where the feature takes actions, for agentic applications. Each finding has an owner, and the team fixed it or formally accepted it, and each successful attack is in the evaluation set.
 - [ ] The design-partner beta ran with written terms for data use and reporting, and each confirmed failure is in the evaluation set.
 - [ ] Every claim in the launch copy, the sales deck, and the in-product text matches the evaluation summary. The product tells users answers can be wrong and gives them a way to report one.
-- [ ] The compliance pattern sign-off is written ([Appendix D](../policy/privacy-security-and-ai-compliance-intake-matrix.md), Part 3).
+- [ ] The compliance pattern sign-off is in writing ([Appendix D](../policy/privacy-security-and-ai-compliance-intake-matrix.md), Part 3).
 - [ ] Each regulatory obligation for the launch markets has its evidence ([Appendix D](../policy/privacy-security-and-ai-compliance-intake-matrix.md), Part 8).
-- [ ] The token and cost circuit breakers are set and tested ([Appendix G](../program/ci-and-ai-cost-worksheet.md), Part 5).
+- [ ] The team set and tested the token and cost circuit breakers ([Appendix G](../program/ci-and-ai-cost-worksheet.md), Part 5).
 
 ## Part 6: After Launch (Plays 13.5 and 13.6)
 

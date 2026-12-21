@@ -113,7 +113,7 @@ One prompt and one checklist for each of the 160 plays in *The AI-Native Technic
 | Play | | When |
 |---|---|---|
 | 8.1 | [Let agents start work only on items that passed the spec gate](08-ready-to-build-ready-to-merge.md#play-81-let-agents-start-work-only-on-items-that-passed-the-spec-gate) | Each time a ticket is about to go to an agent |
-| 8.2 | [Agree on what "ready to merge" means for agent changes, so merged work can be released](08-ready-to-build-ready-to-merge.md#play-82-agree-on-what-ready-to-merge-means-for-agent-changes-so-merged-work-can-be-released) | Before a change merges |
+| 8.2 | [Agree on what "ready to merge" means for agent changes, so merged work is ready for release](08-ready-to-build-ready-to-merge.md#play-82-agree-on-what-ready-to-merge-means-for-agent-changes-so-merged-work-is-ready-for-release) | Before a change merges |
 | 8.3 | [Run a merge queue when agent changes merge at volume](08-ready-to-build-ready-to-merge.md#play-83-run-a-merge-queue-when-agent-changes-merge-at-volume) | Once a repository merges more than about ten changes a day |
 | 8.4 | [Cap open agent pull requests per reviewer, so review doesn't become the wait](08-ready-to-build-ready-to-merge.md#play-84-cap-open-agent-pull-requests-per-reviewer-so-review-doesnt-become-the-wait) | Weekly, when you plan agent work for the team |
 | 8.5 | [Feed verification results into promotion, and trace AI-written tests to the criteria](08-ready-to-build-ready-to-merge.md#play-85-feed-verification-results-into-promotion-and-trace-ai-written-tests-to-the-criteria) | Each time a build asks to move toward release |

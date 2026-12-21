@@ -6,13 +6,13 @@ Use this checklist at the spec gate, before a request enters the build. The spec
 
 ## Intake Tier (Play 4.11)
 
-Answer each question yes or no. An AI session can propose the answers from the intake form, quoting the form for each one, and a person confirms every top-tier assignment.
+Answer each question yes or no. An AI session can propose the answers from the intake form and quote the form for each one. A person confirms every top-tier assignment.
 
-- [ ] Does the change cross team lines or need a dependency contract?
+- [ ] Does the change involve more than one team, or need a dependency contract?
 - [ ] Does it add an AI feature, give an existing one a new job or new users, add a model vendor, or send new customer data to a model?
 - [ ] Does it touch payment, identity, or personal data?
 
-Any yes on the AI or data questions puts the request in the top tier. A yes on the team question alone makes it a cross-team program. Three no answers make it a single-team change on the short path. A prompt edit inside the feature's approved purpose is a single-team change, and it ships with its evaluation run (Play 13.2). This tier sets the planning. The release tier in [Appendix C](../release/launch-readiness-and-go-no-go-scorecard.md) sets the evidence each change needs before it ships. **Tier:** [tier] · **Confirmed by:** [name] · **Date:** [date]
+Any yes on the AI or data questions puts the request in the top tier. A yes on the team question alone makes it a cross-team program. No to all three makes it a single-team change on the short path. A prompt edit inside the feature's approved purpose is a single-team change, and it goes out with its evaluation run (Play 13.2). This tier sets the planning. The release tier in [Appendix C](../release/launch-readiness-and-go-no-go-scorecard.md) sets the evidence each change needs before release. **Tier:** [tier] · **Confirmed by:** [name] · **Date:** [date]
 
 ## Business Case (Play 4.10)
 
@@ -37,17 +37,17 @@ Fill this in before an AI program gets people or budget, on one page.
 
 ## Spec Gate (Plays 4.2 to 4.9)
 
-- [ ] **Criteria as tests.** Every acceptance criterion names a starting state, an action, and a result someone can observe, in Given/When/Then form. The list of criteria the AI session couldn't turn into a test is empty, or each item has a written decision (Play 4.2).
-- [ ] **Unhappy paths.** Every user action has a criterion for its failure case, such as an empty input, a timeout, or a denied permission (Play 4.2).
+- [ ] **Criteria as tests.** Each acceptance criterion states a starting state, an action, and a result someone can observe, in Given/When/Then form. The list of criteria the AI session couldn't turn into a test is empty, or each item has a written decision (Play 4.2).
+- [ ] **Unhappy paths.** Each user action has a criterion for its failure case, such as an empty input, a timeout, or a denied permission (Play 4.2).
 - [ ] **Sources.** Every number, constraint, and named requirement traces to an attached input. Each statement the second AI session found without a source has a source now, or a person decided it (Play 4.3).
 - [ ] **Sections models skip.** The PRD covers failure behavior, privacy and retention, accessibility, cost per request, and what happens when the model refuses or gives a wrong answer (Play 4.3).
-- [ ] **Feedback themes.** Each theme that shapes scope has a count and verbatim quotes with links to sources. A theme that rests on one source is marked as an anecdote (Play 4.3).
-- [ ] **AI feature section.** Every AI feature has all five entries in the table below, and a missing entry fails the gate (Play 4.4).
-- [ ] **Conflicts.** This week's conflict check covered every PRD that touches the same services, data, or screens, and a person decided each conflict it found, with the decision written into both PRDs (Play 4.5).
+- [ ] **Feedback themes.** Each theme that shapes scope has a count and verbatim quotes with links to sources. The spec labels a theme that rests on one source as an anecdote (Play 4.3).
+- [ ] **AI feature section.** Each AI feature has all five entries in the table below, and a missing entry fails the gate (Play 4.4).
+- [ ] **Conflicts.** This week's conflict check included the PRDs that touch the same services, data, or screens. A person decided each conflict it found and wrote the decision into both PRDs (Play 4.5).
 - [ ] **Prototype.** A prototype came in with the question it answers and a readiness gap list. An AI prototype also has evaluation results on data that looks like production, or a plan to get them (Play 4.6).
-- [ ] **Shared decisions and data.** Each shared technical choice has a decision record, and each shared dataset has a data contract. Both are linked from the files the teams' agents load as context (Play 4.8).
-- [ ] **Accessibility, localization, and platforms.** Accessibility requirements are observable checks, user-facing strings go through the translation system, each supported language has an evaluation set, and the parity table is attached (Play 4.9).
-- [ ] **Top tier only.** The pre-mortem is done, and each remaining risk has an early-warning signal, a mitigation, a fallback, and a named owner. A feature that reads untrusted input has a threat model (Play 6.6).
+- [ ] **Shared decisions and data.** Each shared technical choice has a decision record, and each shared dataset has a data contract. The files the teams' agents load as context link to both (Play 4.8).
+- [ ] **Accessibility, localization, and platforms.** Accessibility requirements are observable checks, user-facing strings go through the translation system, each supported language has an evaluation set, and the spec includes the parity table (Play 4.9).
+- [ ] **Top tier only.** The team has held the pre-mortem, and each remaining risk has an early-warning signal, a mitigation, a fallback, and a named owner. A feature that reads untrusted input has a threat model (Play 6.6).
 
 ## AI Feature Section (Play 4.4)
 

@@ -12,6 +12,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
+**Skill:** [`tpm-2-1-status-from-export`](../skills/tpm-2-1-status-from-export/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -56,6 +58,8 @@ Last week's report: [paste]
 **Who:** TPM
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
+
+**Skill:** [`tpm-2-2-status-check`](../skills/tpm-2-2-status-check/SKILL.md)
 
 ### Prompt
 
@@ -144,6 +148,8 @@ Pull requests: [paste]
 **When:** after every meeting an AI assistant records
 
 **Who:** TPM
+
+**Skill:** [`tpm-2-4-meeting-commitments`](../skills/tpm-2-4-meeting-commitments/SKILL.md)
 
 ### Prompt
 
@@ -301,6 +307,8 @@ Chat since the last update: [paste]
 **Who:** TPM or release manager
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
+
+**Skill:** [`tpm-2-8-site-handoff`](../skills/tpm-2-8-site-handoff/SKILL.md)
 
 ### Prompt
 

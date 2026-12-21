@@ -2,14 +2,14 @@
 
 From *The AI-Native Technical Program Manager's Field Manual*, Appendix E.
 
-Use this table to record, for each program and release decision, what an agent does and which named person decides. Agents draft and recommend, and only a rule with a clear threshold acts without a person. Fill in the names for your organization, publish the table where agents and people read context, and review it each quarter as agents take on more of the work (Play 3.1). See Chapters 1, 8, and 11.
+Use this table to record, for each program and release decision, what an agent does and which named person decides. Agents draft and recommend, and a person decides, except where a rule with a clear threshold acts on its own. Enter the names for your organization, publish the table where agents and people read context, and review it each quarter as agents take on more of the work (Play 3.1). See Chapters 1, 8, and 11.
 
 ## Standing Rules
 
-- Agents never commit another team's date, never assign an owner, and never mark a sign-off as given until the person has signed in writing (Play 3.1).
-- Agents never approve, merge, change branch protection or pipeline secrets, or deploy to production. The code host and the pipeline enforce this, not the agent's instructions (Play 3.2).
-- Every agent has a named owner who answers for its permissions, instructions, cost, and results (Play 3.6).
-- A rule with a clear threshold may act on its own, such as blocking a promotion when a check fails. A call outside the thresholds goes to the person named below (Play 11.14).
+- Agents don't commit another team's date or assign an owner, and they don't mark a sign-off as given until the person has signed in writing (Play 3.1).
+- Agents never approve, merge, change branch protection or pipeline secrets, or deploy to production. Set these limits in the code host and pipeline permissions, because an instruction file alone can't stop an agent (Play 3.2).
+- Each agent has a named owner who answers for its permissions, instructions, cost, and results (Play 3.6).
+- A rule with a clear threshold can act on its own, such as blocking a promotion when a check fails. A call outside the thresholds goes to the person named in the tables (Play 11.14).
 
 ## Before the Build
 
@@ -21,7 +21,7 @@ Use this table to record, for each program and release decision, what an agent d
 | Prototype gaps required for launch (Play 4.6) | Lists gaps with file paths | [name or role] | Engineering manager, who sizes the required ones | The gap list and sizes |
 | Scope change after work starts (Play 4.7) | Drafts the change request | Requester, between the change and a dated alternative | Engineering manager, TPM | The costed change request |
 | Dependency date and owner (Play 5.2) | Nothing; it never fills either | Providing team, in writing | Consumer team | The contract fields |
-| Dependency running out of slack (Play 5.4) | Checks the triggers each morning and drafts the escalation | The two engineering managers within one working day, then their common leader | TPM, product owner | Both dates, the slack left, blocked programs, cost of a week's delay |
+| Dependency running out of slack (Play 5.4) | Checks the triggers each morning and drafts the escalation | Both engineering managers, within one working day, then their common leader | TPM, product owner | Both dates, the slack left, blocked programs, cost of a week's delay |
 | Evaluation thresholds for an AI feature (Play 11.9) | Reports scores against the thresholds | Product, legal, and the feature owner, at program start | TPM | Thresholds per request category, including refusals |
 | New AI tool, model, or vendor (Play 5.12) | Quotes the vendor terms for each intake question | Security, privacy, legal, and procurement | Requesting team | The intake form with sources |
 | Approve an AI program, and when to stop it (Play 4.10) | Checks the sums and lists claims with no source | Sponsor and finance | Product, engineering, legal | The business case, with the non-AI option and the stop condition |
@@ -36,13 +36,13 @@ Use this table to record, for each program and release decision, what an agent d
 | Ticket moves to agent-ready (Play 8.1) | Nothing; only people move it | [name or role] | Ticket owner | Criteria, decision records, interface files linked |
 | Agent permission list (Play 3.2) | Nothing | [platform or release lead] | Agent owner, security | The written list and the audit log |
 | Approve and merge an agent's change (Play 3.2) | Opens, tests, and comments | A code owner who didn't start the agent | Author of the task | Test results and the review |
-| New agent version, model, or instruction file (Play 8.11) | Runs the pilot team's work | [agent platform owner] | Pilot team | Before-and-after measures from the pilot |
+| New agent version, model, or instruction file (Play 8.11) | Runs the work of the pilot team | [agent platform owner] | Pilot team | Before-and-after measures from the pilot |
 
 ## Release
 
 | Decision | What the agent does | Who decides | Consulted | Evidence the decider needs |
 |---|---|---|---|---|
-| Release tier (Play 11.11) | Nothing; the pipeline computes it | A person may raise it; only the release team lowers it | Change author | Files, services, and keys the change touches |
+| Release tier (Play 11.11) | Nothing; the pipeline computes it | Any person can raise it; only the release team lowers it | Change author | Files, services, and keys the change touches |
 | Go/no-go (Play 11.1) | Drafts go, no-go, or go with conditions | Release manager or the tier's named owner | Sign-off owners | The evidence bundle ([Appendix C](../release/launch-readiness-and-go-no-go-scorecard.md)) |
 | Gap in results between groups of customers (Play 10.3) | Computes the rate per group, with counts | Feature owner, with legal | Product, support | Rates and counts per group, the cause, and the fix or the reason to accept it |
 | Capacity or failure risk accepted at launch (Play 11.4) | Runs the test and reports each result | Release manager, with a name next to each accepted risk | Service owners, vendor manager | Results at twice the peak and for each failed dependency |

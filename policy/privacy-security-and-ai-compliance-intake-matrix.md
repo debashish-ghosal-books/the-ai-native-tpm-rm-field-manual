@@ -2,7 +2,7 @@
 
 From *The AI-Native Technical Program Manager's Field Manual*, Appendix D.
 
-Use this matrix for every new AI tool, model, vendor, and AI feature. Security, privacy, legal, and procurement review the same form at the same time, and the matrix decides whether a feature gets a short checklist review or the full review. Every sign-off stays open until it's written. See Chapters 5, 7, 10, 13, and 14.
+Use this matrix for every new AI tool, model, vendor, and AI feature. Security, privacy, legal, and procurement review the same form in parallel, and the answers show whether a feature needs a short checklist review or the full review. A reviewer signs off in writing, and the feature waits until every sign-off is in. See Chapters 5, 7, 10, 13, and 14.
 
 ## Part 1: Feature Intake Matrix
 
@@ -40,7 +40,7 @@ Answer each question for the feature. Each yes adds the step in the second colum
 | Legal | | | |
 | Procurement | | | |
 
-**Turnaround target,** agreed by the reviewers: [days]. Publish each approval on the approved list with the data classes the tool may see.
+**Turnaround target,** agreed by the reviewers: [days]. Publish each approval on the approved list with the data classes the reviewers approved for the tool.
 
 ## Part 3: Compliance Pattern (Play 10.4)
 
@@ -51,8 +51,6 @@ Answer each question for the feature. Each yes adds the step in the second colum
 - **Logging and retention rules** (Part 7)**:**
 - **Threats to test,** such as prompt injection**:**
 - **Owner, and the date the pattern was last checked against laws and provider terms:**
-
-A feature that fits the pattern gets this checklist and a written sign-off. A feature that doesn't fit gets the full review.
 
 ## Part 4: AI Vendors as Dependencies (Play 5.7)
 

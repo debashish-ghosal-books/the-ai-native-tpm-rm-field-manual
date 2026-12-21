@@ -8,7 +8,7 @@ Use these templates for the weekly brief, the steering meeting, the handoff betw
 
 **Program:** [name] · **Week ending:** [date] · **Owner:** [name] · **Checked by:** [name] · **Rating:** [no greener than the reddest item on the critical path]
 
-**1. Oldest blockers** (from the board, above anything the model wrote; ten as a starting point)
+**1. Oldest blockers** (from the board, placed before anything the model wrote, ten as a starting point)
 
 | Blocker | Age in days | Owner | Next step | Escalation |
 |---|---|---|---|---|
@@ -38,14 +38,14 @@ Use these templates for the weekly brief, the steering meeting, the handoff betw
 
 **5. Open unknowns:** every `[CONFIRM]` item, verbatim, blocking first.
 
-**Rating definitions,** given to the session before the data: green is on track against the baseline. Yellow is a named risk with an open mitigation and a named mitigation owner. Red is a missed milestone or no credible path, and a risk with no mitigation owner counts as red.
+**Rating definitions.** Give these to the session before the data. Green is on track against the baseline. Yellow is a named risk with an open mitigation and a named mitigation owner. Red is a missed milestone or no credible path, and a risk with no mitigation owner counts as red.
 
 ## Part 2: Check Before Sending (Play 2.2)
 
-- [ ] Every item in the export has a row, counted by type against the export, and any missing ID was looked up.
-- [ ] Every red and yellow item, every item on the critical path, and five green items picked at random were checked against their source.
-- [ ] Words such as "minor," "slight," or "on track" were replaced with the number they stand for.
-- [ ] Every change the brief claims since last week appears in the data.
+- [ ] Every item in the export has a row, counted by type against the export, and someone looked up any missing ID.
+- [ ] A reviewer checked all red and yellow items, the critical path, and five random green items against their source.
+- [ ] The brief gives the number behind words such as "minor," "slight," or "on track."
+- [ ] The data shows every change the brief claims since last week.
 - [ ] Every correction is in the correction log.
 
 **Correction log** (Plays 1.4 and 2.2)
@@ -54,7 +54,7 @@ Use these templates for the weekly brief, the steering meeting, the handoff betw
 |---|---|---|---|
 | | | | |
 
-A sudden rise in corrections points to a change in the data, the prompt, or the model version.
+When corrections rise suddenly, check first whether the data or the prompt changed, and then whether the model version did.
 
 ## Part 3: Steering Meeting (Play 2.10)
 
@@ -73,7 +73,7 @@ A sudden rise in corrections points to a change in the data, the prompt, or the 
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
-Use only the weeks since the team's AI tools and practices last changed, at least six of them. The two dates come from 10,000 simulated runs of a script you keep and run yourself (Play 6.3). Teams get the first date, and customers and sales get the second. An AI feature commits to its evaluation gate date, and the launch date follows once it passes (Play 11.9).
+Use only the weeks since the team's AI tools and practices last changed, at least six of them. Both dates come from 10,000 simulated runs of a script you keep and run yourself (Play 6.3). Teams get the first date, and customers and sales get the second. An AI feature commits to its evaluation gate date, and the launch date follows after it passes (Play 11.9).
 
 ## Part 5: Handoff Between Sites (Play 2.8)
 
@@ -90,7 +90,7 @@ Use only the weeks since the team's AI tools and practices last changed, at leas
 ## Part 6: War Room (Play 2.7)
 
 - **Decider:** [name] · **Coordinator:** [name] · **Update interval:** [thirty minutes as a starting point]
-- **AI scribe:** keeps the timeline from the war room chat, with a source for each entry, and drafts each update. The coordinator checks each draft against the chat before it goes out.
+- **AI scribe:** keeps the timeline from the war room chat and drafts each update. Every timeline entry cites its source. The coordinator checks each draft against the chat before it goes out.
 
 | Blocker | Owner | Next step | Status |
 |---|---|---|---|
@@ -112,11 +112,11 @@ After the room closes, the timeline is the input to the retrospective (Play 11.8
 
 **Projects compared:** [number before], [number now], of the same kind
 
-- **AI and build cost per delivered change** (Play 7.3)**:**
-- **Change failure rate and recovery time, by author type and kind of change** (Play 12.8)**:**
-- **The wait to fix next,** with its cost and expected effect**:**
-- **What the PMO added:** waits removed, corrections in AI drafts, unknowns resolved before a decision, and launches held on evidence, each against the Play 1.1 baseline.
-- **Other changes in the same period** that share the credit, such as staffing or tools**:**
+- **AI and build cost per delivered change (Play 7.3):**
+- **Change failure rate and recovery time, by author type and kind of change (Play 12.8):**
+- **The wait to fix next, with its cost and expected effect:**
+- **PMO contribution:** waits removed, corrections in AI drafts, unknowns resolved before a decision, and launches held on evidence, each measured against the Play 1.1 baseline.
+- **Other changes in the same period that share the credit, such as staffing or tools:**
 
 ## Part 8: Board Report (Play 17.7)
 
@@ -138,10 +138,10 @@ Use the measures the executives already use (Play 2.9), so the board sees the sa
 
 | Cadence | Item | Owner |
 |---|---|---|
-| Weekly | Checked brief, asks-only steering meeting, stability and cost measures | |
+| Weekly | Checked brief, asks-only steering meeting, and stability and cost measures | |
 | Monthly | Evaluation set review, drift results, agent audit-log review, on-call load | |
 | Quarterly | Decision-rights table ([Appendix E](decision-rights.md)), charter, task sort, AI tool and project review, board report | |
-| Yearly | Review the rhythm itself; review the AI risk appetite (Play 17.3) | |
+| Yearly | Review the rhythm itself and the AI risk appetite (Play 17.3) | |
 
 ## Part 10: Shared People, by Fortnight (Play 6.2)
 
@@ -175,4 +175,4 @@ Review it when a date moves, since the people who need to hear about it are the 
 - **Handoff (Play 2.8):** "From today's tracker changes, pull requests, and chat, draft the handoff: what changed, what's blocked, decisions waiting, and agent tasks still running with their owners. Cite the source for each line."
 - **War room update (Play 2.7):** "From the war room chat since [time], update the timeline with a source for each entry, and draft a status update: what's known, what's being done, and the next update time. Don't state a cause the chat doesn't state."
 
-[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for the status review, the standup blocker log, early-warning signals, the handoff, and completion by sprint (Plays 2.1, 2.2, 2.8, 6.3, and 6.4).
+[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for Plays 2.1, 2.2, 2.8, 6.3, and 6.4. They cover the status review, the standup blocker log, early-warning signals, the handoff, and completion by sprint.

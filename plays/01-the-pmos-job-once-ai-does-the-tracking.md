@@ -10,6 +10,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Use with:** [90-day checklist](../rollout/90-day-rollout-checklist.md)
 
+**Skill:** [`tpm-1-1-wait-map`](../skills/tpm-1-1-wait-map/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -133,6 +135,8 @@ Rules:
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
 
+**Skill:** [`tpm-1-4-quarterly-results`](../skills/tpm-1-4-quarterly-results/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -153,6 +157,7 @@ Write:
 Rules:
 - Use only the numbers I pasted. Don't calculate new ones.
 - Don't claim the PMO caused a change unless the data shows the action and the date.
+- Include waits that grew. If the correction log is nearly empty for several weeks, say so without calling it a gain.
 - No counts of meetings, reports, or documents.
 ```
 

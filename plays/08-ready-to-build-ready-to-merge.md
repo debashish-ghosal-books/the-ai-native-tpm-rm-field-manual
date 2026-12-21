@@ -10,6 +10,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
+**Skill:** [`tpm-8-1-agent-ready-check`](../skills/tpm-8-1-agent-ready-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -24,6 +26,7 @@ Answer each with YES or NO and the line that shows it:
 3. Does the ticket say what the change must not touch?
 4. Is there any open question, TBD, or "as appropriate"? Quote it.
 5. Would two engineers build the same thing from this? If not, name the first place they'd differ.
+6. Does the work need a decision that no linked record covers? Name it as a question.
 
 Then write READY, or NOT READY with the shortest list of questions for the ticket's author.
 
@@ -41,13 +44,15 @@ Rules:
 - [ ] One ticket per agent task
 - [ ] Only people can move a ticket into the agent-ready state
 
-## Play 8.2: Agree on what "ready to merge" means for agent changes, so merged work can be released.
+## Play 8.2: Agree on what "ready to merge" means for agent changes, so merged work is ready for release.
 
 **When:** before a change merges
 
 **Who:** release manager, with the engineering managers
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
+
+**Skill:** [`tpm-8-2-merge-readiness-check`](../skills/tpm-8-2-merge-readiness-check/SKILL.md)
 
 ### Prompt
 
@@ -61,13 +66,15 @@ CI results: [paste]
 
 For each checklist item, give: item, PRESENT or MISSING, and the quote or file that shows it.
 Then list:
-1. statements in the description that the CI results don't support;
+1. statements in the description that the diff or the CI results don't support, including commands with no run on the latest commit;
 2. behavior changes in the diff that no flag covers;
 3. files changed that the ticket didn't mention.
 
 Rules:
 - A statement such as "all tests pass" counts only if the CI results show it.
 - If you can't tell whether a change alters behavior, list it as a question for the reviewer.
+
+Last, name the one command the reviewer should rerun, the one closest to this change's risk, and say why.
 ```
 
 ### Checklist
@@ -163,6 +170,8 @@ Rules:
 **Who:** release manager, with QA
 
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
+
+**Skill:** [`tpm-8-5-test-trace`](../skills/tpm-8-5-test-trace/SKILL.md)
 
 ### Prompt
 
@@ -432,6 +441,8 @@ Rules:
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
+**Skill:** [`tpm-8-12-template-gap-check`](../skills/tpm-8-12-template-gap-check/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -446,7 +457,7 @@ Cover: central gates, flags with owners, rollback runbook, health dashboard, age
 Then order the fixes by what would hurt most in the next release.
 
 Rules:
-- A file that exists and is empty or still has placeholder text counts as missing.
+- A file that exists and is empty, still has placeholder text, or lacks the template's fields (such as a flag with no owner or removal date) counts as missing.
 - Don't generate the missing files yet.
 ```
 

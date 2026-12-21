@@ -2,20 +2,20 @@
 
 From *The AI-Native Technical Program Manager's Field Manual*, Appendix H.
 
-Use this runbook for every web, SaaS, and API release, and for every AI configuration release. The pipeline promotes stage by stage on signals people chose in advance, an agent watches each stage against the previous release, and automatic rollback runs on the thresholds below. The person named in [Appendix E](../program/decision-rights.md) makes any call outside the thresholds. Client apps follow [Appendix J](client-release-store-submission-and-hotfix-checklist.md). See Chapters 12 and 14.
+Use this runbook for every web or API release (SaaS included) and for every AI configuration release. The pipeline promotes stage by stage on signals people chose in advance, while an agent watches each stage against the last release and the pipeline rolls back automatically when a signal crosses a threshold in Part 3. The person named in [Appendix E](../program/decision-rights.md) makes any call outside the thresholds. Client apps follow [Appendix J](client-release-store-submission-and-hotfix-checklist.md). See Chapters 12 and 14.
 
 ## Part 1: Before the Rollout
 
-- [ ] Code and AI configuration each have a version, and the release record names the pair that's live now and the last pair that ran within its limits (Plays 12.3 and 13.1).
-- [ ] The rollback was tested in staging, and the result is in the evidence bundle, for every top-tier release (Play 12.3).
-- [ ] Every new flag has an owner, a purpose, and a removal date (Play 12.4).
-- [ ] Every migration is split into expand, migrate, and contract steps, with the code off the old column at least one release before the drop, and the pull request states the migration order and what a rollback doesn't undo (Play 12.7).
-- [ ] A change that spans services has a release plan with the deploy order, the compatibility at each step, and the rollback order. To add a field or a call, deploy the service that provides it first. To remove one, move every user off it first, and remove it last. For a new event, the consumers go out before anyone sends it. The new behavior turns on by flag only after every step is out (Play 14.6).
+- [ ] Code and AI configuration each have a version. The release record shows the pair that's live now and the last pair that ran within its limits (Plays 12.3 and 13.1).
+- [ ] For every top-tier release, the team tested the rollback in staging and put the result in the evidence bundle (Play 12.3).
+- [ ] Each new flag has an owner and a removal date, and someone has written down its purpose (Play 12.4).
+- [ ] Each migration runs as separate expand, migrate, and contract steps, and the code stops using the old column at least one release before the drop. The pull request states the migration order and what a rollback doesn't undo (Play 12.7).
+- [ ] A change that spans services has a release plan that gives the deploy order and the rollback order and lists which versions work together at each step. To add a field or a call, deploy the service that provides it first. To remove one, move every user off it first, and remove it last. For a new event, the consumers go out before anyone sends it. The new behavior turns on by flag only after every step is out (Play 14.6).
 - [ ] An agent-rewritten service has run on shadow traffic, with side effects switched off, and a person has explained every difference (Play 12.5).
-- [ ] Alerts exist for slow answers as well as failed ones, and the switch to the fallback model works on both (Plays 11.4 and 12.3).
-- [ ] Web assets have content-hashed names, the last three releases' assets (a starting point) stay available, and the server accepts the previous page version (Play 14.4).
+- [ ] Alerts exist for slow answers and for failed ones, and the switch to the fallback model works in both cases (Plays 11.4 and 12.3).
+- [ ] Web assets have content-hashed names. The server still serves the assets of the last three releases (a starting point), and it accepts requests from the page version before this one (Play 14.4).
 - [ ] The drain wait covers the 99th percentile of AI session length, and each AI request has an ID so a retry can resume (Play 14.7).
-- [ ] Each region the rollout will reach has an approved entry in the region table ([Appendix D](../policy/privacy-security-and-ai-compliance-intake-matrix.md), Part 6; Play 14.5).
+- [ ] Each region the rollout will reach has an approved entry in the region table (Play 14.5 and [Appendix D](../policy/privacy-security-and-ai-compliance-intake-matrix.md), Part 6).
 - [ ] Enterprise tenants have had their preview window, and each tenant's AI feature switch matches its contract (Play 14.10).
 
 ## Part 2: Stages (Plays 12.1, 14.5, and 14.10)
@@ -30,7 +30,7 @@ Use this runbook for every web, SaaS, and API release, and for every AI configur
 
 ## Part 3: Signals at Every Stage (Plays 12.1, 12.3, 12.6, and 14.7)
 
-Compare each signal with the previous release on the same stage.
+Compare each signal with the last release on the same stage (not with the stage before it).
 
 | Signal | Limit for promotion | Automatic rollback trigger | Source |
 |---|---|---|---|
@@ -46,18 +46,18 @@ Compare each signal with the previous release on the same stage.
 | Interrupted streams per deploy (Play 14.7) | | | |
 | Provider error and latency rate, per region (Play 14.5) | | | |
 
-**Synthetic AI journeys** check what must hold every time: the answer has the required structure, cites a source where it should, refuses what it must refuse, and stays under the latency and cost limits.
+Synthetic AI journeys check what has to be true on every run. The answer has the required structure and cites a source where it should. It refuses what it must refuse and stays under the latency and cost limits.
 
 ## Part 4: Agent Watching (Play 11.14)
 
-- **What the agent may do on its own:** watch each stage, compare the signals with the baseline, page the release manager with a summary, and [pause the rollout when a signal crosses a set threshold].
-- **What needs a person:** promotion outside the limits, any rollback not triggered automatically, and any change to the limits.
+- **On its own, the agent can** watch each stage and compare the signals with the baseline. It pages the release manager with a summary and [pauses the rollout when a signal crosses a set threshold].
+- **A person decides** promotions outside the limits and changes to the limits, and calls any rollback the trigger didn't start.
 
 ## Part 5: Rollback
 
-1. The trigger fires, or the named person calls it ([Appendix E](../program/decision-rights.md)).
-2. Roll back the part that changed, the code or the AI configuration. When both changed, or the cause isn't clear, return to the last good pair in the release record (Play 12.3).
-3. For an AI feature causing harm, turn it off with its switch first (Plays 12.9 and 15.1).
+1. The trigger goes off, or the named person calls it ([Appendix E](../program/decision-rights.md)).
+2. Roll back only what changed (the code or the AI configuration). When both changed, or the cause isn't clear, return to the last good pair in the release record (Play 12.3).
+3. For an AI feature that gives harmful answers or leaks data, turn it off with its switch first (Plays 12.9 and 15.1).
 4. Say it plainly:
 
    > "We're rolling back [the code, the AI configuration, or both] now, to [last good version or pair]. The trigger was [signal] at [value]. We'll find the cause after customers are back on the good version. [Owner] leads the investigation, and the timeline draft goes out within [hours]."
@@ -67,18 +67,18 @@ Compare each signal with the previous release on the same stage.
 
 ## Part 6: AI Incident Severity (Play 12.9)
 
-| AI failure | Harm and reach | Severity | Who is paged | First action |
+| AI failure | Harm and reach | Severity | Who gets paged | First action |
 |---|---|---|---|---|
-| Wrong answers at scale | | | | |
+| Wrong answers to many customers | | | | |
 | Harmful or offensive output | | | | |
 | Data leaked in answers | | | | Turn off the feature (Play 15.1) |
 | An agent taking an action it shouldn't | | | | |
 
-**May turn an AI feature off without a meeting:** [named people, per feature]. User reports of harmful answers from the product and from support go into the same intake as other incidents.
+The people allowed to turn an AI feature off without a meeting are [named people, per feature]. User reports of harmful answers from the product and from support go into the same intake as other incidents.
 
 ## Part 7: During an Incident (Play 14.12)
 
-The pipeline, the flag system, and the AI configuration pipeline emit a change event for every deploy, flag change, and AI configuration release, with the service, version, author type, tenants, and regions.
+Each change emits an event from the system that made it (the pipeline for a deploy, the flag system for a flag change, the AI configuration pipeline for a configuration release). The event records the service and version, the author type, and the tenants and regions.
 
 - **Prompt:** "Here are the change events from [start] to [end] and the affected services and tenants. List the changes in the window, ranked by overlap with the affected services and tenants, with the event for each. Don't name a cause."
 - The engineer on call confirms before acting on the list.
@@ -91,13 +91,13 @@ The pipeline, the flag system, and the AI configuration pipeline emit a change e
 | Change failure rate | | | | | |
 | Time to recover | | | | | |
 
-Use the last 13 weeks, and show the number of changes and failures next to each rate. Compare two columns only when each has at least 100 changes and 10 failures (a starting point).
+Use the last 13 weeks, and show the number of changes and failures next to each rate. Compare two columns only when each has at least 100 changes and 10 failures (a starting point). Below that, a difference is usually noise.
 
 Flags past their removal date, by owner: [list]. When a flag has stayed at one state for the agreed time, an agent opens the removal change and the owner reviews it.
 
 ## Part 9: Cutover Runbook (Play 14.9)
 
-Use it when a release can't go out in stages, such as a quarterly core release, a data move, or the switch to a new system.
+Use it when a release can't go out in stages. A quarterly core release can't, and neither can a data move nor the switch to a new system.
 
 **System:** [name] · **Window:** [start] to [end] · **Decides go or turn back:** [name], reachable at [number] · **Last time to turn back:** [time the business opens, minus the restore time, minus one hour]
 
@@ -120,8 +120,8 @@ Use it when a release can't go out in stages, such as a quarterly core release, 
 | | Release held writes in batches | | | | |
 | | Open, and watch by the hour | | | | |
 
-**Prompt for the comparison:** "Here are the same requests answered by the old system and the new one. Group the pairs that differ by cause, with the count and three examples for each. Put every pair you can't explain in a group called 'unexplained.' Don't say whether to go ahead."
+**Prompt for the comparison.** "Here are the same requests answered by the old system and the new one. Group the pairs that differ by cause, with the count and three examples for each. Put every pair you can't explain in a group called 'unexplained.' Don't say whether to go ahead."
 
-**Afterward:** record how long each step really took, put the differences from the rehearsal in the next runbook, and turn agents back on one system at a time.
+Afterward, record how long each step actually took and put the differences from the rehearsal in the next runbook, so the next window starts from real times. Then turn agents back on, one system at a time.
 
-[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for the rollout ladder, rollback triggers per guardrail, SLOs with burn-rate alerts, migration order in pull request descriptions, the merge order and deploy plan, and the postmortem (Plays 12.1, 12.3, 12.7, 12.9, and 14.6).
+[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for Plays 12.1, 12.3, 12.7, 12.9, and 14.6, which cover the rollout ladder and the rollback triggers per guardrail, SLOs with burn-rate alerts, the migration order in pull request descriptions, the merge order and deploy plan, and the postmortem.

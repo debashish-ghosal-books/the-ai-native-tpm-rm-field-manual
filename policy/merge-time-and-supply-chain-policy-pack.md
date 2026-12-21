@@ -2,26 +2,26 @@
 
 From *The AI-Native Technical Program Manager's Field Manual*, Appendix F.
 
-This pack lists the rules that every repository's pipeline runs, written in plain language so the platform team can turn each one into policy code for the tools it uses. Each rule names where it's enforced. An agent can ignore or misread its instructions, so the instructions repeat each rule and the code host or the pipeline enforces it. The release team approves every exception, and each exception has an owner and an end date. See Chapters 3, 8, and 9.
+This pack lists the rules that every repository's pipeline runs, written in plain language so the platform team can turn each one into policy code for the tools it uses. An agent can ignore or misread its instructions. The instructions still repeat each rule, and the code host or the pipeline enforces it. The release team approves every exception, and each exception has an owner and an end date. See Chapters 3, 8, and 9.
 
 ## Part 1: Merge Checklist (Play 8.2)
 
 Start from the team's definition of done (EM Field Manual Play 3.11) and add these release items.
 
-- [ ] Every behavior change ships behind a flag, with both states tested.
-- [ ] The change carries a release note and a rollback note.
+- [ ] Every behavior change goes out behind a flag, with both states tested.
+- [ ] The change includes a release note and a rollback note.
 - [ ] An interface change passed the contract check (Play 5.1).
 - [ ] Every test that counts toward verification traces to an acceptance criterion, and a person reviewed each AI-written test's assertions against its criterion (Play 8.5).
-- [ ] **For an agent change:** the person who started the agent counts as the author, and a second person approved. The description lists the commands the agent ran and their results, and the reviewer reran one of them.
+- [ ] For an agent change, the person who started the agent counts as the author, and a second person approved. The description lists the commands the agent ran and their results, and the reviewer reran one of them.
 
 ## Part 2: Central Merge-Time Rules (Plays 3.2, 8.1, 8.3, 8.4, and 8.10)
 
 | Rule | Enforced in | Exceptions |
 |---|---|---|
 | Agents pick up only tickets in the agent-ready state, and only people move a ticket into it (Play 8.1) | Tracker permissions | None |
-| Changes on a program's critical path merge through a queue that tests them against the latest main branch; hotfixes get a priority lane, and agent changes don't jump the queue (Play 8.3) | Code host | Hotfix lane |
-| Open agent pull requests per reviewer or team stay at or under the limit, and agents hold new work when it's reached (Play 8.4) | The system that assigns agent tasks | [limit per team] |
-| CI configuration, deployment files, and code owner files are protected paths, and an agent change to them needs a named code owner's approval (Play 8.10) | Code host | None |
+| Changes on a program's critical path merge through a queue that tests them against the latest main branch. Hotfixes get a priority lane, and agent changes don't jump the queue (Play 8.3) | Code host | Hotfix lane |
+| Open agent pull requests per reviewer or team stay at or under the limit, and agents hold new work at the limit (Play 8.4) | The system that assigns agent tasks | [limit per team] |
+| The code host protects the paths for CI configuration, deployment files, and code owner files, and an agent change to them needs a named code owner's approval (Play 8.10) | Code host | None |
 | Agents may create branches, open and update their own pull requests, run tests, comment, and read the registry and context files (Play 3.2) | Code host and pipeline | None |
 | Agents may not approve, merge, change branch protection or pipeline secrets, or deploy to production (Play 3.2) | Code host and pipeline | None |
 | An agent change needs approval from a code owner who isn't the person who started the agent (Play 3.2) | Code host | None |
@@ -34,20 +34,20 @@ Test each rule by trying to pass a change that should fail it (EM Field Manual P
 | Rule | Enforced in | Exceptions |
 |---|---|---|
 | Every package install, in builds and on developer and agent machines, goes through the proxy registry (Play 9.1) | Network and package configuration | None |
-| A new package is blocked if it's unknown, unapproved, carries a license you don't accept, or was published within [days, seven as a starting point]. For npm, `min-release-age=7` in `.npmrc` repeats the rule where agents run (Play 9.1) | Proxy registry, and the package manager's settings | Approved by [role] |
+| The proxy blocks a new package if it's unknown or unapproved, has a license you don't accept, or came out within the last [days, seven as a starting point]. For npm, `min-release-age=7` in `.npmrc` repeats the rule where agents run (Play 9.1) | Proxy registry, and the package manager's settings | Approved by [role] |
 | A person approves every new dependency, and a build fails when a dependency has no lockfile entry (Play 9.1) | Pipeline | None |
 | AI-written and agent changes go through a snippet-matching scan, and matches under restricted licenses go to legal or the open source office (Play 9.2) | Pipeline | Decision recorded with the change |
 | Infrastructure code has no wildcard permissions and no public storage, and encryption is on by default (Play 9.3) | Pipeline policy check | Approved by the platform team |
-| Third-party CI actions are locked to the exact commit, with the code host's workflow lockfile or a full commit hash, tokens are least privilege, and no pattern runs untrusted code with secrets available (Play 9.3) | Pipeline policy check | None |
-| The infrastructure plan is attached to the pull request, and a platform code owner approves every change to these paths (Play 9.3) | Pipeline and code host | None |
-| No long-lived secrets in pipelines; jobs get credentials for one run through federation, and each agent task gets its own credential scoped to the task (Play 9.4) | CI and cloud identity | None |
-| Secret scanning runs on every change and on agent outputs, and a finding blocks the merge. Any secret ever visible to an agent is rotated (Play 9.4) | Pipeline | None |
+| Third-party CI actions point to an exact commit, through the code host's workflow lockfile or a full commit hash. Tokens get the least privilege the job needs, and no pattern runs untrusted code while secrets are available (Play 9.3) | Pipeline policy check | None |
+| The pull request includes the infrastructure plan, and a platform code owner approves every change to these paths (Play 9.3) | Pipeline and code host | None |
+| No long-lived secrets in pipelines. Jobs get credentials for one run through federation, and each agent task gets its own credential scoped to the task (Play 9.4) | CI and cloud identity | None |
+| Secret scanning runs on every change and on agent outputs, and a finding blocks the merge. Rotate any secret an agent could ever see (Play 9.4) | Pipeline | None |
 | No agent has all three: it reads text outsiders can write, it reaches private data, and it can write or send. Split the task where one does (Play 9.5) | Agent register and permissions | None |
 | Every model file has a recorded source, license, checksum, and format, and the build verifies the checksum. Unapproved AI components block the build (Play 9.6) | Pipeline | None |
-| Every release artifact is signed and has two records. The build record names the source commit, the build steps, and the AI configuration version. The source record names who wrote, started, and approved each change, with agents named. Deployment blocks on a failed check, or when the starter and the approver are the same person (Play 9.7) | Pipeline, code host, and deployment | None |
-| The hotfix path keeps the package checks, policy checks, secret scanning, and signing. Every use is logged and reviewed within a week (Play 9.8) | Pipeline | None |
-| An urgent prompt fix runs the must-refuse cases, the past failures, and the affected category before it ships, has a second person's approval, and gets the full evaluation run the same day (Play 9.8) | AI configuration pipeline | None |
-| Agent identities are excluded from the key store and the store accounts, and any attempt to reach them raises an alert (Play 9.9) | Key store and store accounts | None |
+| The pipeline signs every release artifact, and each artifact has two records. The build record lists the source commit, the build steps, and the AI configuration version. The source record shows who wrote, started, and approved each change, with agents named. Deployment blocks on a failed check, or when the starter and the approver are the same person (Play 9.7) | Pipeline, code host, and deployment | None |
+| The hotfix path keeps the package checks, policy checks, secret scanning, and signing. The pipeline logs every use, and a person reviews each one within a week (Play 9.8) | Pipeline | None |
+| An urgent prompt fix runs the must-refuse cases, the past failures, and the affected category before release. It needs a second person's approval and gets the full evaluation run the same day (Play 9.8) | AI configuration pipeline | None |
+| Agent identities can't access the key store or the store accounts, and both raise an alert when an agent tries to open them (Play 9.9) | Key store and store accounts | None |
 
 ## Part 4: Agent Register (Plays 3.6 and 8.11)
 
@@ -55,11 +55,11 @@ Test each rule by trying to pass a change that should fail it (EM Field Manual P
 |---|---|---|---|---|---|---|---|---|
 | | | | | | | | | |
 
-Refuse to create an agent identity without an owner. Treat a new agent version, a new model behind it, or an edit to a shared instruction file as a release: try it with one pilot team, compare change failure rate, rework, retries per merged change, review findings, and cost per task before and after, then widen it. Keep the previous version ready to restore.
+Refuse to create an agent identity without an owner. Treat a new agent version, a new model behind it, or an edit to a shared instruction file as a release. Try it with one pilot team, and compare change failure rate, rework, retries per merged change, review findings, and cost per task before and after. Then widen it, and keep the last version ready to restore.
 
 ## Part 5: Lines for Agent Instruction Files (Plays 8.12, 9.1, and 9.2)
 
-Put these lines in the instruction file of every repository and starter template, so agents read them. The pipeline still enforces each one.
+Put these lines in the instruction file of every repository and starter template, so agents read them, though the pipeline enforces each one.
 
 - Ask before adding a dependency, and add it to the lockfile.
 - Don't copy code from outside sources without recording where it came from.
@@ -81,6 +81,6 @@ Put these lines in the instruction file of every repository and starter template
 
 - **Gate test plan (Play 8.10):** "Here are the merge-time rules for our repositories. For each rule, describe a change that should fail it, so we can confirm the gate blocks it. Don't write the change; describe it."
 
-[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for stories that agents may start, the author's pre-review gate, pull request descriptions with rollback notes, test cases traced to criteria, and the redaction rules (Plays 8.1, 8.2, 8.5, and 9.4).
+[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for Plays 8.1, 8.2, 8.5, and 9.4. They cover stories that agents may start, the pre-review gate the author runs, pull request descriptions with rollback notes, test cases traced to criteria, and the redaction rules.
 
 *EM Field Manual* is *The AI-Native Engineering Manager's Field Manual*, by the same author.

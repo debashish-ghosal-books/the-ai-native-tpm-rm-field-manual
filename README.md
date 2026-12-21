@@ -6,7 +6,7 @@
 
 <img src="cover.jpg" alt="Cover of The AI-Native Technical Program Manager's Field Manual" width="200" align="right">
 
-Companion repository for the book by Debashish Ghosal. This repository is for the files a reader can put to work: a prompt and a checklist for every play, and the checklists, templates, worksheets, and policy tables from the book's Appendices A to O. The files cite the book's plays by number, such as Play 2.1. The chapters aren't here.
+Companion repository for the book by Debashish Ghosal. This repository is for the files a reader can put to work: a prompt and a checklist for every play, agent skills for some plays, and the checklists, templates, worksheets, and policy tables from the book's Appendices A to O. The files cite the book's plays by number, such as Play 2.1. The chapters aren't here.
 
 ## About the Book
 
@@ -29,6 +29,7 @@ It has 160 numbered plays in 17 chapters, each written as What, Why, and How wit
 | Folder | What it holds | From the book |
 |---|---|---|
 | [`plays/`](plays/) | A prompt and a checklist for each of the 160 plays, with who does it and whether it can run on a schedule, in one file per chapter | The [P], [C], and [S] markers |
+| [`skills/`](skills/) | Agent skills (`SKILL.md`) for some plays, to load in an AI harness with skills such as Claude Code: the play's prompt with its steps and checks written out | Chapters 1, 2 and 8 so far |
 | [`program/`](program/) | The spec readiness checklist with a business case form, the dependency contract template, the decision-rights table, the CI and AI cost worksheet, and the steering committee and weekly brief templates | Appendices A, B, E, G, and K |
 | [`release/`](release/) | The go/no-go scorecard by risk tier, the staged rollout and rollback runbook with a cutover runbook, the AI release checklist, and the client release, store submission, and hotfix checklist | Appendices C, H, I, and J |
 | [`policy/`](policy/) | The privacy, security, and AI compliance intake matrix, and the merge-time and supply-chain policy pack | Appendices D and F |

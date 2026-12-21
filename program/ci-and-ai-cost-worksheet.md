@@ -2,7 +2,7 @@
 
 From *The AI-Native Technical Program Manager's Field Manual*, Appendix G.
 
-Use this worksheet to measure what builds, AI features, and AI tools cost per unit of work, to forecast demand, and to decide what to keep. Do the arithmetic in a spreadsheet from the exports, and let an AI session write the explanation from the finished numbers, never compute them. Every number below comes from your own systems. See Chapter 7, and Plays 11.2 and 13.6 for cost limits on AI features.
+Use this worksheet to measure the cost per unit of work of your builds and of your AI features and tools. The demand forecast and the decision on what to keep both depend on those numbers. Do the arithmetic in a spreadsheet from the exports, and use an AI session only to explain the finished numbers. Every number in the worksheet comes from your own systems. See Chapter 7, and Plays 11.2 and 13.6 for cost limits on AI features.
 
 ## Part 1: Unit Costs, Measured Last Quarter (Plays 7.3 and 8.7)
 
@@ -14,7 +14,7 @@ Use this worksheet to measure what builds, AI features, and AI tools cost per un
 | Runner and storage cost per merged change (Play 8.13) | | | Cloud bill |
 | Integration environment cost per merged change (Play 8.6) | | | Cloud bill |
 | Model cost per request, for each AI feature (tokens per request times the price per token) | n/a | n/a | Feature logs and the provider's price list |
-| Spend per seat or per agent, for each AI tool | | | Invoices and admin reports |
+| Cost per seat or per agent, for each AI tool | | | Invoices and admin reports |
 
 ## Part 2: Annual Forecast (Play 7.3)
 
@@ -26,7 +26,7 @@ Use this worksheet to measure what builds, AI features, and AI tools cost per un
 | Seats for [AI tool] | | | | | | |
 | **Total** | | | | | | |
 
-Show the assumptions next to the numbers, compare the forecast with actual spend each quarter, and update the unit costs as models and prices change.
+Show the assumptions next to the numbers. Each quarter, compare the forecast with actual costs and update the unit costs as models and prices change.
 
 **Monthly forecast at completion** (Play 7.2)
 
@@ -34,9 +34,9 @@ Show the assumptions next to the numbers, compare the forecast with actual spend
 |---|---|---|---|---|---|---|
 | People and fixed costs | | | | Baseline divided by (value of finished work / cost so far) | | |
 | Usage, this month | | | | Spent to date, plus the last 14 days' daily rate times the days left | | |
-| Reserve for usage, released by [name] | | | | Gap between the expected and the high case above | | |
+| Reserve for usage, released by [name] | | | | Gap between the expected and the high case in Part 2 | | |
 
-**What happens at** 50% of the usage budget: [find the cause] · 80%: [move routine calls to a smaller model] · 100%: [the sponsor approves more, or a cap applies]
+At 50% of the usage budget, [find the cause]; at 80%, [move routine calls to a smaller model]; at 100%, [the sponsor approves more, or a cap applies].
 
 ## Part 3: Runner Capacity and Retention (Plays 8.7, 8.8, and 8.13)
 
@@ -49,9 +49,9 @@ Show the assumptions next to the numbers, compare the forecast with actual spend
 | Autoscaling limit for agent peaks | [from build starts per hour by author type] | |
 | Scarce runners reserved for classes 1 and 2 | [such as macOS and console SDK machines] | |
 | Retention for artifacts from agent builds that never merged | | |
-| Retention for release artifacts | [as long as audits need them] | |
+| Retention for release artifacts | [until audits no longer need them] | |
 
-**Watch each day:** queue wait time for release builds. **Review each week:** the changes with the most reruns, and the quarantined tests with their owners and fix dates.
+Each day, watch the queue wait time for release builds. Each week, review the changes with the most reruns, and the quarantined tests with their owners and fix dates.
 
 ## Part 4: Model Routing for PMO Tasks (Play 7.1)
 
@@ -69,7 +69,7 @@ Keep ten to twenty past inputs with outputs a person approved (a starting point)
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-The service enforces the limits, not the provider's console. Test what happens at each limit, such as a shorter answer, a smaller model, a queue, or a clear message.
+Enforce the limits in your own service instead of relying on the provider's console. Test what happens at each limit, such as a shorter answer, a smaller model, a queue, or a clear message.
 
 ## Part 6: AI Tool Seats and Duplicates (Play 7.4)
 
@@ -77,13 +77,13 @@ The service enforces the limits, not the provider's console. Test what happens a
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-Tell the holder before reclaiming a seat. Don't rank people by their AI use, because that rewards activity over results.
+Tell the holder before reclaiming a seat. Don't rank people by their AI use, because a ranking by use rewards how much people use the tools and says nothing about what they deliver.
 
 ## Part 7: Keep, Fix, or Stop (Plays 7.5 and 7.6)
 
 **Before launch**, for each AI project at the quarterly review:
 
-| Project | Meets its evaluation threshold? | Named production owner? | Cost per request fits the margin? | Data approved by security and privacy? | Still beats the non-AI option? | Same "no" twice in a row? | Decision |
+| Project | Meets its evaluation threshold? | Named production owner? | Cost per request fits the margin? | Data approved by security and privacy? | Still better than the non-AI option? | Same "no" twice in a row? | Decision |
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
@@ -104,4 +104,4 @@ Tell the holder before reclaiming a seat. Don't rank people by their AI use, bec
 - **Forecast explanation (Play 7.3):** "Here is the finished cost forecast with its assumptions. Explain what drives the low and high cases in plain language. Use only the numbers in the sheet, and don't compute new ones."
 - **Duplicate initiatives (Play 7.4):** "Here are the problem statements of our AI initiatives. Group the ones that address the same problem, quoting the statements behind each group. Don't recommend which to keep."
 
-[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for ranking flaky tests and toil, clustering requests, defining measures with a dated decision rule, and planning a sprint with a debt buffer (Plays 7.4, 7.6, 7.7, and 8.7).
+[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for Plays 7.4, 7.6, 7.7, and 8.7. They rank flaky tests and toil, cluster requests, define measures with a dated decision rule, and plan a sprint with a debt buffer.
