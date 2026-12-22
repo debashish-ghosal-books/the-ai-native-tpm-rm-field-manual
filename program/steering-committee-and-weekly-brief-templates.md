@@ -38,7 +38,7 @@ Use these templates for the weekly brief, the steering meeting, the handoff betw
 
 **5. Open unknowns:** every `[CONFIRM]` item, verbatim, blocking first.
 
-**Rating definitions.** Give these to the session before the data. Green is on track against the baseline. Yellow is a named risk with an open mitigation and a named mitigation owner. Red is a missed milestone or no credible path, and a risk with no mitigation owner counts as red.
+**Rating definitions.** Give these to the session before the data. Green is on track against the baseline and free of open risks. Yellow is a named risk with an open mitigation and a named mitigation owner. Red is a missed milestone or no credible path, and a risk with no mitigation owner counts as red.
 
 ## Part 2: Check Before Sending (Play 2.2)
 

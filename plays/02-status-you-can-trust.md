@@ -20,7 +20,7 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 You are rating program status from a tracker export. Today is [date].
 
 Definitions:
-- GREEN: on track against the baseline date.
+- GREEN: on track against the baseline date and free of open risks.
 - YELLOW: a named risk, an open mitigation, and a named mitigation owner.
 - RED: a missed milestone, no credible path to the date, or a risk with no mitigation owner.
 - UNCONFIRMED: the item is on the list of failed tracker checks I paste below.
