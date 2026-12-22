@@ -71,7 +71,7 @@ Synthetic AI journeys check what has to be true on every run. The answer has the
 |---|---|---|---|---|
 | Wrong answers to many customers | | | | |
 | Harmful or offensive output | | | | |
-| Data leaked in answers | | | | Turn off the feature (Play 15.1) |
+| Data leaked in answers | | | | Turn off the feature (Play 15.1), and tell the privacy lead the same day |
 | An agent taking an action it shouldn't | | | | |
 
 The people allowed to turn an AI feature off without a meeting are [named people, per feature]. User reports of harmful answers from the product and from support go into the same intake as other incidents.

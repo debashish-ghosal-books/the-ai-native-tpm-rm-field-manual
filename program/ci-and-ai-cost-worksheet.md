@@ -32,7 +32,7 @@ Show the assumptions next to the numbers. Each quarter, compare the forecast wit
 
 | Line | Baseline | Spent to date | Forecast at completion | How it's computed | Over baseline by | Cause |
 |---|---|---|---|---|---|---|
-| People and fixed costs | | | | Baseline divided by (value of finished work / cost so far) | | |
+| People and fixed costs | | | | Baseline divided by (planned cost of the finished work / cost so far) | | |
 | Usage, this month | | | | Spent to date, plus the last 14 days' daily rate times the days left | | |
 | Reserve for usage, released by [name] | | | | High case minus expected case in Part 2, for the lines that grow with use | | |
 

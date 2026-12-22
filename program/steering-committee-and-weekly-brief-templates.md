@@ -69,11 +69,13 @@ When corrections rise suddenly, check first whether the data or the prompt chang
 
 ## Part 4: Dates as Ranges (Plays 6.3 and 6.8)
 
+Use only the weeks since the team's AI tools and practices last changed, at least six of them.
+
 | Item | Kind of work | Items left | New items a week | Items finished in each recent week | Half of the runs finish by | 85% of the runs finish by | Confirmed by the team |
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
-Use only the weeks since the team's AI tools and practices last changed, at least six of them. Both dates come from 10,000 simulated runs of a script you keep and run yourself (Play 6.3). Teams get the first date, and customers and sales get the second. An AI feature commits to its evaluation gate date, and the launch date follows after it passes (Play 11.9).
+Both dates come from 10,000 simulated runs of a script you keep and run yourself (Play 6.3). Teams get the first date, and customers and sales get the second. An AI feature commits to its evaluation gate date, and the launch date follows after it passes (Play 11.9).
 
 ## Part 5: Handoff Between Sites (Play 2.8)
 
