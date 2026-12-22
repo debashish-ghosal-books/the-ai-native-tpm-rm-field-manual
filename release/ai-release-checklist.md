@@ -41,7 +41,7 @@ Rule out models on terms first, then test three to five on your own evaluation s
 - [ ] Where a model scores the answers, its scores match a sample scored by people, rechecked after any change to the scoring model.
 - [ ] The fallback ran on the same set, and the record shows its scores next to the primary's.
 - [ ] Cost per request or per conversation is within its limit, in the unit the spec names (Play 11.2).
-- [ ] **A new model or a major prompt change:** it ran in shadow on live requests with side effects off. The feature owner explained every large difference before any user saw its answers.
+- [ ] **A new model or a major prompt change:** it ran in shadow on live requests on a model approved for that data (Play 5.12), with side effects off. The feature owner explained every large difference before any user saw its answers.
 
 ## Part 4: The Evaluation Set (Plays 6.7, 10.3, 11.8, 12.2, and 13.2)
 

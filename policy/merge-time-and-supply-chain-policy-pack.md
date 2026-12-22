@@ -24,7 +24,7 @@ Start from the team's definition of done (EM Field Manual Play 3.11) and add the
 | The code host protects the paths for CI configuration, deployment files, and code owner files, and an agent change to them needs a named code owner's approval (Play 8.10) | Code host | None |
 | Agents may create branches, open and update their own pull requests, run tests, comment, and read the registry and context files (Play 3.2) | Code host and pipeline | None |
 | Agents may not approve, merge, change branch protection or pipeline secrets, or deploy to production (Play 3.2) | Code host and pipeline | None |
-| An agent change needs approval from a code owner who isn't the person who started the agent (Play 3.2) | Code host | None |
+| An agent change needs approval from a code owner who isn't the person who started the agent (Play 3.2) | Code host, and the deployment check on the Started-by trailer (Play 9.7) | None |
 | A build moves toward release only when verification and evaluation results for its tier pass (Plays 8.5 and 13.2) | Pipeline | None |
 
 Test each rule by trying to pass a change that should fail it (EM Field Manual Play 5.9). Review the audit log each month for any merge or approval by an agent identity.

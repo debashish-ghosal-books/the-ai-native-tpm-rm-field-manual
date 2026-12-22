@@ -34,7 +34,7 @@ Show the assumptions next to the numbers. Each quarter, compare the forecast wit
 |---|---|---|---|---|---|---|
 | People and fixed costs | | | | Baseline divided by (value of finished work / cost so far) | | |
 | Usage, this month | | | | Spent to date, plus the last 14 days' daily rate times the days left | | |
-| Reserve for usage, released by [name] | | | | Gap between the expected and the high case in Part 2 | | |
+| Reserve for usage, released by [name] | | | | High case minus expected case in Part 2, for the lines that grow with use | | |
 
 At 50% of the usage budget, [find the cause]; at 80%, [move routine calls to a smaller model]; at 100%, [the sponsor approves more, or a cap applies].
 

@@ -112,7 +112,7 @@ Rules:
 
 ### Checklist
 
-- [ ] Sponsor and internal audit agreed to the tests, and approvers were told
+- [ ] Sponsor, internal audit, and HR agreed to the tests, and approvers were told
 - [ ] One keeper holds the sealed log
 - [ ] A hold on the item stops a missed error from going any further
 - [ ] The test was revealed the same day, and the true version put back
