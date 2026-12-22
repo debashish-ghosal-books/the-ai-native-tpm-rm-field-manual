@@ -130,7 +130,7 @@ Rules:
 Check dependency contracts against four triggers. Today is [date].
 
 1. Slack under 5 working days, and the provider's work hasn't started.
-2. No confirmation of the date in 14 days.
+2. No confirmation of the date in 14 calendar days.
 3. The provider's date moved past the needed-by date.
 4. The committed date passed without delivery.
 

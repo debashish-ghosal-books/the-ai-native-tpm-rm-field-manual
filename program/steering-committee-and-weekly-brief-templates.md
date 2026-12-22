@@ -20,6 +20,8 @@ Use these templates for the weekly brief, the steering meeting, the handoff betw
 |---|---|---|---|
 | | | | |
 
+**Rating definitions.** Give these to the session before the data. Green is on track against the baseline and free of open risks. Yellow is a named risk with an open mitigation and a named mitigation owner. Red is a missed milestone or no credible path, and a risk without an open mitigation or a mitigation owner counts as red.
+
 **3. Every item in scope**
 
 | ID | Type: milestone, epic, dependency, or risk | Rating | Evidence (ticket, pull request, or run, dated before the review) | Change since last week |
@@ -37,8 +39,6 @@ Use these templates for the weekly brief, the steering meeting, the handoff betw
 | Evaluation trend for AI work | Two weeks in a row below the pass mark | | |
 
 **5. Open unknowns:** every `[CONFIRM]` item, verbatim, blocking first.
-
-**Rating definitions.** Give these to the session before the data. Green is on track against the baseline and free of open risks. Yellow is a named risk with an open mitigation and a named mitigation owner. Red is a missed milestone or no credible path, and a risk with no mitigation owner counts as red.
 
 ## Part 2: Check Before Sending (Play 2.2)
 

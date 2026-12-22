@@ -15,7 +15,8 @@ Use these templates for every dependency between teams and every interface that 
 | Consumer's needed-by date | |
 | Cost of a week's delay | [from the product owner, never from a model] |
 | Fallback, written as an action | [such as "release behind a flag, with the old flow kept"] |
-| Owners | [named person at the provider], [named person at the consumer] |
+| Provider owner | [named person at the provider] |
+| Consumer owner | [named person at the consumer] |
 | *Computed:* slack | [working days between the two dates, or "unknown"] |
 | *If used:* stub | [stub, its flag, and its removal task with owner and date] |
 | *Last confirmed by the provider* | [date] |
@@ -29,7 +30,7 @@ An agent checks four triggers each morning and drafts the escalation when one tr
 | Trigger (starting points) | Who hears first | What you ask for |
 |---|---|---|
 | Slack under five working days, and the provider's work hasn't started | The provider's engineering manager | A start date, or the fallback |
-| No confirmation of the date in 14 days | The provider's named owner | A yes, or a new date |
+| No confirmation of the date in 14 calendar days | The provider's named owner | A yes, or a new date |
 | The provider moves its date past the needed-by date | Both engineering managers | Which of the two dates moves |
 | The committed date passes without delivery | Their common leader | The fallback today, and who pays for the delay |
 
@@ -52,7 +53,7 @@ An agent can build the first consumer list from code search and the dependency g
 
 ## Breaking-Change Checklist (Plays 5.1 and 14.1 to 14.3)
 
-- [ ] The provider's pipeline compares every changed interface file with the registered version, using a tool built for the format, and fails on a break. For OpenAPI, `oasdiff breaking [registered file] [new file] --fail-on ERR`. For Protobuf, `buf breaking --against '.git#branch=main'`.
+- [ ] The provider's pipeline compares every changed interface file with the registered version, using a tool built for the format, and fails on a break. For OpenAPI, `oasdiff breaking --fail-on ERR [registered file] [new file]`. For Protobuf, `buf breaking --against '.git#branch=main'`.
 - [ ] The check treats removed or renamed fields, changed types, new required inputs, changed error codes, and tighter limits as breaking (Play 14.1).
 - [ ] Every AI-generated field in a response has a published structure with types, allowed values, and maximum lengths, and a change in any of them is breaking. A response that fails validation returns the defined fallback (Play 14.2).
 - [ ] Each tool definition for customers' AI agents has a version number, and a removed tool or a renamed parameter is breaking. The evaluation set of agent tasks passes on the new definitions (Play 14.3).

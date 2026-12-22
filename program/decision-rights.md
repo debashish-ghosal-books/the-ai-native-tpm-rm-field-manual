@@ -17,14 +17,14 @@ Use this table to record, for each program and release decision, what an agent d
 |---|---|---|---|---|
 | Spec passes the gate (Play 4.2) | Writes test outlines and lists criteria it couldn't turn into tests | TPM | Spec author, engineering manager | The list of untestable criteria, each with a written decision |
 | Intake tier (Play 4.11) | Proposes the tier, quoting the form | [name or role] confirms every top tier and samples the rest | Product | Yes-or-no answers to the tier questions |
-| Conflicting requirements (Play 4.5) | Lists conflicting pairs with quotes | Product managers and TPM | Engineering managers | The conflict table |
+| Conflicting requirements (Play 4.5) | Lists conflicting pairs with quotes | The product managers of both PRDs, and their common product leader if they disagree | TPM, engineering managers | The conflict table |
 | Prototype gaps required for launch (Play 4.6) | Lists gaps with file paths | [name or role] | Engineering manager, who sizes the required ones | The gap list and sizes |
 | Scope change after work starts (Play 4.7) | Drafts the change request | Requester, between the change and a dated alternative | Engineering manager, TPM | The costed change request |
 | Dependency date and owner (Play 5.2) | Nothing; it never fills either | Providing team, in writing | Consumer team | The contract fields |
 | Dependency running out of slack (Play 5.4) | Checks the triggers each morning and drafts the escalation | Both engineering managers, within one working day, then their common leader | TPM, product owner | Both dates, the slack left, blocked programs, cost of a week's delay |
 | Evaluation thresholds for an AI feature (Play 11.9) | Reports scores against the thresholds | Product, legal, and the feature owner, at program start | TPM | Thresholds per request category, including refusals |
 | New AI tool, model, or vendor (Play 5.12) | Quotes the vendor terms for each intake question | Security, privacy, legal, and procurement | Requesting team | The intake form with sources |
-| Approve an AI program, and when to stop it (Play 4.10) | Checks the sums and lists claims with no source | Sponsor and finance | Product, engineering, legal | The business case, with the non-AI option and the stop condition |
+| Approve an AI program, and when to stop it (Play 4.10) | Checks the sums and lists claims with no source | Sponsor, once finance has checked the numbers | Finance, product, engineering, legal | The business case, with the non-AI option and the stop condition |
 | Model and fallback for an AI feature (Play 13.7) | Runs the evaluation set on each candidate and reports cost | Product owner, in writing | Engineering, finance, vendor manager | Results per category, cost per conversation, terms |
 | Stop an AI pilot (Play 7.5) | Reports the five exit questions from the data | Quarterly review group, not the project team | Project owner | The same "no" at two reviews in a row |
 

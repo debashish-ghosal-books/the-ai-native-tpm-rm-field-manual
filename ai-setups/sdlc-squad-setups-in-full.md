@@ -36,7 +36,7 @@ Each of the 30 skills has a recorded run. In the November 2026 field test on Cla
 - **Rules it applies:**
   - The rating definitions in Play 2.1.
   - Evidence must predate the review date.
-  - A risk with no mitigation owner gets the red rating.
+  - A risk with no open mitigation or no mitigation owner gets the red rating.
   - The program's rating can't be better than the rating of its worst item on the critical path.
 - **Check:** the skill's read-back pass checks its own format, dates, IDs, and owners, and its handoff block lists every open `[CONFIRM]` item. Neither proves a rating is true, so check every red and yellow row and a sample of green rows against the export.
 - **Not in the tested skill:** pull request and pipeline exports as extra evidence. That's this book's suggestion, and the skill's listed inputs are tracker data.

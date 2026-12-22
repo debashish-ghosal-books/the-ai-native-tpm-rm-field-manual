@@ -24,7 +24,7 @@ This is the plan for one program, in the order of Play 17.6. It has fifteen rows
 
 At the Day 30 check, no gate has blocked anyone yet, and you can show the three longest waits.
 
-## Days 31 to 60: Three Gates, Each Warning Before It Blocks
+## Days 31 to 60: Three Gates, and the Checked Status Report
 
 | # | Item | Done when | Plays | Owner | Date |
 |---|---|---|---|---|---|
