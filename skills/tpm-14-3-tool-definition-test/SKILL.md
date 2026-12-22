@@ -28,5 +28,6 @@ A table of tasks with the choices under each version, the counts, the breaking c
 
 ## Limits
 
+- Run the tasks in a test environment, so no tool call changes real data.
 - Don't reuse words from the descriptions in the tasks.
 - A removed tool or renamed input is breaking, whatever the task results show.

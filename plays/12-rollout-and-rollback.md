@@ -353,6 +353,7 @@ Rules:
 ### Checklist
 
 - [ ] Levels cover wrong, harmful, and leaked output, and actions an agent took
+- [ ] A data leak also goes to the privacy lead the same day
 - [ ] Support can read the table and set a level without engineering
 - [ ] Person on call may switch an AI feature off without a meeting
 - [ ] Conversation, versions, and documents saved within the hour

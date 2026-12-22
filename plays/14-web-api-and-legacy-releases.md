@@ -74,6 +74,7 @@ Rules:
 - [ ] Types, allowed values, and longest lengths published
 - [ ] Every response checked before it's returned
 - [ ] Fallback defined, tested, and documented for callers
+- [ ] Fallbacks counted and watched as an output-quality signal during rollout
 - [ ] Structure checks included in the evaluation set
 - [ ] Configuration version returned with each response
 - [ ] Failed checks counted and alerted
@@ -113,7 +114,7 @@ Rules:
 
 - [ ] Tool names, descriptions, and inputs kept in version control
 - [ ] Wording changes tested with agents, not only checked against a schema
-- [ ] Test tasks run on at least two agent products customers use
+- [ ] Test tasks run on at least two agent products customers use, in a test environment
 - [ ] Removed tools and renamed inputs treated as breaking
 - [ ] Calls that change data take a key that stops duplicates
 - [ ] Agent traffic has its own limits and its own line on the dashboard

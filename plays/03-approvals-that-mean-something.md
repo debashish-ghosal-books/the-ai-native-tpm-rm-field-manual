@@ -78,7 +78,7 @@ Audit log: [paste]
 
 - [ ] Each agent has its own service identity and short-lived credentials
 - [ ] The code host refuses an approval or merge by an agent identity, and you tested it
-- [ ] Approval must come from someone other than the person who started the agent
+- [ ] Approval must come from someone other than the person who started the agent, enforced by a required check before merge
 - [ ] Agents can't change branch protection, pipeline secrets, or production
 - [ ] Rules that merge without a person, such as version bumps, are approved in writing and dated
 - [ ] This month's log has been read, and findings sent to the agents' owners
