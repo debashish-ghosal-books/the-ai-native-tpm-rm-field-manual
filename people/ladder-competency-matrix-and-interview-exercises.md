@@ -10,7 +10,7 @@ Use these tools to define the program and release roles and to hire and coach pe
 |---|---|---|---|---|---|
 | | | | | | |
 
-**Result.** An agent does it when the first three answers are yes and the last is no. When any of the first three answers is no or unclear, an agent drafts it and a person checks it. Where it needs judgment that no rule covers (the fourth question), a person keeps it, as with go/no-go, a rollout stop outside thresholds, negotiating a dependency date, or accepting a risk. Review the sort each quarter.
+**Result.** An agent does it when the first three answers are yes and the last is no. When the last answer is no and any of the first three is no or unclear, an agent drafts it and a person checks it. Where it needs judgment that no rule covers (the fourth question), a person keeps it, whatever the other answers are. That covers go/no-go, a rollout stop outside thresholds, negotiating a dependency date, and accepting a risk. Review the sort each quarter.
 
 ## Part 2: Ladder (Play 16.3)
 

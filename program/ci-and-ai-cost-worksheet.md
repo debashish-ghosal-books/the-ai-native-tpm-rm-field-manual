@@ -13,18 +13,18 @@ Use this worksheet to measure the cost per unit of work of your builds and of yo
 | Failed runs per merged change | | | CI run history |
 | Runner and storage cost per merged change (Play 8.13) | | | Cloud bill |
 | Integration environment cost per merged change (Play 8.6) | | | Cloud bill |
-| Model cost per request, for each AI feature (tokens per request times the price per token) | n/a | n/a | Feature logs and the provider's price list |
+| Model cost per request or per conversation, for each AI feature (tokens times the price per token) | n/a | n/a | Feature logs and the provider's price list |
 | Cost per seat or per agent, for each AI tool | | | Invoices and admin reports |
 
 ## Part 2: Annual Forecast (Play 7.3)
 
-| Demand | Unit cost | Low volume | High volume | Low cost | High cost | Assumptions |
-|---|---|---|---|---|---|---|
-| CI for people's changes | | | | | | |
-| CI for agent changes | | | | | | |
-| Model calls for [AI feature] | | | | | | |
-| Seats for [AI tool] | | | | | | |
-| **Total** | | | | | | |
+| Demand | Unit cost | Low volume | Expected volume | High volume | Low cost | Expected cost | High cost | Assumptions |
+|---|---|---|---|---|---|---|---|---|
+| CI for people's changes | | | | | | | | |
+| CI for agent changes | | | | | | | | |
+| Model calls for [AI feature] | | | | | | | | |
+| Seats for [AI tool] | | | | | | | | |
+| **Total** | | | | | | | | |
 
 Show the assumptions next to the numbers. Each quarter, compare the forecast with actual costs and update the unit costs as models and prices change.
 

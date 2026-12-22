@@ -67,7 +67,7 @@ Rules:
 
 ### Checklist
 
-- [ ] Deliverable, interface file, both dates, cost of delay, fallback, and both owners filled
+- [ ] Deliverable, interface file, both dates, cost of delay, fallback, both owners, and the day the provider last confirmed its date filled
 - [ ] Committed date came from the providing team in writing
 - [ ] Cost of delay came from the product owner
 - [ ] Slack computed, with anything under five days flagged

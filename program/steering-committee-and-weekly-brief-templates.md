@@ -171,7 +171,7 @@ Review it when a date moves, since the people who need to hear about it are the 
 
 ## Prompts
 
-- **Status (Play 2.1):** "Here are the rating definitions, then the exports and last week's report. Rate every item, citing the ticket, pull request, or run behind each rating, dated before [review date]. Where you find no evidence, write [CONFIRM: evidence] instead of a color. List the changes since last week."
+- **Status (Play 2.1):** "Here are the rating definitions, then the exports and last week's report. Give every row in the export its own row in your answer, and skip none. Rate every item, citing the ticket, pull request, or run behind each rating, dated before [review date]. Where you find no evidence, write [CONFIRM: evidence] instead of a color. Copy dates and days late from the export, and don't calculate any. Don't write minor, slight, or on track. Use the number. List the changes since last week."
 - **Handoff (Play 2.8):** "From today's tracker changes, pull requests, and chat, draft the handoff: what changed, what's blocked, decisions waiting, and agent tasks still running with their owners. Cite the source for each line."
 - **War room update (Play 2.7):** "From the war room chat since [time], update the timeline with a source for each entry, and draft a status update: what's known, what's being done, and the next update time. Don't state a cause the chat doesn't state."
 

@@ -34,7 +34,7 @@ Test each rule by trying to pass a change that should fail it (EM Field Manual P
 | Rule | Enforced in | Exceptions |
 |---|---|---|
 | Every package install, in builds and on developer and agent machines, goes through the proxy registry (Play 9.1) | Network and package configuration | None |
-| The proxy blocks a new package if it's unknown or unapproved, has a license you don't accept, or came out within the last [days, seven as a starting point]. For npm, `min-release-age=7` in `.npmrc` repeats the rule where agents run (Play 9.1) | Proxy registry, and the package manager's settings | Approved by [role] |
+| The proxy blocks a new package if it's unknown or unapproved, has a license you don't accept, or came out within the last [days, seven as a starting point]. For npm 11.10 or later, `min-release-age=7` in `.npmrc` repeats the rule where agents run (Play 9.1) | Proxy registry, and the package manager's settings | Approved by [role] |
 | A person approves every new dependency, and a build fails when a dependency has no lockfile entry (Play 9.1) | Pipeline | None |
 | AI-written and agent changes go through a snippet-matching scan, and matches under restricted licenses go to legal or the open source office (Play 9.2) | Pipeline | Decision recorded with the change |
 | Infrastructure code has no wildcard permissions and no public storage, and encryption is on by default (Play 9.3) | Pipeline policy check | Approved by the platform team |

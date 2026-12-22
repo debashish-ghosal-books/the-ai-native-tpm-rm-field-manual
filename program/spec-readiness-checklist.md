@@ -35,8 +35,9 @@ Fill this in before an AI program gets people or budget, on one page.
 
 **Approved by the sponsor and finance:** [names, date]
 
-## Spec Gate (Plays 4.2 to 4.9)
+## Spec Gate (Plays 4.1 to 4.9)
 
+- [ ] **Data ready.** For every source the feature reads or is tested on, the data owner, the engineering lead, and privacy answered the six questions in the table below. Every source the launch needs has a go. Each no-go is a dated item on the dependency table, or out of the launch (Play 4.1).
 - [ ] **Criteria as tests.** Each acceptance criterion states a starting state, an action, and a result someone can observe, in Given/When/Then form. The list of criteria the AI session couldn't turn into a test is empty, or each item has a written decision (Play 4.2).
 - [ ] **Unhappy paths.** Each user action has a criterion for its failure case, such as an empty input, a timeout, or a denied permission (Play 4.2).
 - [ ] **Sources.** Every number, constraint, and named requirement traces to an attached input. Each statement the second AI session found without a source has a source now, or a person decided it (Play 4.3).
@@ -49,12 +50,25 @@ Fill this in before an AI program gets people or budget, on one page.
 - [ ] **Accessibility, localization, and platforms.** Accessibility requirements are observable checks, user-facing strings go through the translation system, each supported language has an evaluation set, and the spec includes the parity table (Play 4.9).
 - [ ] **Top tier only.** The team has held the pre-mortem, and each remaining risk has an early-warning signal, a mitigation, a fallback, and a named owner. A feature that reads untrusted input has a threat model (Play 6.6).
 
+## Data Check (Play 4.1)
+
+| Question, for each source | What the team found | Go, no-go, or fix |
+|---|---|---|
+| Who owns it, and who updates it? | | |
+| May we use it for this purpose? | | |
+| How complete is it? Read 200 real records with the owner | | |
+| How old is it when the feature reads it? | | |
+| Does it cover the people the feature will serve? | | |
+| Who writes and scores the test cases, and how many hours? | | |
+
+Ask the questions again when the feature gets a new use or a new group of customers.
+
 ## AI Feature Section (Play 4.4)
 
 | Entry | Requirement | Source or decision |
 |---|---|---|
 | Response time at [percentile] | | |
-| Cost per request, from the feature's margin (Play 11.2) | | |
+| Cost per request or per conversation (say which), from the feature's margin (Play 11.2) | | |
 | Evaluation thresholds, by category (Play 11.9) | | |
 | Requests to refuse, with the expected response | | |
 | Cases handed to a person | | |

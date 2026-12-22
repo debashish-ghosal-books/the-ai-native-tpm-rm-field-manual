@@ -8,6 +8,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Who:** TPM, with the data's owner and privacy
 
+**Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md)
+
 **Skill:** [`tpm-4-1-data-readiness-profile`](../skills/tpm-4-1-data-readiness-profile/SKILL.md)
 
 ### Prompt

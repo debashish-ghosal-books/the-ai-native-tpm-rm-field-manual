@@ -64,7 +64,7 @@ The pipeline records each standard change with its evidence. The board reviews a
 ## First Days After Launch (Play 11.7)
 
 - **Watch period:** [days] · **Launch owner:** [name]
-- **Measures and targets:** tickets per thousand users [target] · error rate [target] · adoption against target [target] · share of AI answers rated bad [target]
+- **Measures and targets:** tickets per 1,000 users or conversations [target] · error rate [target] · adoption against target [target] · share of AI answers rated bad [target]
 
 | Day | Ticket groups (AI-drafted, with counts) | Confirmed by the launch owner | Fixes and owners | Evaluation cases added |
 |---|---|---|---|---|
@@ -74,9 +74,9 @@ Write the exit criteria before launch. The watch ends when every criterion hits 
 
 | Exit criterion | Target | Today | Met? |
 |---|---|---|---|
-| Tickets per thousand users | | | |
+| Tickets per 1,000 users or conversations | | | |
 | Open severity 1 or 2 problems | 0 | | |
-| Cost per request, five days running | | | |
+| Cost per request or per conversation, five days running | | | |
 | Run team handled an incident or a drill alone | 1 | | |
 | Evaluation set has a named keeper | Yes | | |
 

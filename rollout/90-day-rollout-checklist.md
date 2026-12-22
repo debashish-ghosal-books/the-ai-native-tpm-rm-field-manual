@@ -16,7 +16,7 @@ This is the plan for one program, in the order of Play 17.6. It has fifteen rows
 
 | Baseline | Where it comes from | Day 30 | Day 90 |
 |---|---|---|---|
-| Median days from request to customer, by stage | Ticket, code, and release dates for ten to twenty finished projects (Play 1.1) | | |
+| Median days from request to customer, by stage | Ticket, code, and release dates for five to ten finished programs (Play 1.1) | | |
 | Share of tracker items that match the source | Play 2.3's four weekly checks, over every item in scope | | |
 | Specs that would pass the gate, out of the last ten | [Appendix A](../program/spec-readiness-checklist.md), scored by two people (Play 4.2) | | |
 | Interface breaks last quarter | Incident and chat history (Play 5.1) | | |

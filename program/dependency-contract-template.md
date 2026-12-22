@@ -8,7 +8,7 @@ Use these templates for every dependency between teams and every interface that 
 
 | Field | Entry |
 |---|---|
-| ID | DEP-[n] |
+| ID | D-[nnn] |
 | Deliverable | |
 | Interface file | [path and version in the provider's repository] |
 | Provider's committed date | [date, from the providing team in writing, or "unconfirmed"] |
@@ -33,7 +33,7 @@ An agent checks four triggers each morning and drafts the escalation when one tr
 | The provider moves its date past the needed-by date | Both engineering managers | Which of the two dates moves |
 | The committed date passes without delivery | Their common leader | The fallback today, and who pays for the delay |
 
-> **Blocked dependency: DEP-[n], [deliverable]**
+> **Blocked dependency: D-[nnn], [deliverable]**
 > Committed date: [date] · Needed-by date: [date] · Slack left: [days]
 > Programs it blocks: [programs and milestones]
 > Cost of delay: [cost per week, from the product owner]
