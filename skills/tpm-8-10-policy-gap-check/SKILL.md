@@ -21,7 +21,7 @@ Find where repositories don't run the central merge policy. Don't change any set
 3. List exceptions past their end date.
 4. List the people who can bypass the rules, then the agents who can.
 5. Check that changes to the protected paths need a named code owner's approval, and list repositories where they don't.
-6. Propose three test changes that should fail, one for each rule with the most gaps, for the gate test (Field Manual Play 5.9).
+6. Propose three test changes that should fail, one for each rule with the most gaps, for the gate test (EM Field Manual Play 5.9).
 
 ## Output
 

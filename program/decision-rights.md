@@ -59,4 +59,4 @@ Use this table to record, for each program and release decision, what an agent d
 
 [Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) points to the sdlc-squad decision table that follows the same rule: the accountable role recommends, and the person running the session ratifies.
 
-*EM Field Manual* is *The AI-Native Engineering Manager's Field Manual*, by the same author.
+*EM Field Manual* is *The AI-Native Engineering Manager's Field Manual*, by the same author ([amazon.com/dp/B0HTYDWN6H](https://www.amazon.com/dp/B0HTYDWN6H)).

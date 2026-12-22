@@ -41,7 +41,7 @@ Test each rule by trying to pass a change that should fail it (EM Field Manual P
 | Third-party CI actions point to an exact commit, through the code host's workflow lockfile or a full commit hash. Tokens get the least privilege the job needs, and no pattern runs untrusted code while secrets are available (Play 9.3) | Pipeline policy check | None |
 | The pull request includes the infrastructure plan, and a platform code owner approves every change to these paths (Play 9.3) | Pipeline and code host | None |
 | No long-lived secrets in pipelines. Jobs get credentials for one run through federation, and each agent task gets its own credential scoped to the task (Play 9.4) | CI and cloud identity | None |
-| Secret scanning runs on every change and on agent outputs, and a finding blocks the merge. Rotate any secret an agent could ever see (Play 9.4) | Pipeline | None |
+| Secret scanning runs on every change and on agent outputs, and a finding blocks the merge. Rotate any long-lived secret an agent could ever read (Play 9.4) | Pipeline | None |
 | No agent has all three: it reads text outsiders can write, it reaches private data, and it can write or send. Split the task where one does (Play 9.5) | Agent register and permissions | None |
 | Every model file has a recorded source, license, checksum, and format, and the build verifies the checksum. Unapproved AI components block the build (Play 9.6) | Pipeline | None |
 | The pipeline signs every release artifact, and each artifact has two records. The build record lists the source commit, the build steps, and the AI configuration version. The source record shows who wrote, started, and approved each change, with agents named. Deployment blocks on a failed check, or when the starter and the approver are the same person (Play 9.7) | Pipeline, code host, and deployment | None |
@@ -83,4 +83,4 @@ Put these lines in the instruction file of every repository and starter template
 
 [Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for Plays 8.1, 8.2, 8.5, and 9.4. They cover stories that agents may start, the pre-review gate the author runs, pull request descriptions with rollback notes, test cases traced to criteria, and the redaction rules.
 
-*EM Field Manual* is *The AI-Native Engineering Manager's Field Manual*, by the same author.
+*EM Field Manual* is *The AI-Native Engineering Manager's Field Manual*, by the same author ([amazon.com/dp/B0HTYDWN6H](https://www.amazon.com/dp/B0HTYDWN6H)).
