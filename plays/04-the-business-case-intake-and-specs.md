@@ -83,6 +83,36 @@ Rules:
 - [ ] No number in the spec came from the AI check
 - [ ] First-try pass rate recorded: criteria that passed, over criteria in total
 
+### Prompt: AI Section of the Spec
+
+```text
+Check the AI section of this spec for five entries.
+
+1. Response time, at a stated percentile.
+2. Cost per request, with the margin or budget it comes from.
+3. Evaluation pass marks, by category of case.
+4. Requests the feature must refuse, with the reply it gives.
+5. Cases that go to a person, and how they get there.
+
+For each entry, write PRESENT with a quote, VAGUE with the word that makes it vague, or MISSING.
+For 4, list ten requests a real customer of this feature might send that the spec doesn't cover.
+
+Rules:
+- Don't propose numbers. Ask the question that would get the number, and say who would know.
+- If any entry is VAGUE or MISSING, end with: SPEC GATE: NOT PASSED.
+
+Spec: [paste]
+```
+
+### Checklist: AI Section of the Spec
+
+- [ ] Response time has a percentile beside it
+- [ ] Cost per request traces to a margin or a budget line
+- [ ] Pass marks set by category, not as one average
+- [ ] Refusals listed with the words the customer will see
+- [ ] Handover to a person tested from the customer's side
+- [ ] Entries reviewed again after each model or prompt change
+
 ## Play 4.3: Review AI-written PRDs for invented constraints, uncounted themes, and missing edge cases.
 
 **When:** before any AI-drafted PRD goes to review
@@ -122,45 +152,7 @@ Rules:
 - [ ] The five sections models skip are covered
 - [ ] The PRD lists its open questions
 
-## Play 4.4: Write latency, cost-per-request, and refusal requirements into every AI feature's spec.
-
-**When:** while the spec for an AI feature is being written
-
-**Who:** TPM, with product and engineering
-
-**Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
-
-### Prompt
-
-```text
-Check the AI section of this spec for five entries.
-
-1. Response time, at a stated percentile.
-2. Cost per request, with the margin or budget it comes from.
-3. Evaluation pass marks, by category of case.
-4. Requests the feature must refuse, with the reply it gives.
-5. Cases that go to a person, and how they get there.
-
-For each entry, write PRESENT with a quote, VAGUE with the word that makes it vague, or MISSING.
-For 4, list ten requests a real customer of this feature might send that the spec doesn't cover.
-
-Rules:
-- Don't propose numbers. Ask the question that would get the number, and say who would know.
-- If any entry is VAGUE or MISSING, end with: SPEC GATE: NOT PASSED.
-
-Spec: [paste]
-```
-
-### Checklist
-
-- [ ] Response time has a percentile beside it
-- [ ] Cost per request traces to a margin or a budget line
-- [ ] Pass marks set by category, not as one average
-- [ ] Refusals listed with the words the customer will see
-- [ ] Handover to a person tested from the customer's side
-- [ ] Entries reviewed again after each model or prompt change
-
-## Play 4.5: Run AI conflict checks across competing requirements before work starts.
+## Play 4.4: Run AI conflict checks across competing requirements before work starts.
 
 **When:** every week, at intake
 
@@ -170,7 +162,7 @@ Spec: [paste]
 
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md)
 
-**Skill:** [`tpm-4-5-requirement-conflicts`](../skills/tpm-4-5-requirement-conflicts/SKILL.md)
+**Skill:** [`tpm-4-4-requirement-conflicts`](../skills/tpm-4-4-requirement-conflicts/SKILL.md)
 
 ### Prompt
 
@@ -201,7 +193,7 @@ Rules:
 - [ ] The decision written into both PRDs
 - [ ] POSSIBLE rows asked about, with one known false alarm kept as an example
 
-## Play 4.6: Treat an agent-built prototype as a question, and attach a readiness gap list.
+## Play 4.5: Treat an agent-built prototype as a question, and attach a readiness gap list.
 
 **When:** the day a prototype or demo arrives at intake
 
@@ -209,7 +201,7 @@ Rules:
 
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
-**Skill:** [`tpm-4-6-prototype-gap-list`](../skills/tpm-4-6-prototype-gap-list/SKILL.md)
+**Skill:** [`tpm-4-5-prototype-gap-list`](../skills/tpm-4-5-prototype-gap-list/SKILL.md)
 
 ### Prompt
 
@@ -243,7 +235,7 @@ Rules:
 - [ ] Evaluation results on production-like data attached, or a plan to get them
 - [ ] The request went through intake with the gap list attached
 
-## Play 4.7: Put a cost on every change added mid-release, including "one more prompt."
+## Play 4.6: Put a cost on every change added mid-release, including "one more prompt."
 
 **When:** every time someone asks for a change after work has started
 
@@ -282,78 +274,7 @@ Rules:
 - [ ] The requester chose between now and a dated alternative
 - [ ] The cost was added to this release's list of late changes
 
-## Play 4.8: Write decision records and data contracts before multi-team work starts.
-
-**When:** before two or more teams start on the same program
-
-**Who:** TPM, with the team leads
-
-**Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
-
-### Prompt
-
-```text
-Find the shared choices these teams haven't written down.
-
-Designs or PRDs from each team: [paste with team names]
-Decision records we already have: [paste]
-
-List every choice that more than one team will depend on: library, message format, ID format, time zone, error format, retry rule, data ownership, which data may train or test a model, what retrieval may read.
-
-For each:
-- what each team assumes today, quoted, or NOT STATED;
-- whether an existing record covers it;
-- the decision needed, as a question, and which role should make it.
-
-Rules:
-- Don't recommend an option.
-- Put choices where two teams assume different things first.
-```
-
-### Checklist
-
-- [ ] One record per shared choice: context, choice, consequences, options rejected
-- [ ] One contract per shared dataset: owner, schema, freshness, personal-data fields, retention, allowed uses
-- [ ] Training, retrieval, and evaluation uses each allowed or refused by name
-- [ ] Records linked from the files each team's agents load
-- [ ] An agent's change that contradicts a record fails review
-
-## Play 4.9: Check accessibility, localization, and platform parity at the spec.
-
-**When:** while the spec is being written, then at each release
-
-**Who:** TPM, with design
-
-**Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
-
-### Prompt
-
-```text
-Turn these requirements into checks someone can observe.
-
-Spec: [paste]
-Platforms: [paste]
-Languages: [paste]
-
-Write three lists:
-1. ACCESSIBILITY: each check as "a person using [keyboard / screen reader / zoom / captions] can [action] and gets [result]".
-2. LANGUAGE: for each language, which screens, messages and AI answers need checking, and who reads that language on our side, or NOBODY NAMED.
-3. PLATFORM: a table of feature by platform, marked same, different, or later, quoting the spec. Write NOT STATED where it's silent.
-
-Rules:
-- Don't assume the AI part behaves the same in every language.
-- No general advice. Every line names a screen or an action in this spec.
-```
-
-### Checklist
-
-- [ ] Accessibility requirements written as observable checks
-- [ ] Automated accessibility checks run in the pipeline, with a person testing what they can't
-- [ ] The build fails on text written straight into code
-- [ ] An evaluation set exists for each supported language, read by someone fluent
-- [ ] Parity table attached to the launch plan
-
-## Play 4.10: Approve an AI program on a business case that names the non-AI option and the stop condition.
+## Play 4.7: Approve an AI program on a business case that names the non-AI option and the stop condition.
 
 **When:** before an AI program gets people or budget
 
@@ -393,7 +314,7 @@ Rules:
 - [ ] The person who owns the benefit after launch is named
 - [ ] The page says which parts run to a fixed plan and which run as experiments
 
-## Play 4.11: Tier intake so strategic programs and single-team changes take different paths.
+## Play 4.8: Tier intake so strategic programs and single-team changes take different paths.
 
 **When:** at every request, with the tier rules reviewed each quarter
 
@@ -401,7 +322,7 @@ Rules:
 
 **Use with:** [Spec readiness checklist](../program/spec-readiness-checklist.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
-**Skill:** [`tpm-4-11-intake-tier`](../skills/tpm-4-11-intake-tier/SKILL.md)
+**Skill:** [`tpm-4-8-intake-tier`](../skills/tpm-4-8-intake-tier/SKILL.md)
 
 ### Prompt
 
@@ -434,7 +355,7 @@ Rules:
 - [ ] Each tier has a published path, reviewers, and turnaround
 - [ ] The intake tier kept apart from the release tier
 
-## Play 4.12: Keep AI experiments apart from committed deliveries, with exit criteria set before they start.
+## Play 4.9: Keep AI experiments apart from committed deliveries, with exit criteria set before they start.
 
 **When:** before an AI experiment starts, and on its last day
 

@@ -19,7 +19,7 @@ Find the actions in the audit log that only people may take. Don't change any pe
 1. List every action by an agent identity that isn't on the allowed list: time, identity, action, target, link. An automatic merge under an approved rule goes in its own list, with the rule.
 2. List every pull request approved by the person who started the agent that wrote it.
 3. List every merge with no approval from a code owner.
-4. List every agent identity with no action in 30 days, for the register review (Play 3.6).
+4. List every agent identity with no action in 30 days, for the register review (Play 3.2).
 
 ## Output
 

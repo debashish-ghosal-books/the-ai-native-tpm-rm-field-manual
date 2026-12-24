@@ -43,44 +43,7 @@ Rules:
 - [ ] Lockfile entry in the same change
 - [ ] Blocked requests reviewed weekly for names agents keep suggesting
 
-## Play 9.2: Check AI-written code for matches to licensed public code before release.
-
-**When:** at each release candidate, on the code AI tools wrote
-
-**Who:** platform team, at the release manager's request
-
-**Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
-
-**Skill:** [`tpm-9-2-license-match-triage`](../skills/tpm-9-2-license-match-triage/SKILL.md)
-
-### Prompt
-
-```text
-Sort these scanner matches so a person can decide on each one. You aren't giving legal advice.
-
-Scanner output: file, lines, match percent, matched project, license: [paste]
-Our license rules: allowed, needs review, not allowed: [paste]
-
-Give a table, worst first: file and lines, size of the match, license, our rule, and one of:
-- ROUTE TO LEGAL: license not allowed or unknown
-- ADD NOTICE: allowed with attribution
-- LIKELY COMMON CODE: short or standard code many projects share, with the reason
-
-Rules:
-- Never mark a match as fine because it's small. Say why it's common, or route it.
-- If the scanner gives two licenses for a match, show both.
-```
-
-### Checklist
-
-- [ ] Match filter or reference feature on in each AI coding tool
-- [ ] Scanner runs on agent and AI-assisted changes
-- [ ] Each match has a license and a decision
-- [ ] Restricted licenses decided by legal or the open source office
-- [ ] Notices added where the license asks for them
-- [ ] Decision stored with the change
-
-## Play 9.3: Check AI-written pipeline and infrastructure code before it merges.
+## Play 9.2: Check AI-written pipeline and infrastructure code before it merges.
 
 **When:** each time a change touches a pipeline or infrastructure file
 
@@ -88,7 +51,9 @@ Rules:
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
-**Skill:** [`tpm-9-3-infra-change-review`](../skills/tpm-9-3-infra-change-review/SKILL.md)
+**Skill:** [`tpm-9-2-infra-change-review`](../skills/tpm-9-2-infra-change-review/SKILL.md)
+
+**Skill:** [`tpm-9-2-policy-gap-check`](../skills/tpm-9-2-policy-gap-check/SKILL.md)
 
 ### Prompt
 
@@ -121,41 +86,37 @@ Rules:
 - [ ] Untrusted code never runs where secrets are available
 - [ ] Platform code owner approved
 
-## Play 9.4: Remove long-lived secrets from pipelines, and give agents short-lived credentials.
-
-**When:** at setup, then each month and after any leak
-
-**Who:** platform team, with security
-
-**Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
-
-### Prompt
+### Prompt: Central Policy Gaps
 
 ```text
-Make a removal plan from this inventory of pipeline secrets. I've pasted names and facts only. There are no secret values here, and you must not ask for any.
+Compare our repositories with the central merge policy and list the gaps. Don't change any setting.
 
-Inventory: name, purpose, age, where it's stored, who and which jobs or agents can read it, last rotated: [paste]
-Systems that support short-lived credentials: [paste]
+Policy rules, numbered: [paste]
+Export of each repository's rules, required checks and code owners: [paste]
+Approved exceptions with end dates: [paste]
 
-Give a table in the order to fix them: secret, risk in one line, replacement, first step, owner to assign.
-Put first: any secret an agent can read, then production access, then age.
-Then list secrets nobody seems to use, as candidates to switch off and watch for a week before deletion.
+Give one table: repository, rule missing or weaker, whether an approved exception covers it, and the exception's end date.
+Then list:
+1. repositories with no rules at all;
+2. exceptions past their end date;
+3. accounts that can bypass the rules, people and agents separately;
+4. three test changes that should fail, one for each rule with the most gaps.
 
 Rules:
-- If a secret has been visible to an agent, the first step is always "rotate now."
-- Don't guess what a secret is for. Write ASK OWNER.
+- A rule that's present but not required counts as missing.
+- If the export lacks a setting, write NOT SHOWN.
 ```
 
-### Checklist
+### Checklist: Central Policy Gaps
 
-- [ ] No stored cloud keys in pipelines that can use federation
-- [ ] Each agent task has its own credential, which expires with the task
-- [ ] Scope limited to what the task needs
-- [ ] Secret scan on changes and on agent output, blocking the merge
-- [ ] Any secret an agent could read has been rotated
-- [ ] Inventory reviewed monthly
+- [ ] One policy applies to every repository, including new ones
+- [ ] Exceptions approved by the release team, with an end date
+- [ ] Pipeline, deployment, agent instruction, and code owner files protected
+- [ ] No agent identity on any bypass list
+- [ ] Each gate tested with a change that should fail
+- [ ] Failed tests turned into a fix with an owner
 
-## Play 9.5: Keep agents that read untrusted input away from secrets and write access.
+## Play 9.3: Keep agents that read untrusted input away from secrets and write access.
 
 **When:** before any agent reads text that outsiders can write
 
@@ -163,7 +124,7 @@ Rules:
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
-**Skill:** [`tpm-9-5-agent-access-combinations`](../skills/tpm-9-5-agent-access-combinations/SKILL.md)
+**Skill:** [`tpm-9-3-agent-access-combinations`](../skills/tpm-9-3-agent-access-combinations/SKILL.md)
 
 ### Prompt
 
@@ -196,44 +157,7 @@ Rules:
 - [ ] No long-lived secrets within the agent's reach
 - [ ] Tool calls logged and kept
 
-## Play 9.6: Vet AI SDKs and model files before you bundle them.
-
-**When:** before an AI SDK or model file enters a build
-
-**Who:** release manager, with security
-
-**Use with:** [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md) · [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
-
-**Skill:** [`tpm-9-6-ai-component-intake`](../skills/tpm-9-6-ai-component-intake/SKILL.md)
-
-### Prompt
-
-```text
-Fill in the intake record for this AI component from the documents I pasted. List what's missing.
-
-Component name, version and what we'd use it for: [paste]
-License text: [paste]
-Publisher's documentation on data collection and model format: [paste]
-Our license and data rules: [paste]
-
-Give: source, format, whether the format can run code when loaded, license terms that matter to us with the quoted line, data it sends with destination and timing, how to turn that off, and the update policy.
-Then list questions for the publisher and tests we should run ourselves.
-
-Rules:
-- Quote the document for each answer. If it isn't there, write NOT STATED.
-- "We take privacy seriously" isn't an answer to what data is sent.
-```
-
-### Checklist
-
-- [ ] Source, version, license, and checksum recorded
-- [ ] Format holds weights only, or the file was scanned before loading
-- [ ] Checksum verified in the build
-- [ ] Network traffic watched while the feature runs
-- [ ] Data it sends matches the privacy review and the store disclosures
-- [ ] On the approved list, with an owner who watches for updates
-
-## Play 9.7: Sign builds, and record which person or agent produced each change.
+## Play 9.4: Sign builds, and record which person or agent produced each change.
 
 **When:** in every build, then again before each deployment
 
@@ -241,7 +165,9 @@ Rules:
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
-**Skill:** [`tpm-9-7-release-record-check`](../skills/tpm-9-7-release-record-check/SKILL.md)
+**Skill:** [`tpm-9-4-release-record-check`](../skills/tpm-9-4-release-record-check/SKILL.md)
+
+**Skill:** [`tpm-9-4-key-access-check`](../skills/tpm-9-4-key-access-check/SKILL.md)
 
 ### Prompt
 
@@ -272,7 +198,37 @@ Rules:
 - [ ] AI configuration version included
 - [ ] Deployment stops when verification fails
 
-## Play 9.8: Keep a fast hotfix path that still runs security checks and signing.
+### Prompt: Signing Keys and Store Accounts
+
+```text
+Turn this access export into a quarterly check for signing keys and store accounts.
+
+Access list per key and account, with people, service accounts and agents: [paste]
+Current staff list with roles: [paste]
+Uses last quarter, with who requested and who approved: [paste]
+
+List:
+1. people on the access list who aren't on the staff list, or changed role;
+2. keys or accounts one person or one machine can use alone;
+3. uses where the requester and the approver are the same;
+4. any agent or shared account with access;
+5. accounts with fewer than two administrators.
+
+Rules:
+- Report exact names from the lists. If a name might match, write CHECK.
+- Don't suggest removing the last administrator.
+```
+
+### Checklist: Signing Keys and Store Accounts
+
+- [ ] Keys held in a hardware-backed store or a signing service
+- [ ] Two named people approve each production signing
+- [ ] Store accounts owned by the company, with two or more administrators
+- [ ] No agent identity has access, proved with a test request
+- [ ] Alert fires on a refused attempt
+- [ ] People who left or moved removed this quarter
+
+## Play 9.5: Keep a fast hotfix path that still runs security checks and signing.
 
 **When:** before the next emergency, then at every use of the path
 
@@ -309,41 +265,3 @@ Rules:
 - [ ] AI problems: last good configuration restored or feature turned off first
 - [ ] Security fixes landed in every supported version
 - [ ] Each use reviewed within a week
-
-## Play 9.9: Keep signing keys and store accounts out of any one person's control, and out of every agent's reach.
-
-**When:** once to set up, then every quarter
-
-**Who:** platform lead, with security
-
-**Skill:** [`tpm-9-9-key-access-check`](../skills/tpm-9-9-key-access-check/SKILL.md)
-
-### Prompt
-
-```text
-Turn this access export into a quarterly check for signing keys and store accounts.
-
-Access list per key and account, with people, service accounts and agents: [paste]
-Current staff list with roles: [paste]
-Uses last quarter, with who requested and who approved: [paste]
-
-List:
-1. people on the access list who aren't on the staff list, or changed role;
-2. keys or accounts one person or one machine can use alone;
-3. uses where the requester and the approver are the same;
-4. any agent or shared account with access;
-5. accounts with fewer than two administrators.
-
-Rules:
-- Report exact names from the lists. If a name might match, write CHECK.
-- Don't suggest removing the last administrator.
-```
-
-### Checklist
-
-- [ ] Keys held in a hardware-backed store or a signing service
-- [ ] Two named people approve each production signing
-- [ ] Store accounts owned by the company, with two or more administrators
-- [ ] No agent identity has access, proved with a test request
-- [ ] Alert fires on a refused attempt
-- [ ] People who left or moved removed this quarter

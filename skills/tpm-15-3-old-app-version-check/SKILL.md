@@ -19,7 +19,7 @@ Show what users on each supported app version see after the server change. The a
 2. Add up the share of users affected.
 3. Propose how the server can keep the old answer for old versions, such as sending each client the format it supports.
 4. Propose contract tests to add, one per version that differs (Plays 5.1 and 14.2).
-5. Say when the old path could be removed, based on the share of users, and whether an update prompt is needed (Play 15.13).
+5. Say when the old path could be removed, based on the share of users, and whether an update prompt is needed (Play 15.3).
 
 ## Output
 

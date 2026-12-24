@@ -91,6 +91,8 @@ Rules:
 
 **Use with:** [AI release checklist](../release/ai-release-checklist.md)
 
+**Skill:** [`tpm-13-3-shadow-diff`](../skills/tpm-13-3-shadow-diff/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -120,6 +122,38 @@ Rules:
 - [ ] Refusals, length, speed, and cost compared as well as facts
 - [ ] Every group decided by the feature owner
 - [ ] New cases added to the evaluation set before the switch
+
+### Prompt: Rewritten Service
+
+```text
+Group the differences between an old service and its rewrite.
+
+Differing pairs: request, old response, new response, with personal data removed: [paste]
+Total requests compared: [number]
+What the rewrite was supposed to change on purpose: [paste]
+
+Give:
+1. groups by cause, with the count, share of all requests, and three examples each;
+2. for each: INTENDED, HARMLESS FORMAT CHANGE, BREAKS A CONSUMER or WRONG RESULT;
+3. what in the old code explains it, if I pasted the code;
+4. pairs you couldn't explain, by ID;
+5. test cases to add, one per group.
+
+Rules:
+- The counts must add up to the number of differing pairs.
+- Put any wrong result first, however rare.
+- A person decides what's a fix. Don't write "safe to switch."
+```
+
+### Checklist: Rewritten Service
+
+- [ ] Writes, payments, emails, and calls to others switched off in the copy
+- [ ] Enough traffic to include month-end or other unusual cases
+- [ ] Every group of differences has a person's decision
+- [ ] Nothing left unexplained
+- [ ] Each group added as a test
+- [ ] Old version kept running, ready to switch back
+- [ ] Switched over in stages
 
 ## Play 13.4: Pin the model version, keep a tested fallback, and plan the move before the provider retires it.
 

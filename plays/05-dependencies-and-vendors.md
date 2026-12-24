@@ -12,6 +12,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Skill:** [`tpm-5-1-interface-change-notice`](../skills/tpm-5-1-interface-change-notice/SKILL.md)
 
+**Skill:** [`tpm-5-1-consumer-list`](../skills/tpm-5-1-consumer-list/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -40,6 +42,34 @@ Rules:
 - [ ] One migration change per consumer repository, reviewed and merged by that team
 - [ ] Old interface removed only when the registry and the traffic both show no callers
 - [ ] Internal-only interfaces registered as internal
+
+### Prompt: Consumer List
+
+```text
+Build a first consumer list for one interface.
+
+Interface file: [paste]
+Code search across repositories: [paste]
+Traffic by caller for the last 30 days, if we have it: [paste]
+
+Table: consumer, repository, file and line, calls in 30 days, owner if known, confidence.
+
+Rules:
+- CONFIRMED needs both code and traffic. CODE ONLY and TRAFFIC ONLY are separate labels.
+- A caller in the traffic with no match in the code goes at the top. Someone uses this that we don't know about.
+- Leave the owner blank if I didn't give it.
+
+Then write a two-line message to each owner asking them to confirm or correct their row.
+```
+
+### Checklist: Consumer List
+
+- [ ] Interfaces on the critical path registered first
+- [ ] Each consumer team confirmed its row
+- [ ] Callers found only in traffic traced to a team
+- [ ] Registration is part of done for a new interface
+- [ ] Agents can read the registry before they change an interface
+- [ ] Old spreadsheet closed, with a link to the registry
 
 ## Play 5.2: Write each dependency as a contract an agent can check.
 
@@ -74,45 +104,7 @@ Rules:
 - [ ] Fallback is an action somebody has agreed to take
 - [ ] Stored as tracker fields, not in a document
 
-## Play 5.3: Generate stubs from the registered contract, so consumer teams can start before the provider ships.
-
-**When:** the day both teams agree on the interface and the code isn't ready
-
-**Who:** engineering teams, at the TPM's request
-
-**Use with:** [Dependency contract template](../program/dependency-contract-template.md)
-
-**Skill:** [`tpm-5-3-contract-stubs`](../skills/tpm-5-3-contract-stubs/SKILL.md)
-
-### Prompt
-
-```text
-Generate a mock server from this interface file for [mock tool].
-
-Interface file, registered version [x]: [paste or path]
-
-Include:
-- one normal response per endpoint;
-- every error the file defines;
-- one slow response and one timeout;
-- an empty list, a missing optional field, and the longest value each field allows.
-
-Then write contract tests that run unchanged against this mock and against the real service.
-
-Rules:
-- Use only what's in the interface file. If it doesn't define an error, don't invent one. List it as a question for the provider.
-- Put the interface version in the mock's name and in a response header.
-```
-
-### Checklist
-
-- [ ] Mock generated from the registered version, with the version visible in it
-- [ ] Same contract tests pass against the mock and the provider
-- [ ] Mock regenerated whenever the version changes
-- [ ] Consumer's use of the mock sits behind a flag
-- [ ] Removal of the mock has an owner and a date
-
-## Play 5.4: Escalate a dependency by rule while there's still slack, with its cost of delay.
+## Play 5.3: Escalate a dependency by rule while there's still slack, with its cost of delay.
 
 **When:** every morning, from the contract fields
 
@@ -122,7 +114,7 @@ Rules:
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
-**Skill:** [`tpm-5-4-dependency-triggers`](../skills/tpm-5-4-dependency-triggers/SKILL.md)
+**Skill:** [`tpm-5-3-dependency-triggers`](../skills/tpm-5-3-dependency-triggers/SKILL.md)
 
 ### Prompt
 
@@ -156,7 +148,88 @@ Rules:
 - [ ] Decision and outcome logged
 - [ ] Providers that slip most reviewed at the next planning cycle
 
-## Play 5.5: Run platform migrations and shared-library upgrades as programs, with agents opening the change in every repository.
+## Play 5.4: Get a commitment from a team that doesn't report to you by taking work off its plate.
+
+**When:** as soon as a team you depend on says yes without giving a name and a date
+
+**Who:** TPM
+
+**Use with:** [Dependency contract template](../program/dependency-contract-template.md)
+
+### Prompt
+
+```text
+Help me prepare an offer to a team I depend on. It doesn't report to me.
+
+What I need, from whom, and by when: [one line]
+What that team is working on now, and who asked for it: [paste]
+Its on-call tickets for the last month, with time spent, names removed: [paste]
+What my side could give (people, days, fixes, date changes): [paste]
+
+Give:
+1. the ticket causes that take the most time, with counts, hours and ticket IDs;
+2. up to three trades, each with what they give, what we give, who on our side has to agree first, and the hours it might save them;
+3. the smallest version of my ask that would still work;
+4. what the team loses by saying yes, in its own terms;
+5. a message of at most six lines that offers the best trade and ends with one question.
+
+Rules:
+- Use only hours and counts from the tickets. If time isn't recorded, write NOT RECORDED.
+- Don't guess at anyone's motives, and don't mention their manager.
+- Mark any promise that depends on someone who hasn't agreed yet as NOT AGREED.
+```
+
+### Checklist
+
+- [ ] The ask names one person, one piece of work, and one date
+- [ ] You read the team's tickets or sat in on its incident review
+- [ ] Whoever delivers your half agreed before you offered it
+- [ ] Both halves are in the dependency contract, with owners and dates
+- [ ] Your half delivered on time
+- [ ] Support and regional leads asked what they need
+- [ ] Escalated with the cost of delay only after the trade failed
+
+## Play 5.5: Launch one feature across products that release on different days and in different time zones.
+
+**When:** when a feature needs changes in more than one product, before anyone gives a launch date
+
+**Who:** TPM, with a release owner from each product
+
+**Use with:** [Dependency contract template](../program/dependency-contract-template.md)
+
+### Prompt
+
+```text
+Build one release calendar for a feature that needs several products.
+
+For each product: release days, cutoff before each release, freezes, time zone and working hours, and the share of users on old versions after 30 days: [paste]
+What each product has to change, and which change needs another one live first: [paste]
+The date the business wants: [date]
+
+Give:
+1. a table by product: change, last day to finish, release date, and what it's waiting for;
+2. the first date every piece can be live, with the steps that lead to it;
+3. each mixed state customers could see before that date, such as new web with the old app, and what to test in it;
+4. hours when all sites are at work, and decisions that would wait overnight without a written handoff;
+5. working days left for a rollback and a soak before the next freeze.
+
+Rules:
+- Work out dates only from the calendars I pasted. If a release day or cutoff is missing, write MISSING and ask.
+- Give every time with its time zone.
+- If the date the business wants can't be met, say which product's calendar rules it out.
+```
+
+### Checklist
+
+- [ ] Every product's release days, cutoffs, and freezes on one page
+- [ ] Each piece released switched off
+- [ ] Mixed old and new versions tested
+- [ ] One named person turns the feature on
+- [ ] Every decision written in the thread before that site goes home
+- [ ] Each team knows what it gets in return for its date
+- [ ] Days left for a rollback and a soak before the freeze
+
+## Play 5.6: Run platform migrations and shared-library upgrades as programs, with agents opening the change in every repository.
 
 **When:** at the start of a migration, then every week until it's done
 
@@ -166,7 +239,7 @@ Rules:
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
-**Skill:** [`tpm-5-5-migration-tracker`](../skills/tpm-5-5-migration-tracker/SKILL.md)
+**Skill:** [`tpm-5-6-migration-tracker`](../skills/tpm-5-6-migration-tracker/SKILL.md)
 
 ### Prompt
 
@@ -198,47 +271,6 @@ Rules:
 - [ ] End-of-support date announced, with the escalation rule
 - [ ] Old version removed, not left running for the last two teams
 
-## Play 5.6: Have agents watch partner and vendor API changelogs, and open a ticket that names the affected code.
-
-**When:** a daily check, with a sample reviewed each month
-
-**Who:** TPM, with the platform team
-
-**Schedule:** yes, once it has worked by hand
-
-**Use with:** [Dependency contract template](../program/dependency-contract-template.md)
-
-**Skill:** [`tpm-5-6-vendor-changelog-watch`](../skills/tpm-5-6-vendor-changelog-watch/SKILL.md)
-
-### Prompt
-
-```text
-Match a provider notice to our code.
-
-Notice, with its link and date: [paste]
-Version of the API we call: [x]
-Code search results for each endpoint, field or parameter the notice names: [paste]
-
-Write a ticket:
-- what changes, quoted from the notice;
-- the deadline, quoted, or NO DATE GIVEN;
-- files and lines affected;
-- what a customer would see if we did nothing;
-- what you searched for, so a person can check what you missed.
-
-Rules:
-- If nothing matched, still write the ticket and mark it CHECK THE SEARCH.
-- Don't change code.
-```
-
-### Checklist
-
-- [ ] Every outside API on the dependency table, with its feed and version
-- [ ] Notices go to a team address, not to one person
-- [ ] Tickets list the search terms used
-- [ ] Changes with a deadline are on the program plan
-- [ ] Five notices a month checked by a person for missed code
-
 ## Play 5.7: Put the model provider and other AI vendors on the program plan as dependencies.
 
 **When:** as soon as a program plans an AI feature, then each month
@@ -246,6 +278,8 @@ Rules:
 **Who:** TPM
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md) · [Compliance intake matrix](../policy/privacy-security-and-ai-compliance-intake-matrix.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
+
+**Skill:** [`tpm-5-7-vendor-changelog-watch`](../skills/tpm-5-7-vendor-changelog-watch/SKILL.md)
 
 ### Prompt
 
@@ -271,6 +305,35 @@ Rules:
 - [ ] Internal owner reads the provider's notices
 - [ ] Fallback tested, with the date
 - [ ] Vendor passed the AI intake before the plan depended on it
+
+### Prompt: Vendor Changelog
+
+```text
+Match a provider notice to our code.
+
+Notice, with its link and date: [paste]
+Version of the API we call: [x]
+Code search results for each endpoint, field or parameter the notice names: [paste]
+
+Write a ticket:
+- what changes, quoted from the notice;
+- the deadline, quoted, or NO DATE GIVEN;
+- files and lines affected;
+- what a customer would see if we did nothing;
+- what you searched for, so a person can check what you missed.
+
+Rules:
+- If nothing matched, still write the ticket and mark it CHECK THE SEARCH.
+- Don't change code.
+```
+
+### Checklist: Vendor Changelog
+
+- [ ] Every outside API on the dependency table, with its feed and version
+- [ ] Notices go to a team address, not to one person
+- [ ] Tickets list the search terms used
+- [ ] Changes with a deadline are on the program plan
+- [ ] Five notices a month checked by a person for missed code
 
 ## Play 5.8: Put the documents and data behind a retrieval-based AI feature on the plan, with owners and a refresh schedule.
 
@@ -311,45 +374,7 @@ Rules:
 - [ ] Test cases exist for each major source
 - [ ] Personal and internal documents kept out before indexing
 
-## Play 5.9: Replace spreadsheet trackers with a registry of API and schema contracts.
-
-**When:** once to set up, then at every new interface and each quarter
-
-**Who:** PMO lead, with the platform team
-
-**Use with:** [Dependency contract template](../program/dependency-contract-template.md)
-
-**Skill:** [`tpm-5-9-consumer-list`](../skills/tpm-5-9-consumer-list/SKILL.md)
-
-### Prompt
-
-```text
-Build a first consumer list for one interface.
-
-Interface file: [paste]
-Code search across repositories: [paste]
-Traffic by caller for the last 30 days, if we have it: [paste]
-
-Table: consumer, repository, file and line, calls in 30 days, owner if known, confidence.
-
-Rules:
-- CONFIRMED needs both code and traffic. CODE ONLY and TRAFFIC ONLY are separate labels.
-- A caller in the traffic with no match in the code goes at the top. Someone uses this that we don't know about.
-- Leave the owner blank if I didn't give it.
-
-Then write a two-line message to each owner asking them to confirm or correct their row.
-```
-
-### Checklist
-
-- [ ] Interfaces on the critical path registered first
-- [ ] Each consumer team confirmed its row
-- [ ] Callers found only in traffic traced to a team
-- [ ] Registration is part of done for a new interface
-- [ ] Agents can read the registry before they change an interface
-- [ ] Old spreadsheet closed, with a link to the registry
-
-## Play 5.10: Show leaders which programs a slipping dependency will hit.
+## Play 5.9: Show leaders which programs a slipping dependency will hit.
 
 **When:** whenever a dependency's date moves, and before each steering meeting
 
@@ -382,13 +407,13 @@ Rules:
 - [ ] The decision has one owner and a date
 - [ ] View updated the day a date changes
 
-## Play 5.11: Hold AI vendors, delivery partners, and contractors to written service levels.
+## Play 5.10: Hold AI vendors, delivery partners, and contractors to written service levels.
 
 **When:** each month with every vendor, and at every renewal
 
 **Who:** PMO lead, with procurement
 
-**Skill:** [`tpm-5-11-vendor-monthly-review`](../skills/tpm-5-11-vendor-monthly-review/SKILL.md)
+**Skill:** [`tpm-5-10-vendor-monthly-review`](../skills/tpm-5-10-vendor-monthly-review/SKILL.md)
 
 ### Prompt
 
@@ -420,7 +445,7 @@ Rules:
 - [ ] Second month missed in a row handled as a dependency at risk
 - [ ] Model and version recorded in the contract register
 
-## Play 5.12: Bring AI vendors and models in through one review path.
+## Play 5.11: Bring AI vendors and models in through one review path.
 
 **When:** every time a team asks for a new AI tool, model, or vendor
 
@@ -457,13 +482,13 @@ Rules:
 - [ ] Approved list published where teams look for tools
 - [ ] Turnaround measured, and met
 
-## Play 5.13: Find the one model that would take down five programs at once.
+## Play 5.12: Find the one model that would take down five programs at once.
 
 **When:** each quarter, and the hour a provider's notice or outage arrives
 
 **Who:** PMO lead, with the platform team
 
-**Skill:** [`tpm-5-13-shared-model-map`](../skills/tpm-5-13-shared-model-map/SKILL.md)
+**Skill:** [`tpm-5-12-shared-model-map`](../skills/tpm-5-12-shared-model-map/SKILL.md)
 
 ### Prompt
 
@@ -494,7 +519,7 @@ Rules:
 - [ ] Sponsor ranked which features move first
 - [ ] Map has one owner and was refreshed this quarter
 
-## Play 5.14: Run a week with the agents switched off, and see which dates move.
+## Play 5.13: Run a week with the agents switched off, and see which dates move.
 
 **When:** twice a year, never in a release week or a freeze
 

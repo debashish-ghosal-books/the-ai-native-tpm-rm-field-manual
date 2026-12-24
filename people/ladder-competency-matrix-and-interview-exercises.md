@@ -23,7 +23,7 @@ Release managers use the same four levels. Where a row of the table covers only 
 | [Entry] | Whether a checked report is ready to send | AI-drafted reports against the export (Play 2.2), and flags an item rated green that the evidence doesn't support (Play 16.5) | Checklists for a team's recurring tasks | One team's work |
 | [Mid] | Accepts a dependency date, or sends a spec back at the gate | Specs at the gate (Play 4.2) and contract changes (Play 5.1) | Agent instruction files for a program (Play 16.1) | One program |
 | [Senior] | Ratifies go/no-go for a tier, and sets an evaluation threshold with product and legal | Evidence bundles (Play 11.1) and evaluation gates (Play 13.2) | An agent's permissions (Play 3.2) and the rollout stages for a tier (Play 12.1) | Several programs or a release train |
-| [Principal or head] | Accepts risk on behalf of the organization, and sets the tiers and decision rights | The decision-rights table and the operating rhythm (Plays 3.1 and 17.7) | Intake tiers, merge-time policy, and the AI risk appetite with executives (Plays 4.11, 8.10, and 17.3) | The organization |
+| [Principal or head] | Accepts risk on behalf of the organization, and sets the tiers and decision rights | The decision-rights table and the operating rhythm (Plays 3.1 and 17.5) | Intake tiers, merge-time policy, and the AI risk appetite with executives (Plays 4.8, 9.2, and 17.3) | The organization |
 
 ## Part 3: Competency Matrix
 
@@ -31,8 +31,8 @@ Release managers use the same four levels. Where a row of the table covers only 
 |---|---|---|---|
 | Checking AI output | Checks drafts against the source and logs corrections. Replaces vague words with numbers | The correction log | 1.4, 2.2, 4.3 |
 | Reading technical artifacts | Reads interface files, infrastructure plans, evaluation reports, and agent logs. Writes the queries behind their own reports | Reviews they caught issues in | 16.2 |
-| Cross-team agreements | Gets dates in writing and writes fallbacks as actions. Escalates by rule | Dependency contracts and escalations | 5.2, 5.4 |
-| Designing agent work | Sorts tasks and sets retry caps. Writes permission lists and instruction files | Agent register entries they own | 1.2, 3.2, 3.6, 8.7 |
+| Cross-team agreements | Gets dates in writing and writes fallbacks as actions. Escalates by rule | Dependency contracts and escalations | 5.2, 5.3 |
+| Designing agent work | Sorts tasks and sets retry caps. Writes permission lists and instruction files | Agent register entries they own | 1.2, 3.2, 8.5 |
 | AI release judgment | Sets evaluation thresholds and reads shadow and drift results. Rolls back only what changed, the code or the configuration | Go/no-go decisions and their bundles | 11.9, 12.3, 13.2, 13.3, 13.5 |
 | Removing waits | Measures waits and automates the step behind the longest one | Checks added and steps automated, with the waits they removed | 1.1, 16.3 |
 | Coaching | Coaches people to check AI output, and protects on-call load | On-call measures, and people moved to judgment work | 16.5, 16.6 |

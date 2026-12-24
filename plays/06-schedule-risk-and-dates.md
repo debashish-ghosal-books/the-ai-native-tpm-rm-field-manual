@@ -124,7 +124,37 @@ Rules:
 - [ ] Script and inputs saved, so anyone can repeat the result
 - [ ] Team confirmed the range first
 - [ ] Both dates given with their odds
-- [ ] Forecast logged for scoring (Play 6.9)
+- [ ] Forecast logged for scoring (Play 6.8)
+
+### Prompt: Plan Changes
+
+```text
+Explain what changed between two versions of a quarterly plan.
+
+Last month's plan with ranges: [paste]
+This month's plan with ranges: [paste]
+Changes approved this month: [paste]
+
+For each item whose range moved, write one line: item, old range, new range, and the approved change or measurement that explains it.
+
+Then list:
+- items whose range moved with nothing to explain it;
+- items promised to customers outside the cautious date;
+- AI features with a launch date but no passed evaluation.
+
+Rules:
+- Copy dates exactly.
+- "Delayed" and "accelerated" aren't reasons.
+```
+
+### Checklist: Plan Changes
+
+- [ ] This quarter committed with ranges, next quarter in outline
+- [ ] Customers and sales hold the cautious date
+- [ ] AI features show the evaluation date first, and a launch date only after they pass
+- [ ] Every moved range has a reason
+- [ ] Communication plan names who tells each group, and which messages AI may draft
+- [ ] Plan revisited this month
 
 ## Play 6.4: Watch the leading signals of a slipping milestone.
 
@@ -281,51 +311,13 @@ Rules:
 - [ ] Scorers have a rubric with examples
 - [ ] Progress shown in the weekly status
 
-## Play 6.8: Plan in rolling quarters with date ranges.
-
-**When:** each month, when you revisit the plan
-
-**Who:** PMO lead
-
-**Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
-
-### Prompt
-
-```text
-Explain what changed between two versions of a quarterly plan.
-
-Last month's plan with ranges: [paste]
-This month's plan with ranges: [paste]
-Changes approved this month: [paste]
-
-For each item whose range moved, write one line: item, old range, new range, and the approved change or measurement that explains it.
-
-Then list:
-- items whose range moved with nothing to explain it;
-- items promised to customers outside the cautious date;
-- AI features with a launch date but no passed evaluation.
-
-Rules:
-- Copy dates exactly.
-- "Delayed" and "accelerated" aren't reasons.
-```
-
-### Checklist
-
-- [ ] This quarter committed with ranges, next quarter in outline
-- [ ] Customers and sales hold the cautious date
-- [ ] AI features show the evaluation date first, and a launch date only after they pass
-- [ ] Every moved range has a reason
-- [ ] Communication plan names who tells each group, and which messages AI may draft
-- [ ] Plan revisited this month
-
-## Play 6.9: Score every forecaster, human or AI, on how often the real date landed in the range.
+## Play 6.8: Score every forecaster, human or AI, on how often the real date landed in the range.
 
 **When:** a log entry at every forecast, a score each quarter
 
 **Who:** PMO lead
 
-**Skill:** [`tpm-6-9-forecast-scoring`](../skills/tpm-6-9-forecast-scoring/SKILL.md)
+**Skill:** [`tpm-6-8-forecast-scoring`](../skills/tpm-6-8-forecast-scoring/SKILL.md)
 
 ### Prompt
 

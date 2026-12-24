@@ -20,8 +20,8 @@ Put every cadence on one calendar so product and support can see when behavior c
 1. Build a table by day for the next four weeks, one column per kind of release.
 2. List days when two changes reach the same customer screen.
 3. List AI configuration releases with no evaluation run before them (Play 13.2).
-4. List customer notices that must go out, with the last date to send each (Play 11.15).
-5. List releases that depend on a slower cadence, such as a quarterly core system, with the gap in days (Play 14.9).
+4. List customer notices that must go out, with the last date to send each (Play 11.14).
+5. List releases that depend on a slower cadence, such as a quarterly core system, with the gap in days (Play 14.6).
 6. List releases planned on days with thin on-call cover or during a business event.
 
 ## Output

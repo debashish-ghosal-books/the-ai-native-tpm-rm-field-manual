@@ -39,6 +39,37 @@ Rules:
 - [ ] Someone else ran a release from the checklist alone
 - [ ] Reviewed after every incident
 
+### Prompt: Release Steps as Code
+
+```text
+Draft a runbook entry and pipeline step for each manual release step in this material. Secrets and internal hostnames have been redacted.
+
+Scripts, shell history and notes: [paste]
+Pipeline we use, with one existing step as the pattern: [paste]
+
+For each step, in order, give:
+1. what it does, in one line;
+2. the exact command, copied from the input;
+3. what the engineer checks before moving on;
+4. the sign of failure;
+5. how to undo it;
+6. the pipeline step, in the same pattern.
+
+Rules:
+- Never write a command, option, path or host that isn't in the input. Write UNKNOWN and the question to ask.
+- If two notes disagree, show both and don't choose.
+- Mark any step that needs a person's judgment, and don't automate it.
+```
+
+### Checklist: Release Steps as Code
+
+- [ ] Secrets and hostnames redacted before anything was pasted
+- [ ] Every command found in the source material
+- [ ] Every UNKNOWN answered by the engineer
+- [ ] Draft followed line by line during one real release
+- [ ] Undo tested, not only written
+- [ ] Merged through normal review, under an identity limited to that step
+
 ## Play 16.2: Build the technical depth the role now needs, starting with a real audit.
 
 **When:** one artifact a month, and in a new hire's first four weeks

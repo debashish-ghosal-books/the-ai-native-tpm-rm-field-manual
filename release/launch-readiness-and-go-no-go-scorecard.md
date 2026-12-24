@@ -14,7 +14,7 @@ Use this scorecard for every release candidate. The pipeline collects the eviden
 
 These tiers are a starting point, and the release team adjusts them to what has failed before. The pipeline computes the tier from what the change touches, such as file paths, services, and configuration keys. A person can raise a tier, but lowering one needs the release team.
 
-## Evidence Bundle (Plays 10.2, 10.3, 10.5, 11.1 to 11.4, 11.6, 11.9, and 11.15)
+## Evidence Bundle (Plays 10.2, 10.3, 10.5, 11.1 to 11.4, 11.6, 11.9, and 11.14)
 
 Any blocking item that's missing or failed means no-go, and a verbal sign-off counts as missing until it's written.
 
@@ -35,7 +35,7 @@ Any blocking item that's missing or failed means no-go, and a verbal sign-off co
 | Support guide with known failure types and the escalation path (Play 11.6) | New AI features | Yes | | |
 | Marketing and sales claims checked against evaluation results (Play 11.6) | New AI features and new claims | Yes | | |
 | Legal review of terms and in-product notices for generated content (Play 11.6) | New AI features | Yes | | |
-| Customer notice for AI behavior changes, sent before customers get the change (Play 11.15) | Every change the contracts or the notice rule cover | Yes | | |
+| Customer notice for AI behavior changes, sent before customers get the change (Play 11.14) | Every change the contracts or the notice rule cover | Yes | | |
 | Red-team findings, each fixed or formally accepted with an owner (Play 11.3) | New AI features, and new actions for an existing one | Yes | | |
 | Evidence of meeting each regulatory obligation, for every market the release goes to (Play 10.5) | Top | Yes | | |
 | Standard change type, or change-board review (Play 11.12) | All | Yes | | |
@@ -91,7 +91,7 @@ The sponsor signs the closure:
 
 - [ ] Access removed for the program's people and its agents
 - [ ] Temporary environments and contracts ended, and unspent budget returned
-- [ ] Benefit check dates given to a named owner (Play 7.6)
+- [ ] Benefit check dates given to a named owner (Play 7.4)
 - [ ] Lessons turned into checks (Play 11.8), and the audit record complete (Play 10.2)
 
 ## Retrospective Close-Out (Play 11.8)
@@ -106,6 +106,6 @@ A retrospective closes when each finding has a check, a gate, or for an AI failu
 
 - **Recommendation (Play 11.1):** "Here are the evidence bundle and the required items for tier [tier]. For each required item, say whether it's present and passing, failed, or missing, and cite its source. Recommend GO, NO-GO, or GO WITH CONDITIONS. A missing or failed blocking item means NO-GO, and a verbal sign-off counts as missing."
 - **Ticket groups (Play 11.7):** "Group these support tickets by cause. For each group, give the count and links to three example tickets. Put any ticket you can't place in a group called 'unclear.'"
-- **Release notes (Play 11.14):** "Draft release notes from these merged pull request descriptions, one line for each change a user would notice, each with its link. Don't describe anything that isn't in the descriptions."
+- **Release notes (Play 11.1):** "Draft release notes from these merged pull request descriptions, one line for each change a user would notice, each with its link. Don't describe anything that isn't in the descriptions."
 
 [Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for the go/no-go checklist and the postmortem (Plays 11.1, 11.8, and 11.12).

@@ -86,47 +86,7 @@ Last, name the one command the reviewer should rerun, the one closest to this ch
 - [ ] Person who started the agent named as author, with a different approver
 - [ ] Reviewer reran one command and compared the result
 
-## Play 8.3: Run a merge queue when agent changes merge at volume.
-
-**When:** once a repository merges more than about ten changes a day
-
-**Who:** platform team, at the release manager's request
-
-**Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
-
-**Skill:** [`tpm-8-3-merge-queue-failures`](../skills/tpm-8-3-merge-queue-failures/SKILL.md)
-
-### Prompt
-
-```text
-Find out why merge batches failed last week. Use only the data here.
-
-Queue log with batch ID, changes in the batch, result and time: [paste]
-Failing job names and error lines per batch: [paste]
-
-Give:
-1. batches run, batches failed, and the failure rate, with the counts;
-2. for each failed batch, the change that broke it if the log shows it, or NOT KNOWN;
-3. failures caused by two changes that each passed alone;
-4. failures from a test that also passed on the same code, as likely flaky;
-5. median and longest wait in the queue, by author type.
-
-Rules:
-- Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
-- Don't name a cause the log doesn't show.
-- List the three changes to our setup that the data supports, or write "no change supported."
-```
-
-### Checklist
-
-- [ ] Queue on for every repository on the critical path
-- [ ] Required checks run on the queue's combined change, not only on the pull request
-- [ ] Batch size set from test time and daily merges
-- [ ] Failing batches split automatically
-- [ ] Hotfix lane used only for hotfixes
-- [ ] Queue wait and failed batches reviewed weekly
-
-## Play 8.4: Cap open agent pull requests per reviewer, so review doesn't become the wait.
+## Play 8.3: Cap open agent pull requests per reviewer, so review doesn't become the wait.
 
 **When:** weekly, when you plan agent work for the team
 
@@ -165,7 +125,7 @@ Rules:
 - [ ] Stale agent changes closed, not rebased again
 - [ ] Review wait and changes reopened after approval checked each week
 
-## Play 8.5: Feed verification results into promotion, and trace AI-written tests to the criteria.
+## Play 8.4: Feed verification results into promotion, and trace AI-written tests to the criteria.
 
 **When:** each time a build asks to move toward release
 
@@ -173,7 +133,7 @@ Rules:
 
 **Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
-**Skill:** [`tpm-8-5-test-trace`](../skills/tpm-8-5-test-trace/SKILL.md)
+**Skill:** [`tpm-8-4-test-trace`](../skills/tpm-8-4-test-trace/SKILL.md)
 
 ### Prompt
 
@@ -205,43 +165,7 @@ Rules:
 - [ ] Missing result treated as a failed result
 - [ ] Promotion blocked by the pipeline, not by a reminder
 
-## Play 8.6: Give agents and teams short-lived integration environments, so shared staging doesn't become the wait.
-
-**When:** each time a change or an agent task needs integration testing
-
-**Who:** platform team, at the release manager's request
-
-### Prompt
-
-```text
-Write the environment request for this change. Use only services in our catalog.
-
-Change summary and files: [paste]
-Service catalog, with which ones can be copied and which are shared: [paste]
-Our limits and test data sets: [paste]
-
-Give:
-1. the services this change needs, and for each: deploy from this change, deploy current version, or use recorded responses;
-2. the test data set, and why it's enough;
-3. lifetime in hours;
-4. tests to run there that can't run without it;
-5. anything that needs the shared environment, with the length of the slot.
-
-Rules:
-- Never choose a data set with personal data.
-- If a needed service isn't in the catalog, write MISSING and stop.
-```
-
-### Checklist
-
-- [ ] Environment built from the same code as production
-- [ ] Test data holds no personal data
-- [ ] Limit per agent and per team, and a maximum lifetime
-- [ ] Removed on merge, checked with a daily list of leftovers
-- [ ] Shared environment booked, with a slot per change
-- [ ] Wait time and cost per merged change reported monthly
-
-## Play 8.7: Find agent retry loops before they burn runner time.
+## Play 8.5: Find agent retry loops before they burn runner time.
 
 **When:** every week, from the CI run history
 
@@ -251,7 +175,7 @@ Rules:
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
-**Skill:** [`tpm-8-7-retry-loop-check`](../skills/tpm-8-7-retry-loop-check/SKILL.md)
+**Skill:** [`tpm-8-5-retry-loop-check`](../skills/tpm-8-5-retry-loop-check/SKILL.md)
 
 ### Prompt
 
@@ -283,7 +207,7 @@ Rules:
 - [ ] Worst three changes read each week for missing context
 - [ ] Mac and GPU runner minutes shown on their own line
 
-## Play 8.8: Set CI quotas and caching, so agent pull requests can't starve release builds.
+## Play 8.6: Set CI quotas and caching, so agent pull requests can't starve release builds.
 
 **When:** before agents get access to the shared runners, then weekly
 
@@ -322,86 +246,38 @@ Rules:
 - [ ] Cache hit rate checked each month
 - [ ] Release-build wait looked at daily
 
-## Play 8.9: Have AI draft pipeline steps from the release engineers' scripts and history, and review the draft as code.
-
-**When:** once per manual release step, starting with the one only one person can do
-
-**Who:** release engineer
-
-**Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
-
-### Prompt
+### Prompt: Runners and Storage
 
 ```text
-Draft a runbook entry and pipeline step for each manual release step in this material. Secrets and internal hostnames have been redacted.
+Plan runner limits and retention from this data. Show the arithmetic.
 
-Scripts, shell history and notes: [paste]
-Pipeline we use, with one existing step as the pattern: [paste]
+Build starts per hour for four weeks, by author type and runner type: [paste]
+Average minutes and storage per build: [paste]
+Current autoscaling limits, retention settings and prices: [paste]
+Audit retention rule for release artifacts: [paste]
 
-For each step, in order, give:
-1. what it does, in one line;
-2. the exact command, copied from the input;
-3. what the engineer checks before moving on;
-4. the sign of failure;
-5. how to undo it;
-6. the pipeline step, in the same pattern.
-
-Rules:
-- Never write a command, option, path or host that isn't in the input. Write UNKNOWN and the question to ask.
-- If two notes disagree, show both and don't choose.
-- Mark any step that needs a person's judgment, and don't automate it.
-```
-
-### Checklist
-
-- [ ] Secrets and hostnames redacted before anything was pasted
-- [ ] Every command found in the source material
-- [ ] Every UNKNOWN answered by the engineer
-- [ ] Draft followed line by line during one real release
-- [ ] Undo tested, not only written
-- [ ] Merged through normal review, under an identity limited to that step
-
-## Play 8.10: Run the merge-time policy gates centrally, and let the teams own passing them.
-
-**When:** at setup, then every quarter and at each new repository
-
-**Who:** platform lead
-
-**Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
-
-**Skill:** [`tpm-8-10-policy-gap-check`](../skills/tpm-8-10-policy-gap-check/SKILL.md)
-
-### Prompt
-
-```text
-Compare our repositories with the central merge policy and list the gaps. Don't change any setting.
-
-Policy rules, numbered: [paste]
-Export of each repository's rules, required checks and code owners: [paste]
-Approved exceptions with end dates: [paste]
-
-Give one table: repository, rule missing or weaker, whether an approved exception covers it, and the exception's end date.
-Then list:
-1. repositories with no rules at all;
-2. exceptions past their end date;
-3. accounts that can bypass the rules, people and agents separately;
-4. three test changes that should fail, one for each rule with the most gaps.
+Give:
+1. the peak hour by day and by night, and the runners each needs;
+2. autoscaling limits by time of day;
+3. storage today, and under the retention you propose, in TB and money;
+4. runner types that are scarce, with how much of their time agents use;
+5. monthly cost before and after.
 
 Rules:
-- A rule that's present but not required counts as missing.
-- If the export lacks a setting, write NOT SHOWN.
+- Never shorten retention for release artifacts or audit records.
+- State the assumption behind any number that isn't in the data.
 ```
 
-### Checklist
+### Checklist: Runners and Storage
 
-- [ ] One policy applies to every repository, including new ones
-- [ ] Exceptions approved by the release team, with an end date
-- [ ] Pipeline, deployment, agent instruction, and code owner files protected
-- [ ] No agent identity on any bypass list
-- [ ] Each gate tested with a change that should fail
-- [ ] Failed tests turned into a fix with an owner
+- [ ] Build starts charted by hour and by author type
+- [ ] Separate limits for the day peak and the night peak
+- [ ] Mac, GPU, and console runners kept for release and people first
+- [ ] Short retention for builds that never merged
+- [ ] Release artifacts kept as long as audit needs
+- [ ] Cost per merged change compared each month
 
-## Play 8.11: Roll out new versions of coding agents, their models, and their instruction files in stages, like any release.
+## Play 8.7: Roll out new versions of coding agents, their models, and their instruction files in stages, like any release.
 
 **When:** each time a new agent version, model, or shared instruction file is ready
 
@@ -409,7 +285,7 @@ Rules:
 
 **Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
 
-**Skill:** [`tpm-8-11-agent-version-compare`](../skills/tpm-8-11-agent-version-compare/SKILL.md)
+**Skill:** [`tpm-8-7-agent-version-compare`](../skills/tpm-8-7-agent-version-compare/SKILL.md)
 
 ### Prompt
 
@@ -440,79 +316,3 @@ Rules:
 - [ ] Retries, review findings, failures, and cost compared
 - [ ] Previous version ready to restore
 - [ ] Instruction file changes reviewed like pipeline code
-
-## Play 8.12: Build release defaults into the starter templates that agents copy.
-
-**When:** each time a team creates a service, and once a year for old ones
-
-**Who:** platform lead
-
-**Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
-
-**Skill:** [`tpm-8-12-template-gap-check`](../skills/tpm-8-12-template-gap-check/SKILL.md)
-
-### Prompt
-
-```text
-Compare this service with our template and list what's missing for a safe release.
-
-Template file list and contents: [paste]
-Service file list and the same files: [paste]
-
-Give a table: item, in the template, in the service, what could happen without it, and the size of the fix (minutes, hours or days).
-Cover: central gates, flags with owners, rollback runbook, health dashboard, agent instruction file, schema change check.
-
-Then order the fixes by what would hurt most in the next release.
-
-Rules:
-- A file that exists and is empty, still has placeholder text, or lacks the template's fields (such as a flag with no owner or removal date) counts as missing.
-- Don't generate the missing files yet.
-```
-
-### Checklist
-
-- [ ] Template has gates, a flag with both states tested, and a rollback runbook that works
-- [ ] Agent instruction file included, with the release rules
-- [ ] Health dashboard and alerts included
-- [ ] New services can't be created any other way
-- [ ] Critical-path services compared with the template this year
-- [ ] Template changes announced to the teams that copied it
-
-## Play 8.13: Plan build runners and artifact storage for agent load, which arrives around the clock and in bursts.
-
-**When:** every quarter, or when release builds start to wait
-
-**Who:** platform lead
-
-**Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
-
-### Prompt
-
-```text
-Plan runner limits and retention from this data. Show the arithmetic.
-
-Build starts per hour for four weeks, by author type and runner type: [paste]
-Average minutes and storage per build: [paste]
-Current autoscaling limits, retention settings and prices: [paste]
-Audit retention rule for release artifacts: [paste]
-
-Give:
-1. the peak hour by day and by night, and the runners each needs;
-2. autoscaling limits by time of day;
-3. storage today, and under the retention you propose, in TB and money;
-4. runner types that are scarce, with how much of their time agents use;
-5. monthly cost before and after.
-
-Rules:
-- Never shorten retention for release artifacts or audit records.
-- State the assumption behind any number that isn't in the data.
-```
-
-### Checklist
-
-- [ ] Build starts charted by hour and by author type
-- [ ] Separate limits for the day peak and the night peak
-- [ ] Mac, GPU, and console runners kept for release and people first
-- [ ] Short retention for builds that never merged
-- [ ] Release artifacts kept as long as audit needs
-- [ ] Cost per merged change compared each month

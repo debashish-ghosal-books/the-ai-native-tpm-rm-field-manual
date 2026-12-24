@@ -8,17 +8,17 @@ Use this runbook for every web or API release (SaaS included) and for every AI c
 
 - [ ] Code and AI configuration each have a version. The release record shows the pair that's live now and the last pair that ran within its limits (Plays 12.3 and 13.1).
 - [ ] For every top-tier release, the team tested the rollback in staging and put the result in the evidence bundle (Play 12.3).
-- [ ] Each new flag has an owner and a removal date, and someone has written down its purpose (Play 12.4).
-- [ ] Each migration runs as separate expand, migrate, and contract steps, and the code stops using the old column at least one release before the drop. The pull request states the migration order and what a rollback doesn't undo (Play 12.7).
-- [ ] A change that spans services has a release plan that gives the deploy order and the rollback order and lists which versions work together at each step. To add a field or a call, deploy the service that provides it first. To remove one, move every user off it first, and remove it last. For a new event, the consumers go out before anyone sends it. The new behavior turns on by flag only after every step is out (Play 14.6).
-- [ ] An agent-rewritten service has run on shadow traffic, with side effects switched off, and a person has explained every difference (Play 12.5).
+- [ ] Each new flag has an owner and a removal date, and someone has written down its purpose.
+- [ ] Each migration runs as separate expand, migrate, and contract steps, and the code stops using the old column at least one release before the drop. The pull request states the migration order and what a rollback doesn't undo.
+- [ ] A change that spans services has a release plan that gives the deploy order and the rollback order and lists which versions work together at each step. To add a field or a call, deploy the service that provides it first. To remove one, move every user off it first, and remove it last. For a new event, the consumers go out before anyone sends it. The new behavior turns on by flag only after every step is out (Play 14.5).
+- [ ] An agent-rewritten service has run on shadow traffic, with side effects switched off, and a person has explained every difference (Play 13.3).
 - [ ] Alerts exist for slow answers and for failed ones, and the switch to the fallback model works in both cases (Plays 11.4 and 12.3).
-- [ ] Web assets have content-hashed names. The server still serves the assets of the last three releases (a starting point), and it accepts requests from the page version before this one (Play 14.4).
-- [ ] The drain wait covers the 99th percentile of AI session length, and each AI request has an ID so a retry can resume (Play 14.7).
-- [ ] Each region the rollout will reach has an approved entry in the region table (Play 14.5 and [Appendix D](../policy/privacy-security-and-ai-compliance-intake-matrix.md), Part 6).
-- [ ] Enterprise tenants have had their preview window, and each tenant's AI feature switch matches its contract (Play 14.10).
+- [ ] Web assets have content-hashed names. The server still serves the assets of the last three releases (a starting point), and it accepts requests from the page version before this one.
+- [ ] The drain wait covers the 99th percentile of AI session length, and each AI request has an ID so a retry can resume.
+- [ ] Each region the rollout will reach has an approved entry in the region table (Play 14.4 and [Appendix D](../policy/privacy-security-and-ai-compliance-intake-matrix.md), Part 6).
+- [ ] Enterprise tenants have had their preview window, and each tenant's AI feature switch matches its contract (Play 14.7).
 
-## Part 2: Stages (Plays 12.1, 14.5, and 14.10)
+## Part 2: Stages (Plays 12.1, 14.4, and 14.7)
 
 | Stage | Who it reaches | Time at stage (per tier) | Promote when | Approver |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ Use this runbook for every web or API release (SaaS included) and for every AI c
 | 4 | Enterprise tenants, after their preview window | | | |
 | 5 | All | | | |
 
-## Part 3: Signals at Every Stage (Plays 12.1, 12.3, 12.6, and 14.7)
+## Part 3: Signals at Every Stage (Plays 12.1 and 12.3)
 
 Compare each signal with the last release on the same stage (not with the stage before it).
 
@@ -42,13 +42,13 @@ Compare each signal with the last release on the same stage (not with the stage 
 | Response length | | | |
 | Cost per request (Play 11.2) | | | |
 | Evaluation scores on a sample of live requests | | | |
-| Synthetic journeys, including AI journeys (Play 12.6) | All pass | Any failure stops the rollout | |
-| Interrupted streams per deploy (Play 14.7) | | | |
-| Provider error and latency rate, per region (Play 14.5) | | | |
+| Synthetic journeys, including AI journeys (Play 12.1) | All pass | Any failure stops the rollout | |
+| Interrupted streams per deploy | | | |
+| Provider error and latency rate, per region (Play 14.4) | | | |
 
 Synthetic AI journeys check what has to be true on every run. The answer has the required structure and cites a source where it should. It refuses what it must refuse and stays under the latency and cost limits.
 
-## Part 4: Agent Watching (Play 11.14)
+## Part 4: Agent Watching (Play 11.1)
 
 - **On its own, the agent can** watch each stage and compare the signals with the baseline. It pages the release manager with a summary and [pauses the rollout when a signal crosses a set threshold].
 - **A person decides** promotions outside the limits and changes to the limits, and calls any rollback the trigger didn't start.
@@ -57,7 +57,7 @@ Synthetic AI journeys check what has to be true on every run. The answer has the
 
 1. The trigger goes off, or the named person calls it ([Appendix E](../program/decision-rights.md)).
 2. Roll back only what changed (the code or the AI configuration). When both changed, or the cause isn't clear, return to the last good pair in the release record (Play 12.3).
-3. For an AI feature that gives harmful answers or leaks data, turn it off with its switch first (Plays 12.9 and 15.1).
+3. For an AI feature that gives harmful answers or leaks data, turn it off with its switch first (Plays 12.5 and 15.1).
 4. Say it plainly:
 
    > "We're rolling back [the code, the AI configuration, or both] now, to [last good version or pair]. The trigger was [signal] at [value]. We'll find the cause after customers are back on the good version. [Owner] leads the investigation, and the timeline draft goes out within [hours]."
@@ -65,7 +65,7 @@ Synthetic AI journeys check what has to be true on every run. The answer has the
 5. Confirm the signals return to the baseline, and note what the rollback didn't undo, such as a completed migration step.
 6. Open the retrospective. Each finding becomes a check, a gate, or an evaluation case (Play 11.8).
 
-## Part 6: AI Incident Severity (Play 12.9)
+## Part 6: AI Incident Severity (Play 12.5)
 
 | AI failure | Harm and reach | Severity | Who gets paged | First action |
 |---|---|---|---|---|
@@ -76,14 +76,14 @@ Synthetic AI journeys check what has to be true on every run. The answer has the
 
 The people allowed to turn an AI feature off without a meeting are [named people, per feature]. User reports of harmful answers from the product and from support go into the same intake as other incidents.
 
-## Part 7: During an Incident (Play 14.12)
+## Part 7: During an Incident (Play 14.9)
 
 Each change emits an event from the system that made it (the pipeline for a deploy, the flag system for a flag change, the AI configuration pipeline for a configuration release). The event records the service and version, the author type, and the tenants and regions.
 
 - **Prompt:** "Here are the change events from [start] to [end] and the affected services and tenants. List the changes in the window, ranked by overlap with the affected services and tenants, with the event for each. Don't name a cause."
 - The engineer on call confirms before acting on the list.
 
-## Part 8: Weekly Release Health (Plays 12.4 and 12.8)
+## Part 8: Weekly Release Health (Play 12.4)
 
 | Measure | Agent changes | People's changes | Code | AI configuration | Infrastructure |
 |---|---|---|---|---|---|
@@ -95,7 +95,7 @@ Use the last 13 weeks, and show the number of changes and failures next to each 
 
 Flags past their removal date, by owner: [list]. When a flag has stayed at one state for the agreed time, an agent opens the removal change and the owner reviews it.
 
-## Part 9: Cutover Runbook (Play 14.9)
+## Part 9: Cutover Runbook (Play 14.6)
 
 Use it when a release can't go out in stages. A quarterly core release can't, and neither can a data move nor the switch to a new system.
 
@@ -124,4 +124,4 @@ Use it when a release can't go out in stages. A quarterly core release can't, an
 
 Afterward, record how long each step actually took and put the differences from the rehearsal in the next runbook, so the next window starts from real times. Then turn agents back on, one system at a time.
 
-[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for Plays 12.1, 12.3, 12.7, 12.9, and 14.6, which cover the rollout ladder and the rollback triggers per guardrail, SLOs with burn-rate alerts, the migration order in pull request descriptions, the merge order and deploy plan, and the postmortem.
+[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for Plays 12.1, 12.3, 12.5, and 14.5, which cover the rollout ladder and the rollback triggers per guardrail, SLOs with burn-rate alerts, the migration order in pull request descriptions, the merge order and deploy plan, and the postmortem.

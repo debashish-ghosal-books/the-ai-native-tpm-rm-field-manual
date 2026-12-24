@@ -51,6 +51,37 @@ Last week's report: [paste]
 - [ ] No row says CONFIRM without a question sent to its owner
 - [ ] The program rating matches the worst critical-path item
 
+### Prompt: Schema and ID Check
+
+```text
+Check this artifact against its schema. Report problems only.
+
+Schema: [paste the column names, allowed values, ID format and date format]
+IDs already in use, from the roadmap: [paste]
+
+List:
+1. Columns missing, added or renamed.
+2. Values outside the allowed list.
+3. IDs in the wrong format, duplicated, or not on the list of IDs in use.
+4. Dates in the wrong format.
+5. Blank cells that aren't marked UNKNOWN.
+
+Rules:
+- Don't fill a blank, invent an ID, or correct a date.
+- Give the row and column for every problem.
+- If the artifact passes, write PASS and the number of rows checked.
+
+Artifact: [paste]
+```
+
+### Checklist: Schema and ID Check
+
+- [ ] One schema each for roadmap, dependency table, risk log, status report, and readiness checklist
+- [ ] One artifact creates each kind of ID, and every other artifact quotes it unchanged
+- [ ] Unknown facts marked UNKNOWN, not left blank
+- [ ] The format check runs before a person reads the draft
+- [ ] Prompts that use a schema are updated the day it changes
+
 ## Play 2.2: Check the AI-drafted status report against the source before it goes out, starting with what it left out.
 
 **When:** every week, before anyone else sees the report
@@ -229,86 +260,7 @@ Change history: [paste]
 - [ ] Each agent's open tickets are capped
 - [ ] A change to a protected field goes back to its old value the same day, and the agent's owner is told
 
-## Play 2.6: Bind every AI-drafted program artifact to one shared schema with stable IDs.
-
-**When:** once per artifact type, then at every schema change
-
-**Who:** TPM
-
-**Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
-
-### Prompt
-
-```text
-Check this artifact against its schema. Report problems only.
-
-Schema: [paste the column names, allowed values, ID format and date format]
-IDs already in use, from the roadmap: [paste]
-
-List:
-1. Columns missing, added or renamed.
-2. Values outside the allowed list.
-3. IDs in the wrong format, duplicated, or not on the list of IDs in use.
-4. Dates in the wrong format.
-5. Blank cells that aren't marked UNKNOWN.
-
-Rules:
-- Don't fill a blank, invent an ID, or correct a date.
-- Give the row and column for every problem.
-- If the artifact passes, write PASS and the number of rows checked.
-
-Artifact: [paste]
-```
-
-### Checklist
-
-- [ ] One schema each for roadmap, dependency table, risk log, status report, and readiness checklist
-- [ ] One artifact creates each kind of ID, and every other artifact quotes it unchanged
-- [ ] Unknown facts marked UNKNOWN, not left blank
-- [ ] The format check runs before a person reads the draft
-- [ ] Prompts that use a schema are updated the day it changes
-
-## Play 2.7: Run launch-blocker war rooms with an AI scribe and one named decider.
-
-**When:** the hour a launch blocker or a cross-system outage needs more than one team
-
-**Who:** TPM or release manager
-
-**Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
-
-**Skill:** [`tpm-2-7-war-room-scribe`](../skills/tpm-2-7-war-room-scribe/SKILL.md)
-
-### Prompt
-
-```text
-You are the scribe for a war room. You record. You don't diagnose.
-
-From the chat I paste, keep three things up to date:
-1. TIMELINE: time, what happened, who said it, link or quote.
-2. BLOCKERS: item, owner, next step, time of the next check.
-3. DRAFT UPDATE: five lines for leaders. What is affected, since when, what is being done, what decision is needed, time of the next update.
-
-Rules:
-- Use only what's in the chat. If an owner or time isn't stated, write NOT STATED.
-- Write a cause only if a named person confirmed it. Until then write "cause not confirmed".
-- Keep guesses out of the draft update, even when someone in the chat states one.
-- Mark anything that contradicts an earlier line.
-
-Time now: [time]
-Decider: [name]. Coordinator: [name].
-Chat since the last update: [paste]
-```
-
-### Checklist
-
-- [ ] Decider and coordinator named in the first message
-- [ ] Update interval announced, such as every 30 minutes
-- [ ] Coordinator checks each draft against the chat before sending
-- [ ] No cause sent to executives until a named person confirmed it
-- [ ] Every blocker has an owner and a next check time
-- [ ] The timeline is saved for the retrospective
-
-## Play 2.8: Hand programs across time zones in writing, including who owns the agents' overnight output.
+## Play 2.6: Hand programs across time zones in writing, including who owns the agents' overnight output.
 
 **When:** at the end of every working day, at each site
 
@@ -316,7 +268,7 @@ Chat since the last update: [paste]
 
 **Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
-**Skill:** [`tpm-2-8-site-handoff`](../skills/tpm-2-8-site-handoff/SKILL.md)
+**Skill:** [`tpm-2-6-site-handoff`](../skills/tpm-2-6-site-handoff/SKILL.md)
 
 ### Prompt
 
@@ -348,7 +300,7 @@ Sources: [paste]
 - [ ] Every decision waiting has a name and a time
 - [ ] The next site replied to say they read it
 
-## Play 2.9: Give leaders one scorecard for programs and releases.
+## Play 2.7: Give leaders one scorecard for programs and releases.
 
 **When:** refreshed each week, reviewed each month
 
@@ -383,40 +335,31 @@ Rules:
 - [ ] Definitions match the engineering managers' scorecard
 - [ ] Other dashboards that show the same measure are retired
 
-## Play 2.10: Use steering meetings for decisions, and written updates for status.
-
-**When:** a day before every steering meeting
-
-**Who:** PMO lead, with the TPM
-
-**Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
-
-### Prompt
+### Prompt: Shared Goals
 
 ```text
-Turn this checked status report into a steering agenda of at most 30 minutes.
+Check our goals for conflicts between groups.
 
-Status report: [paste]
-Asks still open from last time: [paste]
+Goals for product, engineering, QA and release, with how each is measured: [paste]
+Last quarter's results: [paste]
 
-For each ask write:
-- the decision as a question that can be answered yes, no, or A or B;
-- who decides;
-- needed by, and what slips if it isn't decided, quoting the report;
-- the recommendation, if the report contains one.
-
-Order them by how soon they're needed.
+Give:
+1. pairs of goals where one group can win by making another lose, with how;
+2. goals that count AI use or volume, with what they'd reward if taken literally;
+3. two or three shared measures that would replace them, each with today's value and its source;
+4. for each group, the part of the shared measure it controls;
+5. goals worth keeping as they are.
 
 Rules:
-- Leave out anything that's only information.
-- If an ask has no decider or no date, list it under "Not ready" and say what's missing.
-- If there are no ready asks, write: CANCEL THE MEETING.
+- A shared goal needs a number we already collect.
+- Say what could be gamed in your own proposal.
 ```
 
-### Checklist
+### Checklist: Shared Goals
 
-- [ ] Report sent a full day before
-- [ ] Every ask names who decides and what waiting costs
-- [ ] The meeting opens with the first ask, not with status
-- [ ] Each ask ends as a decision or a named next step, written down in the room
-- [ ] Meeting cancelled when nothing needs deciding
+- [ ] No goal counts AI use or output volume alone
+- [ ] Two or three measures shared by all the groups
+- [ ] Speed and stability always reported together
+- [ ] Today's value known for each
+- [ ] Each group knows which part it controls
+- [ ] Reviewed together each quarter, from one set of numbers

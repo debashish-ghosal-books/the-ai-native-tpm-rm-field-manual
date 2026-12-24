@@ -8,7 +8,9 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Who:** release manager
 
-**Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
+**Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
+
+**Skill:** [`tpm-11-1-release-notes`](../skills/tpm-11-1-release-notes/SKILL.md)
 
 ### Prompt
 
@@ -40,6 +42,36 @@ Rules:
 - [ ] Sign-offs in writing
 - [ ] Named person decided, and read the bundle first
 - [ ] Decision stored with the bundle
+
+### Prompt: Release Notes
+
+```text
+Draft release notes from these merged changes, for customers and support to read.
+
+Merged pull requests with titles, descriptions, tickets and flags: [paste]
+Flags that are on for customers in this release: [paste]
+Last release's notes, as the pattern: [paste]
+
+Give:
+1. customer notes: what they can do now, what works differently, what's fixed, each with a link to its change;
+2. support notes: how to tell whether a customer has the change, known problems, how to undo it;
+3. changes you left out, with the reason (internal, or flag is off);
+4. descriptions too vague to use, with a question for the author.
+
+Rules:
+- Include only what a customer can see with today's flags.
+- Any change to AI answers gets its own line, in plain words.
+- No "various improvements." Say what changed or leave it out.
+```
+
+### Checklist: Release Notes
+
+- [ ] Written list of what the agent may do alone and what it must ask
+- [ ] Automatic rollback uses thresholds people set
+- [ ] Every release note links to a change
+- [ ] Person edits and publishes the notes
+- [ ] Agent explains the risk score, and a rule computes it
+- [ ] Agent's pages say what's wrong, what's normal, and the choice to make
 
 ## Play 11.2: Make an AI feature's cost per request a go/no-go criterion.
 
@@ -514,47 +546,7 @@ Rules:
 - [ ] Backlog released in limited batches, retested first
 - [ ] Short review afterward: what was held that didn't need to be
 
-## Play 11.14: Hand release notes, risk scoring, and rollout watching to agents, and keep the judgment calls with a person.
-
-**When:** once per task you hand over, then at every release
-
-**Who:** release manager
-
-**Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
-
-**Skill:** [`tpm-11-14-release-notes`](../skills/tpm-11-14-release-notes/SKILL.md)
-
-### Prompt
-
-```text
-Draft release notes from these merged changes, for customers and support to read.
-
-Merged pull requests with titles, descriptions, tickets and flags: [paste]
-Flags that are on for customers in this release: [paste]
-Last release's notes, as the pattern: [paste]
-
-Give:
-1. customer notes: what they can do now, what works differently, what's fixed, each with a link to its change;
-2. support notes: how to tell whether a customer has the change, known problems, how to undo it;
-3. changes you left out, with the reason (internal, or flag is off);
-4. descriptions too vague to use, with a question for the author.
-
-Rules:
-- Include only what a customer can see with today's flags.
-- Any change to AI answers gets its own line, in plain words.
-- No "various improvements." Say what changed or leave it out.
-```
-
-### Checklist
-
-- [ ] Written list of what the agent may do alone and what it must ask
-- [ ] Automatic rollback uses thresholds people set
-- [ ] Every release note links to a change
-- [ ] Person edits and publishes the notes
-- [ ] Agent explains the risk score, and a rule computes it
-- [ ] Agent's pages say what's wrong, what's normal, and the choice to make
-
-## Play 11.15: Give enterprise customers notice of AI behavior changes before the changes reach them.
+## Play 11.14: Give enterprise customers notice of AI behavior changes before the changes reach them.
 
 **When:** before any AI behavior change reaches a customer with a contract or a process built on it
 

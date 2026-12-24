@@ -118,42 +118,7 @@ Rules:
 - [ ] Approved and published by the sponsor, with a date
 - [ ] Every launch threshold points to a row
 
-## Play 17.4: Line up goals across product, engineering, QA, and release, so AI speed isn't measured alone.
-
-**When:** at goal setting, then each quarter
-
-**Who:** PMO lead
-
-### Prompt
-
-```text
-Check our goals for conflicts between groups.
-
-Goals for product, engineering, QA and release, with how each is measured: [paste]
-Last quarter's results: [paste]
-
-Give:
-1. pairs of goals where one group can win by making another lose, with how;
-2. goals that count AI use or volume, with what they'd reward if taken literally;
-3. two or three shared measures that would replace them, each with today's value and its source;
-4. for each group, the part of the shared measure it controls;
-5. goals worth keeping as they are.
-
-Rules:
-- A shared goal needs a number we already collect.
-- Say what could be gamed in your own proposal.
-```
-
-### Checklist
-
-- [ ] No goal counts AI use or output volume alone
-- [ ] Two or three measures shared by all the groups
-- [ ] Speed and stability always reported together
-- [ ] Today's value known for each
-- [ ] Each group knows which part it controls
-- [ ] Reviewed together each quarter, from one set of numbers
-
-## Play 17.5: Run the people side of the change, starting with who loses something.
+## Play 17.4: Run the people side of the change, starting with who loses something.
 
 **When:** before the rollout starts, then weekly until day 90
 
@@ -194,13 +159,13 @@ Rules:
 - [ ] Old way has a switch-off date
 - [ ] Use measured weekly, and the lowest team visited
 
-## Play 17.6: Roll the change out over 90 days, one program at a time.
+## Play 17.5: Roll the change out over 90 days, one program at a time.
 
 **When:** once per company, then once per program
 
 **Who:** PMO lead
 
-**Use with:** [90-day checklist](../rollout/90-day-rollout-checklist.md)
+**Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md) · [90-day checklist](../rollout/90-day-rollout-checklist.md)
 
 ### Prompt
 
@@ -236,15 +201,7 @@ Rules:
 - [ ] Same measures retaken at day 90
 - [ ] Readout includes what didn't improve
 
-## Play 17.7: Move from the rollout to a regular operating rhythm, up to the board report.
-
-**When:** on day 90, then on its own calendar
-
-**Who:** PMO lead
-
-**Use with:** [Brief and steering templates](../program/steering-committee-and-weekly-brief-templates.md)
-
-### Prompt
+### Prompt: Operating Rhythm and Board Page
 
 ```text
 Draft the board's quarterly page from these numbers. One page, no attachments.
@@ -267,7 +224,7 @@ Rules:
 - Plain words. A board member may not know any of our terms.
 ```
 
-### Checklist
+### Checklist: Operating Rhythm and Board Page
 
 - [ ] Every weekly, monthly, and quarterly item has an owner and a date
 - [ ] Rollout meetings closed, so the rhythm replaces them

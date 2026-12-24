@@ -52,6 +52,8 @@ Rules:
 
 **Skill:** [`tpm-3-2-agent-action-audit`](../skills/tpm-3-2-agent-action-audit/SKILL.md)
 
+**Skill:** [`tpm-3-2-agent-register-review`](../skills/tpm-3-2-agent-register-review/SKILL.md)
+
 ### Prompt
 
 ```text
@@ -82,6 +84,36 @@ Audit log: [paste]
 - [ ] Agents can't change branch protection, pipeline secrets, or production
 - [ ] Rules that merge without a person, such as version bumps, are approved in writing and dated
 - [ ] This month's log has been read, and findings sent to the agents' owners
+
+### Prompt: Agent Register
+
+```text
+Compare our agent register with what's running.
+
+Register (agent, owner, identity, permissions, instruction file, systems, monthly cost): [paste]
+Service accounts and API keys found in the code host, pipeline and tracker: [paste]
+Activity in the last 90 days: [paste]
+Current staff list: [paste]
+
+List:
+1. Accounts or keys with agent activity that aren't in the register.
+2. Agents whose owner isn't on the staff list.
+3. Agents with no activity in 90 days.
+4. Agents whose permissions go beyond what the register says.
+5. Agents whose cost rose by more than [25%] on last quarter.
+
+Rules:
+- Quote the account name and the last activity date for each line.
+- If you can't tell whether an account is an agent or an ordinary script, put it under "Ask".
+```
+
+### Checklist: Agent Register
+
+- [ ] No agent identity can be created without an owner's name
+- [ ] Every account found is in the register, or removed after its owner agrees
+- [ ] Agents whose owner left have a new owner
+- [ ] Each owner received this quarter's failures, review findings, and cost
+- [ ] Permissions match the register
 
 ## Play 3.3: Test your approvers with planted errors.
 
@@ -198,43 +230,3 @@ Rules:
 - [ ] Every change opened a ticket for the decision's owner
 - [ ] Owners renewed, changed, or withdrew within ten working days
 - [ ] Nothing live was switched off only because a date passed
-
-## Play 3.6: Name an owner for every agent, who answers for what it does.
-
-**When:** before anyone creates an agent identity, then each quarter
-
-**Who:** PMO lead, with the platform team
-
-**Use with:** [Merge and supply-chain policy pack](../policy/merge-time-and-supply-chain-policy-pack.md)
-
-**Skill:** [`tpm-3-6-agent-register-review`](../skills/tpm-3-6-agent-register-review/SKILL.md)
-
-### Prompt
-
-```text
-Compare our agent register with what's running.
-
-Register (agent, owner, identity, permissions, instruction file, systems, monthly cost): [paste]
-Service accounts and API keys found in the code host, pipeline and tracker: [paste]
-Activity in the last 90 days: [paste]
-Current staff list: [paste]
-
-List:
-1. Accounts or keys with agent activity that aren't in the register.
-2. Agents whose owner isn't on the staff list.
-3. Agents with no activity in 90 days.
-4. Agents whose permissions go beyond what the register says.
-5. Agents whose cost rose by more than [25%] on last quarter.
-
-Rules:
-- Quote the account name and the last activity date for each line.
-- If you can't tell whether an account is an agent or an ordinary script, put it under "Ask".
-```
-
-### Checklist
-
-- [ ] No agent identity can be created without an owner's name
-- [ ] Every account found is in the register, or removed after its owner agrees
-- [ ] Agents whose owner left have a new owner
-- [ ] Each owner received this quarter's failures, review findings, and cost
-- [ ] Permissions match the register

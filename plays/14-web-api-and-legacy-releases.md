@@ -119,43 +119,7 @@ Rules:
 - [ ] Calls that change data take a key that stops duplicates
 - [ ] Agent traffic has its own limits and its own line on the dashboard
 
-## Play 14.4: Keep web pages working across a deploy, for open tabs and cached files.
-
-**When:** at every web release
-
-**Who:** web team, at the release manager's request
-
-### Prompt
-
-```text
-Check whether this web release is safe for people with the old page open.
-
-Files in the last release and in this one: [paste]
-API calls the old page makes, and changes to those APIs: [paste]
-Cache settings and service worker rules: [paste]
-How long people keep the page open, if we know: [paste]
-
-Give:
-1. files the old page may request that no longer exist;
-2. old API calls the new server will refuse or answer differently;
-3. what happens to someone halfway through a form;
-4. cache settings that could serve an old page with new files, or the reverse;
-5. the same four checks for a rollback.
-
-Rules:
-- Assume pages stay open for a week unless the data says otherwise.
-```
-
-### Checklist
-
-- [ ] File names change with their content
-- [ ] Files from the last three releases still served
-- [ ] Entry page isn't cached for long
-- [ ] Server accepts calls from the previous page version
-- [ ] Reload offered at a safe moment, never in the middle of a form
-- [ ] Old page tested against the new server, and new page against the old one
-
-## Play 14.5: Roll out by region, and check AI model availability and data residency in each region before the rollout reaches it.
+## Play 14.4: Roll out by region, and check AI model availability and data residency in each region before the rollout reaches it.
 
 **When:** before a rollout enters each region
 
@@ -191,7 +155,7 @@ Rules:
 - [ ] Fallback tested in the region, under the same data rules
 - [ ] Pipeline reads the table and stops on a gap
 
-## Play 14.6: Split changes that span several services into steps that each deploy alone.
+## Play 14.5: Split changes that span several services into steps that each deploy alone.
 
 **When:** each time one change touches more than one service
 
@@ -229,80 +193,7 @@ Rules:
 - [ ] Undo order written and shorter than five steps
 - [ ] Removal comes in a later release
 
-## Play 14.7: Deploy streaming and long-running AI sessions without cutting them off.
-
-**When:** at every deploy of a service that streams AI answers
-
-**Who:** platform team, at the release manager's request
-
-**Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
-
-### Prompt
-
-```text
-Find what a deploy does to long AI requests in this service.
-
-Length of requests: middle, slowest 1%, longest: [paste]
-Shutdown settings for the service, its load balancer and its proxy: [paste]
-What the client does when a connection drops: [paste]
-
-Give:
-1. the order of events in a deploy, with seconds, and where a long answer gets cut;
-2. which setting is shortest, since that one decides;
-3. the wait to set, and what it adds to deploy time;
-4. what a retry costs us today, at [number] deploys a week;
-5. how to tell a resumed request from a new one;
-6. a test that proves it, using a slow answer during a deploy.
-
-Rules:
-- Check every layer. The load balancer may cut the connection before the server does.
-```
-
-### Checklist
-
-- [ ] Wait set from the slowest 1% of real requests
-- [ ] Load balancer and proxy timeouts at least as long
-- [ ] Server stops taking new work before it shuts down
-- [ ] Request ID lets a client fetch a finished answer
-- [ ] Long agent tasks save progress and resume
-- [ ] Cut-off answers counted at each deploy
-
-## Play 14.8: Move web, SaaS, and API releases from trains to gated continuous delivery.
-
-**When:** once per service, when its tests and rollback are good enough
-
-**Who:** release manager, with the platform team
-
-### Prompt
-
-```text
-Check whether this service is ready to leave the release train.
-
-Conditions: automatic rollback tested, journeys on core flows, flags on behavior changes, on-call team agreed, schema changes split into steps: [edit as needed]
-Evidence for the service: [paste]
-Last quarter's releases with changes, failures and recovery times: [paste]
-
-Give:
-1. each condition: MET, NOT MET or NO EVIDENCE, with the line;
-2. the work to meet the rest, smallest first;
-3. what waits for this service's train today, and for how long;
-4. measures to compare before and after, with today's values;
-5. the sign that would put it back on the train.
-
-Rules:
-- "We've never needed a rollback" is NO EVIDENCE.
-```
-
-### Checklist
-
-- [ ] Rollback tested on this service, with the time it took
-- [ ] Core flows covered by journeys
-- [ ] Every behavior change behind a flag
-- [ ] On-call team agreed, with cover for the hours you'll deploy
-- [ ] Before and after measured on the same four numbers
-- [ ] Client apps stay on trains
-
-## Play 14.9: Put a modern release path in front of a system that releases quarterly.
+## Play 14.6: Put a modern release path in front of a system that releases quarterly.
 
 **When:** at program start, then at each quarterly release of the core system
 
@@ -345,7 +236,7 @@ Rules:
 - [ ] Agents paused on every system in the runbook until the window closes
 - [ ] Manual workarounds have an end date
 
-## Play 14.10: Put enterprise tenants in later rings with a preview window, and let their admins control AI features.
+## Play 14.7: Put enterprise tenants in later rings with a preview window, and let their admins control AI features.
 
 **When:** once to set up, then at every change enterprise customers will notice
 
@@ -382,7 +273,7 @@ Rules:
 - [ ] AI switch works per customer, and survives a release
 - [ ] Reasons for switching off collected and sent to product
 
-## Play 14.11: Publish an API version and deprecation policy, and run each deprecation as a program.
+## Play 14.8: Publish an API version and deprecation policy, and run each deprecation as a program.
 
 **When:** once for the policy, then one program per retired version
 
@@ -390,7 +281,7 @@ Rules:
 
 **Use with:** [Dependency contract template](../program/dependency-contract-template.md)
 
-**Skill:** [`tpm-14-11-deprecation-tracker`](../skills/tpm-14-11-deprecation-tracker/SKILL.md)
+**Skill:** [`tpm-14-8-deprecation-tracker`](../skills/tpm-14-8-deprecation-tracker/SKILL.md)
 
 ### Prompt
 
@@ -424,7 +315,7 @@ Rules:
 - [ ] End date kept, or moved for everyone with a written reason
 - [ ] Product owner signed before the switch-off
 
-## Play 14.12: Mark every deploy, flag change, and AI configuration release on the dashboards, by tenant.
+## Play 14.9: Mark every deploy, flag change, and AI configuration release on the dashboards, by tenant.
 
 **When:** once to set up, then used at every incident and support question
 
@@ -432,7 +323,7 @@ Rules:
 
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
 
-**Skill:** [`tpm-14-12-change-suspects`](../skills/tpm-14-12-change-suspects/SKILL.md)
+**Skill:** [`tpm-14-9-change-suspects`](../skills/tpm-14-9-change-suspects/SKILL.md)
 
 ### Prompt
 
@@ -460,4 +351,4 @@ Rules:
 - [ ] Events drawn on the service dashboards
 - [ ] Support can see a customer's change history without engineering
 - [ ] Provider notices added by hand or by a feed
-- [ ] Same events feed the failure rates (Play 12.8)
+- [ ] Same events feed the failure rates (Play 12.4)

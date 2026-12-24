@@ -10,7 +10,7 @@ Tell every consumer what changes and where their code uses it. Leave the dates t
 ## Inputs
 
 - The diff of the interface file.
-- The registered consumers (Play 5.9).
+- The registered consumers (Play 5.1).
 - Access to search the consumer repositories, or the search results.
 
 ## Steps

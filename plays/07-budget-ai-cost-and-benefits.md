@@ -2,48 +2,7 @@
 
 The prompts and checklists for this chapter of *The AI-Native Technical Program Manager's Field Manual*. Text in square brackets is yours to fill in. Take out secrets and personal data before you paste anything. [All plays](README.md)
 
-## Play 7.1: Send routine summaries to small models and hard analysis to larger ones.
-
-**When:** once per recurring AI task, then at every model change
-
-**Who:** TPM
-
-**Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
-
-**Skill:** [`tpm-7-1-model-size-test`](../skills/tpm-7-1-model-size-test/SKILL.md)
-
-### Prompt
-
-```text
-Compare two outputs with an approved one. You don't know which model wrote which.
-
-Task instructions: [paste]
-Input: [paste]
-Approved output: [paste]
-Output A: [paste]
-Output B: [paste]
-
-For A and B separately, count:
-1. items in the approved output that are missing;
-2. claims with no source in the input, each quoted;
-3. dates, owners or numbers that differ from the input;
-4. rules in the task instructions that were broken.
-
-Rules:
-- Counts and quotes only. Don't say which is better written.
-- If both are identical on a check, write SAME.
-```
-
-### Checklist
-
-- [ ] Ten to twenty past inputs kept, with outputs a person approved
-- [ ] Same inputs run on both models
-- [ ] Judged on missing items and unsourced claims, not on style
-- [ ] Smallest model that passes chosen, with its version and date
-- [ ] Cost per run recorded for both
-- [ ] Test repeated when the model or the task changes
-
-## Play 7.2: Baseline the budget, forecast the cost at completion, and reserve for usage you can't predict.
+## Play 7.1: Baseline the budget, forecast the cost at completion, and reserve for usage you can't predict.
 
 **When:** every month, with a weekly check of usage
 
@@ -53,7 +12,7 @@ Rules:
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 
-**Skill:** [`tpm-7-2-usage-run-rate`](../skills/tpm-7-2-usage-run-rate/SKILL.md)
+**Skill:** [`tpm-7-1-usage-run-rate`](../skills/tpm-7-1-usage-run-rate/SKILL.md)
 
 ### Prompt
 
@@ -86,15 +45,7 @@ Rules:
 - [ ] Reserve has one person who can release it, and a log
 - [ ] Forecast over 10% above baseline taken to steering with options
 
-## Play 7.3: Forecast token, cloud, and CI demand in annual planning from measured unit costs.
-
-**When:** at annual planning, then each quarter against actual spend
-
-**Who:** PMO lead, with finance and the platform team
-
-**Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
-
-### Prompt
+### Prompt: Annual Forecast
 
 ```text
 Review my demand forecast before finance sees it.
@@ -114,7 +65,7 @@ Rules:
 - Don't correct my numbers. Don't quote prices from memory.
 ```
 
-### Checklist
+### Checklist: Annual Forecast
 
 - [ ] Each unit cost measured last quarter, with the dates
 - [ ] Low and high volume for every row
@@ -123,7 +74,7 @@ Rules:
 - [ ] Assumptions printed beside the total
 - [ ] Forecast compared with actual spend this quarter
 
-## Play 7.4: Find duplicate AI tools, unused seats, and overlapping initiatives across business units.
+## Play 7.2: Find duplicate AI tools, unused seats, and overlapping initiatives across business units.
 
 **When:** seats each month, tools and initiatives each quarter
 
@@ -131,7 +82,7 @@ Rules:
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
-**Skill:** [`tpm-7-4-tools-and-seats`](../skills/tpm-7-4-tools-and-seats/SKILL.md)
+**Skill:** [`tpm-7-2-tools-and-seats`](../skills/tpm-7-2-tools-and-seats/SKILL.md)
 
 ### Prompt
 
@@ -163,7 +114,7 @@ Rules:
 - [ ] Waiting list served before any new seats were bought
 - [ ] No ranking of people by how much they use AI
 
-## Play 7.5: Review the AI portfolio each quarter, and stop projects that have no path to production.
+## Play 7.3: Review the AI portfolio each quarter, and stop projects that have no path to production.
 
 **When:** at the quarterly portfolio review
 
@@ -171,7 +122,7 @@ Rules:
 
 **Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md)
 
-**Skill:** [`tpm-7-5-portfolio-page`](../skills/tpm-7-5-portfolio-page/SKILL.md)
+**Skill:** [`tpm-7-3-portfolio-page`](../skills/tpm-7-3-portfolio-page/SKILL.md)
 
 ### Prompt
 
@@ -209,7 +160,7 @@ Rules:
 - [ ] New projects started only with released people and budget
 - [ ] Lessons from stopped projects written down
 
-## Play 7.6: Give every AI benefit an owner after launch, and check whether it arrived.
+## Play 7.4: Give every AI benefit an owner after launch, and check whether it arrived.
 
 **When:** before launch, at 30 and 90 days, then each quarter for a year
 
@@ -250,44 +201,7 @@ Rules:
 - [ ] Keep, fix, or remove decided and recorded
 - [ ] Work to change how staff use it planned and owned
 
-## Play 7.7: Reserve capacity for the debt that AI-speed delivery creates, and put debt that blocks milestones on the plan.
-
-**When:** at quarterly planning
-
-**Who:** PMO lead, with the engineering managers
-
-**Use with:** [Cost worksheet](../program/ci-and-ai-cost-worksheet.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
-
-### Prompt
-
-```text
-Find the debt that could block a milestone.
-
-Milestones for the next two quarters, with the services each one changes: [paste]
-Debt items from the teams, with service and description: [paste]
-Trends per service: duplicated code, flaky tests, overdue upgrades, change failure rate: [paste]
-
-For each milestone list the debt items in the services it changes, and say:
-- BLOCKS: the milestone can't ship until it's fixed, with the reason quoted;
-- SLOWS: it adds risk or rework;
-- UNRELATED.
-
-Then list services where two or more trends got worse for two quarters.
-
-Rules:
-- If the description doesn't say why it would block, write ASK THE TEAM.
-- Don't size the work.
-```
-
-### Checklist
-
-- [ ] Engineering managers agreed on the debt measures
-- [ ] Reserve set per team from its own trend
-- [ ] Items that block a milestone are on the program plan with owner and date
-- [ ] Reserve wasn't spent on features last quarter
-- [ ] Reserve raised or lowered this quarter, with the reason written down
-
-## Play 7.8: Build headcount and budget cases on waits and unit costs.
+## Play 7.5: Build headcount and budget cases on waits and unit costs.
 
 **When:** before every budget request
 

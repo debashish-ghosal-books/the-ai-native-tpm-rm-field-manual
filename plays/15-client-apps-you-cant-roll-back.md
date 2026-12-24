@@ -116,6 +116,36 @@ Rules:
 - [ ] Minimum version published, with a date for the next one
 - [ ] Old paths removed when their users are gone
 
+### Prompt: Forced Upgrade
+
+```text
+Check a forced-upgrade request against our written rule.
+
+Rule: [paste]
+Request: reason, versions affected, users on them, platforms, proposed date: [paste]
+Share of those users whose device can't run the new version: [number or "not known"]
+
+Give:
+1. the line of the rule that applies, or NO LINE APPLIES;
+2. the step to take before forcing, and whether it's been tried;
+3. users affected, and how many can't update at all;
+4. what they'd still be able to do;
+5. the message for the dismissible prompt, then for the required one, under 30 words each.
+
+Rules:
+- If users can't update, say what they should do instead.
+- Don't write a message that blames the user.
+```
+
+### Checklist: Forced Upgrade
+
+- [ ] Cases that justify forcing are written and approved
+- [ ] Server switch tried first for AI problems
+- [ ] Dismissible prompt shown before a required one
+- [ ] Account, documents, purchases, and data export still work when blocked
+- [ ] Fixed build already live in every store
+- [ ] Upgrade screen tested on the oldest supported system
+
 ## Play 15.4: Automate store submissions, and check each store's AI rules before you submit.
 
 **When:** before every store submission that touches an AI feature
@@ -157,45 +187,37 @@ Rules:
 - [ ] Reviewer notes explain how to reach the AI feature
 - [ ] Submitted by the pipeline, not from one person's account
 
-## Play 15.5: Set size and startup budgets that count AI SDKs and on-device models.
-
-**When:** at every pull request, with a report at each release
-
-**Who:** app team, at the release manager's request
-
-**Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
-
-### Prompt
+### Prompt: Over-the-Air Update
 
 ```text
-Explain a jump in app size or startup time.
+Decide whether this update may skip the store, by our written rule.
 
-Size report by component, before and after: [paste]
-Startup timeline, before and after, on the same device: [paste]
-Change description and new dependencies: [paste]
-Budgets: [paste]
+Our rule: [paste]
+The store's rule on downloaded code, copied today: [paste]
+Change description and diff: [paste]
 
 Give:
-1. the five largest additions, in MB, with what brings each in;
-2. what runs at startup that could wait until it's needed;
-3. files that are included and not used;
-4. options to get under budget, with the saving and what the user would notice;
-5. what to write in an exception request, if none of them is enough.
+1. each change in the update, and the line of our rule that covers it;
+2. anything a user would call new;
+3. new data collected, sent or shown;
+4. OVER THE AIR, STORE RELEASE or ASK LEGAL, with the deciding change;
+5. if it's mixed, how to split it.
 
 Rules:
-- Use the measured numbers. Don't estimate a saving without saying how.
+- One change that needs the store sends the whole update there, unless it's split.
+- Small doesn't mean allowed.
 ```
 
-### Checklist
+### Checklist: Over-the-Air Update
 
-- [ ] Budget per platform for download size and first screen
-- [ ] Measured on every pull request, on an older device
-- [ ] AI SDKs and models counted
-- [ ] Models downloaded when first used, with the checksum checked
-- [ ] Nothing AI-related loaded at startup
-- [ ] Exceptions approved by name, with an end date
+- [ ] Written rule approved by legal and the mobile lead
+- [ ] Store's current rule read this quarter
+- [ ] Same tests, signing, and stages as a build
+- [ ] Built only by the pipeline
+- [ ] Update number recorded with each crash and support ticket
+- [ ] Halt rules from Play 15.2 apply
 
-## Play 15.6: Test purchases, entitlements, and AI usage limits in the store sandboxes on every release.
+## Play 15.5: Test purchases, entitlements, and AI usage limits in the store sandboxes on every release.
 
 **When:** at every release of an app that sells anything
 
@@ -232,7 +254,7 @@ Rules:
 - [ ] Payment and plan code in the top risk tier
 - [ ] AI use per plan compared with its limit after each release
 
-## Play 15.7: Register every client experiment, including prompt and model experiments, and block untested combinations.
+## Play 15.6: Register every client experiment, including prompt and model experiments, and block untested combinations.
 
 **When:** before any experiment starts on a client screen
 
@@ -269,83 +291,7 @@ Rules:
 - [ ] Losing version removed from the app after the end date
 - [ ] Support can see which experiment a customer is in
 
-## Play 15.8: Use over-the-air updates only within store rules, and put them through the same gates as a build.
-
-**When:** before any update that doesn't go through the store
-
-**Who:** release manager, with the app team
-
-**Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
-
-### Prompt
-
-```text
-Decide whether this update may skip the store, by our written rule.
-
-Our rule: [paste]
-The store's rule on downloaded code, copied today: [paste]
-Change description and diff: [paste]
-
-Give:
-1. each change in the update, and the line of our rule that covers it;
-2. anything a user would call new;
-3. new data collected, sent or shown;
-4. OVER THE AIR, STORE RELEASE or ASK LEGAL, with the deciding change;
-5. if it's mixed, how to split it.
-
-Rules:
-- One change that needs the store sends the whole update there, unless it's split.
-- Small doesn't mean allowed.
-```
-
-### Checklist
-
-- [ ] Written rule approved by legal and the mobile lead
-- [ ] Store's current rule read this quarter
-- [ ] Same tests, signing, and stages as a build
-- [ ] Built only by the pipeline
-- [ ] Update number recorded with each crash and support ticket
-- [ ] Halt rules from Play 15.2 apply
-
-## Play 15.9: Build against new OS versions early, and let agents open the migration changes.
-
-**When:** from the first beta of a new system version until its launch
-
-**Who:** app team, at the release manager's request
-
-**Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
-
-### Prompt
-
-```text
-Sort what a new system version means for our app.
-
-Platform's release notes, copied from the official page: [paste]
-Build warnings and failing tests on the beta: [paste]
-Features and permissions our app uses: [paste]
-
-Give:
-1. MECHANICAL: warnings with a direct replacement, grouped, with the documented new call;
-2. BEHAVIOR: changes a user will notice, with the screen;
-3. DECISION: things a person must choose, such as a new permission or a system AI feature, with who and by when;
-4. anything that could stop the app from launching;
-5. the order to work in, from today to [launch month].
-
-Rules:
-- One kind of fix per pull request.
-- Quote the release note for each item. If there's none, write SEEN IN TESTS ONLY.
-```
-
-### Checklist
-
-- [ ] Beta added to the build in its first week
-- [ ] Full tests run on it weekly
-- [ ] Agents fix one kind of warning per change, with a link to the notes
-- [ ] Decisions listed with an owner and a date
-- [ ] AI features tested against new system AI features
-- [ ] Release supporting the new version on the launch calendar
-
-## Play 15.10: Plan for devices someone else controls: managed desktops, store terminals, TVs, and consoles.
+## Play 15.7: Plan for devices someone else controls: managed desktops, store terminals, TVs, and consoles.
 
 **When:** at program start for each device group, then at every build
 
@@ -353,7 +299,7 @@ Rules:
 
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
-**Skill:** [`tpm-15-10-managed-device-plan`](../skills/tpm-15-10-managed-device-plan/SKILL.md)
+**Skill:** [`tpm-15-7-managed-device-plan`](../skills/tpm-15-7-managed-device-plan/SKILL.md)
 
 ### Prompt
 
@@ -387,7 +333,7 @@ Rules:
 - [ ] TV and console requirements checked on every change
 - [ ] Rollback package tested on a managed device
 
-## Play 15.11: Plan client releases on the fact that a shipped build stays on devices.
+## Play 15.8: Plan client releases on the fact that a shipped build stays on devices.
 
 **When:** at release planning, and before you promise a date for a fix
 
@@ -426,7 +372,7 @@ Rules:
 - [ ] Expedited review request drafted in advance, with steps to reproduce
 - [ ] Emergency path tested this half-year
 
-## Play 15.12: Run one release train across client platforms, with a branch cut agents can't bypass.
+## Play 15.9: Run one release train across client platforms, with a branch cut agents can't bypass.
 
 **When:** at every release train
 
@@ -434,7 +380,7 @@ Rules:
 
 **Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
 
-**Skill:** [`tpm-15-12-cherry-pick-review`](../skills/tpm-15-12-cherry-pick-review/SKILL.md)
+**Skill:** [`tpm-15-9-cherry-pick-review`](../skills/tpm-15-9-cherry-pick-review/SKILL.md)
 
 ### Prompt
 
@@ -462,41 +408,3 @@ Rules:
 - [ ] All platforms built on each change to shared code
 - [ ] Later stops, such as managed desktops, use the same build
 - [ ] Number of cherry-picks per train tracked
-
-## Play 15.13: Force upgrades only by written rule, with the AI cases spelled out.
-
-**When:** once as a written rule, then each time someone asks for a forced upgrade
-
-**Who:** release manager, with product
-
-**Use with:** [Client release checklist](../release/client-release-store-submission-and-hotfix-checklist.md)
-
-### Prompt
-
-```text
-Check a forced-upgrade request against our written rule.
-
-Rule: [paste]
-Request: reason, versions affected, users on them, platforms, proposed date: [paste]
-Share of those users whose device can't run the new version: [number or "not known"]
-
-Give:
-1. the line of the rule that applies, or NO LINE APPLIES;
-2. the step to take before forcing, and whether it's been tried;
-3. users affected, and how many can't update at all;
-4. what they'd still be able to do;
-5. the message for the dismissible prompt, then for the required one, under 30 words each.
-
-Rules:
-- If users can't update, say what they should do instead.
-- Don't write a message that blames the user.
-```
-
-### Checklist
-
-- [ ] Cases that justify forcing are written and approved
-- [ ] Server switch tried first for AI problems
-- [ ] Dismissible prompt shown before a required one
-- [ ] Account, documents, purchases, and data export still work when blocked
-- [ ] Fixed build already live in every store
-- [ ] Upgrade screen tested on the oldest supported system

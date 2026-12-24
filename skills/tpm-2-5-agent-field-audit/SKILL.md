@@ -20,7 +20,7 @@ List the tracker changes that agents weren't allowed to make. Don't revert anyth
 2. List every direct change to a propose-only field by an agent account. A suggestion in a comment is allowed.
 3. List every item where two accounts changed the same field more than once, people included, since that's how two agents undo each other.
 4. Count the open tickets each agent filed, and mark any agent over the cap.
-5. For each finding, name the agent's owner to tell (Play 3.6).
+5. For each finding, name the agent's owner to tell (Play 3.2).
 
 ## Output
 

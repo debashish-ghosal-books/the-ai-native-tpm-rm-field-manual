@@ -41,7 +41,7 @@ Rule out models on terms first, then test three to five on your own evaluation s
 - [ ] Where a model scores the answers, its scores match a sample scored by people, rechecked after any change to the scoring model.
 - [ ] The fallback ran on the same set, and the record shows its scores next to the primary's.
 - [ ] Cost per request or per conversation is within its limit, in the unit the spec names (Play 11.2).
-- [ ] **A new model or a major prompt change:** it ran in shadow on live requests on a model approved for that data (Play 5.12), with side effects off. The feature owner explained every large difference before any user saw its answers.
+- [ ] **A new model or a major prompt change:** it ran in shadow on live requests on a model approved for that data (Play 5.11), with side effects off. The feature owner explained every large difference before any user saw its answers.
 
 ## Part 4: The Evaluation Set (Plays 6.7, 10.3, 11.8, 12.2, and 13.2)
 
@@ -52,7 +52,7 @@ Rule out models on terms first, then test three to five on your own evaluation s
 | Past failures (Play 11.8) | | Retrospectives and incidents | | | |
 | Inputs it must refuse | | | | | |
 | Successful red-team attacks (Play 11.3) | | | | | |
-| Each supported language (Play 4.9) | | | | | |
+| Each supported language | | | | | |
 | Each major retrieval source (Play 5.8) | | | | | |
 | Failures from any group of customers that got worse results (Play 10.3) | | | | | |
 | Structure of AI fields in API responses (Play 14.2) | | | Exact check | | |
@@ -95,7 +95,7 @@ Fill the dates in from the bottom up, starting from the provider's date.
 | Evaluation set run on the successor, within a week | | |
 | Prompts adjusted, and the set passes by category | | |
 | Shadow run on live requests (Play 13.3) | | |
-| Customer notice sent, with the results from the shadow run (Play 11.15) | | |
+| Customer notice sent, with the results from the shadow run (Play 11.14) | | |
 | Switch through the rollout stages ([Appendix H](staged-rollout-and-rollback-runbook.md)), finished at least two weeks early (a starting point) | | |
 | Provider's retirement date | | |
 

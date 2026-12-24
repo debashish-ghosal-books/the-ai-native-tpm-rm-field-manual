@@ -4,7 +4,7 @@ From *The AI-Native Technical Program Manager's Field Manual*, Appendix K.
 
 Use these templates for the weekly brief, the steering meeting, the handoff between sites, the war room, the executive readout, and the board report. An AI session drafts each one from the exports, and a person checks it against the source before it goes out. Every number comes from a tracker query or a spreadsheet, and the model writes only the commentary. See Chapters 2 and 17.
 
-## Part 1: Weekly Brief (Plays 2.1, 2.2, and 2.10)
+## Part 1: Weekly Brief (Plays 2.1 and 2.2)
 
 **Program:** [name] · **Week ending:** [date] · **Owner:** [name] · **Checked by:** [name] · **Rating:** [no greener than the reddest item on the critical path]
 
@@ -56,7 +56,7 @@ Use these templates for the weekly brief, the steering meeting, the handoff betw
 
 When corrections rise suddenly, check first whether the data or the prompt changed, and then whether the model version did.
 
-## Part 3: Steering Meeting (Play 2.10)
+## Part 3: Steering Meeting (Play 2.1)
 
 - **Sent:** the checked brief, a day ahead.
 - **Length:** [thirty minutes as a starting point]. Cancel the meeting when there are no asks.
@@ -67,7 +67,7 @@ When corrections rise suddenly, check first whether the data or the prompt chang
 |---|---|---|---|---|
 | | | | | |
 
-## Part 4: Dates as Ranges (Plays 6.3 and 6.8)
+## Part 4: Dates as Ranges (Play 6.3)
 
 Use only the weeks since the team's AI tools and practices last changed, at least six of them.
 
@@ -77,7 +77,7 @@ Use only the weeks since the team's AI tools and practices last changed, at leas
 
 Both dates come from 10,000 simulated runs of a script you keep and run yourself (Play 6.3). Teams get the first date, and customers and sales get the second. An AI feature commits to its evaluation gate date, and the launch date follows after it passes (Play 11.9).
 
-## Part 5: Handoff Between Sites (Play 2.8)
+## Part 5: Handoff Between Sites (Play 2.6)
 
 **From:** [site, person] · **To:** [site, person] · **Date:** [date]
 
@@ -89,7 +89,7 @@ Both dates come from 10,000 simulated runs of a script you keep and run yourself
 |---|---|---|---|
 | | | | |
 
-## Part 6: War Room (Play 2.7)
+## Part 6: War Room
 
 - **Decider:** [name] · **Coordinator:** [name] · **Update interval:** [thirty minutes as a starting point]
 - **AI scribe:** keeps the timeline from the war room chat and drafts each update. Every timeline entry cites its source. The coordinator checks each draft against the chat before it goes out.
@@ -100,7 +100,7 @@ Both dates come from 10,000 simulated runs of a script you keep and run yourself
 
 After the room closes, the timeline is the input to the retrospective (Play 11.8).
 
-## Part 7: Executive Readout (Plays 1.4, 7.8, and 17.1)
+## Part 7: Executive Readout (Plays 1.4, 7.5, and 17.1)
 
 | Stage | Median days before | Median days now | Change |
 |---|---|---|---|
@@ -114,13 +114,13 @@ After the room closes, the timeline is the input to the retrospective (Play 11.8
 
 **Projects compared:** [number before], [number now], of the same kind
 
-- **AI and build cost per delivered change (Play 7.3):**
-- **Change failure rate and recovery time, by author type and kind of change (Play 12.8):**
+- **AI and build cost per delivered change (Play 7.1):**
+- **Change failure rate and recovery time, by author type and kind of change (Play 12.4):**
 - **The wait to fix next, with its cost and expected effect:**
 - **PMO contribution:** waits removed, corrections in AI drafts, unknowns resolved before a decision, and launches held on evidence, each measured against the Play 1.1 baseline.
 - **Other changes in the same period that share the credit, such as staffing or tools:**
 
-## Part 8: Board Report (Play 17.7)
+## Part 8: Board Report (Play 17.5)
 
 - **What we promised last time, and what happened:**
 - **Since the last report:** change in lead time, stability, and AI cost per unit, with one sentence on the cause of each.
@@ -134,9 +134,9 @@ After the room closes, the timeline is the input to the retrospective (Play 11.8
 | AI incidents with customer impact | | |
 | Open compliance reviews | | |
 
-Use the measures the executives already use (Play 2.9), so the board sees the same numbers.
+Use the measures the executives already use (Play 2.7), so the board sees the same numbers.
 
-## Part 9: Operating Rhythm After Day 90 (Play 17.7)
+## Part 9: Operating Rhythm After Day 90 (Play 17.5)
 
 | Cadence | Item | Owner |
 |---|---|---|
@@ -157,7 +157,7 @@ List anyone two or more programs need in the same two weeks. The days come from 
 | Release manager | | | | | | |
 | Change window slots | | | | | | |
 
-## Part 11: Communication Plan (Play 6.8)
+## Part 11: Communication Plan (Play 6.3)
 
 | Who | What they care about | What they decide | What they hear, and how often | Who tells them | May AI draft it? |
 |---|---|---|---|---|---|
@@ -166,15 +166,15 @@ List anyone two or more programs need in the same two weeks. The days come from 
 | Partner teams | | | Dependency dates, when one moves | | Yes |
 | Change board | | | Standard changes, monthly sample | | Yes |
 | Support | | | What changes for customers, two weeks ahead | | Yes |
-| Customers with contracts | | | AI behavior changes (Play 11.15) | | Yes, with legal's approval |
-| Staff whose work changes | | | What they lose, and when they'll know more (Play 17.5) | Their own manager | No |
+| Customers with contracts | | | AI behavior changes (Play 11.14) | | Yes, with legal's approval |
+| Staff whose work changes | | | What they lose, and when they'll know more (Play 17.4) | Their own manager | No |
 
 Review it when a date moves, since the people who need to hear about it are the ones most often missed.
 
 ## Prompts
 
 - **Status (Play 2.1):** "Here are the rating definitions, then the exports and last week's report. Give every row in the export its own row in your answer, and skip none. Rate every item, citing the ticket, pull request, or run behind each rating, dated before [review date]. Where you find no evidence, write [CONFIRM: evidence] instead of a color. Copy dates and days late from the export, and don't calculate any. Don't write minor, slight, or on track. Use the number. List the changes since last week."
-- **Handoff (Play 2.8):** "From today's tracker changes, pull requests, and chat, draft the handoff: what changed, what's blocked, decisions waiting, and agent tasks still running with their owners. Cite the source for each line."
-- **War room update (Play 2.7):** "From the war room chat since [time], update the timeline with a source for each entry, and draft a status update: what's known, what's being done, and the next update time. Don't state a cause the chat doesn't state."
+- **Handoff (Play 2.6):** "From today's tracker changes, pull requests, and chat, draft the handoff: what changed, what's blocked, decisions waiting, and agent tasks still running with their owners. Cite the source for each line."
+- **War room update:** "From the war room chat since [time], update the timeline with a source for each entry, and draft a status update: what's known, what's being done, and the next update time. Don't state a cause the chat doesn't state."
 
-[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for Plays 2.1, 2.2, 2.8, 6.3, and 6.4. They cover the status review, the standup blocker log, early-warning signals, the handoff, and completion by sprint.
+[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skills for Plays 2.1, 2.2, 2.6, 6.3, and 6.4. They cover the status review, the standup blocker log, early-warning signals, the handoff, and completion by sprint.

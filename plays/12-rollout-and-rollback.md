@@ -42,6 +42,35 @@ Rules:
 - [ ] A limit crossed stops the rollout without a meeting
 - [ ] Watch continues for a week at full rollout
 
+### Prompt: Synthetic Journeys
+
+```text
+Draft synthetic journeys from these acceptance criteria.
+
+Acceptance criteria: [paste]
+Screens and steps of the core flows: [paste]
+Test accounts available: [paste]
+
+For each core flow give: the steps, the checks after each step, the time limit, and the test data.
+For flows with an AI answer, replace exact text with checks that hold every time: facts it must contain, sources it must link, things it must never say, length, time and cost.
+
+Then list criteria no journey covers.
+
+Rules:
+- Never check for an exact AI sentence.
+- Facts must be compared with the live source, not with a value typed into the script.
+- Use only the test accounts listed.
+```
+
+### Checklist: Synthetic Journeys
+
+- [ ] One journey per core flow, reviewed against its criteria
+- [ ] AI journeys check facts, sources, refusals, time, and cost
+- [ ] Facts compared with the live source
+- [ ] One retry rule, so a single odd answer doesn't stop a release
+- [ ] Failure stops the rollout automatically
+- [ ] Journeys run from outside, the way a customer connects
+
 ## Play 12.2: Run design-partner betas for AI features, and turn the partners' feedback into evaluation cases.
 
 **When:** four to eight weeks before general release of a new AI feature
@@ -119,166 +148,7 @@ Rules:
 - [ ] Pair that can't work together is refused by the pipeline
 - [ ] Rollback tested in staging for this release, with the time it took
 
-## Play 12.4: Give every flag an owner and an end date, and let agents remove the dead ones.
-
-**When:** weekly report, with a build check at all times
-
-**Who:** release manager, with the engineering teams
-
-**Schedule:** yes, once it has worked by hand
-
-**Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
-
-**Skill:** [`tpm-12-4-flag-cleanup`](../skills/tpm-12-4-flag-cleanup/SKILL.md)
-
-### Prompt
-
-```text
-Find flags that are ready to remove, and prepare the first removal.
-
-Flag list: name, owner, purpose, state, last changed, removal date: [paste]
-Places each flag is used in the code: [paste]
-
-Give:
-1. flags at one state for over 30 days and past their date, oldest first;
-2. flags with no owner or no date, with the last person who changed them;
-3. flags that must stay, such as off switches for AI features, and why;
-4. for the first flag: which side of each branch stays, files to change, tests to delete, and settings to remove afterward;
-5. flags that depend on each other, so the order matters.
-
-Rules:
-- Never remove a flag marked permanent.
-- Keep the behavior customers have today. If you can't tell which side is live, stop.
-```
-
-### Checklist
-
-- [ ] Build fails for a flag with no owner or removal date
-- [ ] Off switches for AI features marked permanent and tested yearly
-- [ ] Flags past their date reported by owner each week
-- [ ] Agent opens the removal, and the owner reviews it
-- [ ] Setting removed from the flag system after the code ships
-- [ ] Total count watched month to month
-
-## Play 12.5: Test AI-rewritten services on shadow traffic before switching.
-
-**When:** before live traffic moves to a service an agent rewrote
-
-**Who:** engineering team, at the release manager's request
-
-**Skill:** [`tpm-12-5-shadow-diff`](../skills/tpm-12-5-shadow-diff/SKILL.md)
-
-### Prompt
-
-```text
-Group the differences between an old service and its rewrite.
-
-Differing pairs: request, old response, new response, with personal data removed: [paste]
-Total requests compared: [number]
-What the rewrite was supposed to change on purpose: [paste]
-
-Give:
-1. groups by cause, with the count, share of all requests, and three examples each;
-2. for each: INTENDED, HARMLESS FORMAT CHANGE, BREAKS A CONSUMER or WRONG RESULT;
-3. what in the old code explains it, if I pasted the code;
-4. pairs you couldn't explain, by ID;
-5. test cases to add, one per group.
-
-Rules:
-- The counts must add up to the number of differing pairs.
-- Put any wrong result first, however rare.
-- A person decides what's a fix. Don't write "safe to switch."
-```
-
-### Checklist
-
-- [ ] Writes, payments, emails, and calls to others switched off in the copy
-- [ ] Enough traffic to include month-end or other unusual cases
-- [ ] Every group of differences has a person's decision
-- [ ] Nothing left unexplained
-- [ ] Each group added as a test
-- [ ] Old version kept running, ready to switch back
-- [ ] Switched over in stages
-
-## Play 12.6: Run synthetic user journeys after every rollout step, including AI journeys.
-
-**When:** after every rollout step
-
-**Who:** platform team, at the release manager's request
-
-**Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
-
-### Prompt
-
-```text
-Draft synthetic journeys from these acceptance criteria.
-
-Acceptance criteria: [paste]
-Screens and steps of the core flows: [paste]
-Test accounts available: [paste]
-
-For each core flow give: the steps, the checks after each step, the time limit, and the test data.
-For flows with an AI answer, replace exact text with checks that hold every time: facts it must contain, sources it must link, things it must never say, length, time and cost.
-
-Then list criteria no journey covers.
-
-Rules:
-- Never check for an exact AI sentence.
-- Facts must be compared with the live source, not with a value typed into the script.
-- Use only the test accounts listed.
-```
-
-### Checklist
-
-- [ ] One journey per core flow, reviewed against its criteria
-- [ ] AI journeys check facts, sources, refusals, time, and cost
-- [ ] Facts compared with the live source
-- [ ] One retry rule, so a single odd answer doesn't stop a release
-- [ ] Failure stops the rollout automatically
-- [ ] Journeys run from outside, the way a customer connects
-
-## Play 12.7: Block migrations that can't be reversed, especially ones agents write.
-
-**When:** at every database change
-
-**Who:** platform team, at the release manager's request
-
-**Use with:** [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
-
-**Skill:** [`tpm-12-7-migration-rollback-check`](../skills/tpm-12-7-migration-rollback-check/SKILL.md)
-
-### Prompt
-
-```text
-Review this database change for whether we can roll back after it runs.
-
-Migration files: [paste]
-Code that reads or writes these tables, in every service: [paste]
-Table sizes and busiest hours: [paste]
-Database and version: [paste]
-
-Give:
-1. each statement that drops, renames, changes a type or adds a rule old data may break;
-2. whether the previous version of the code still works after it runs, yes or no, with the line that breaks;
-3. the same change split into add, copy and remove, across releases;
-4. statements that could lock a large table, with the safer form for this database;
-5. what can't be undone, and how long a restore would take to test.
-
-Rules:
-- "The tests pass" doesn't show a rollback works.
-- If I didn't paste a service that uses the table, name it as a risk.
-```
-
-### Checklist
-
-- [ ] Check in the build blocks drops, renames, and type changes in one step
-- [ ] Previous version of the code tested against the new database
-- [ ] Code stops using the old column in one release, and the column is dropped in a later one
-- [ ] Locks checked against table size and busy hours
-- [ ] Pull request says what a rollback won't undo
-- [ ] Rule written in the agent instruction file
-
-## Play 12.8: Track change failure rate and recovery time by kind of change as release volume rises.
+## Play 12.4: Track change failure rate and recovery time by kind of change as release volume rises.
 
 **When:** monthly, over the last 13 weeks
 
@@ -288,7 +158,7 @@ Rules:
 
 **Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
 
-**Skill:** [`tpm-12-8-failure-rate-by-kind`](../skills/tpm-12-8-failure-rate-by-kind/SKILL.md)
+**Skill:** [`tpm-12-4-failure-rate-by-kind`](../skills/tpm-12-4-failure-rate-by-kind/SKILL.md)
 
 ### Prompt
 
@@ -321,7 +191,7 @@ Rules:
 - [ ] Gates changed only where the counts support it
 - [ ] Failure rate reported next to release volume
 
-## Play 12.9: Define incident severity for harmful or wrong AI output, not only for outages.
+## Play 12.5: Define incident severity for harmful or wrong AI output, not only for outages.
 
 **When:** once to set up, then at every report of a harmful answer
 
@@ -358,4 +228,47 @@ Rules:
 - [ ] Person on call may switch an AI feature off without a meeting
 - [ ] Conversation, versions, and documents saved within the hour
 - [ ] Affected customers counted from the logs and told
-- [ ] AI incidents counted in the failure rates (Play 12.8)
+- [ ] AI incidents counted in the failure rates (Play 12.4)
+
+## Play 12.6: Find and fix every customer an AI mistake has already reached.
+
+**When:** as soon as a harmful AI feature is off
+
+**Who:** release manager, with the business owner, support, and legal
+
+**Use with:** [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md)
+
+### Prompt
+
+```text
+Help me plan corrections for customers an AI mistake reached. The feature is already off.
+
+What happened, with start time, end time and the live configuration: [paste]
+Affected customers from our query, by ID, with no names or contact details: [paste]
+What each one received or had changed, and what they did next, if known: [paste]
+What the business owner and legal have decided so far: [paste]
+
+Give:
+1. groups by what the customer may have done because of the mistake, most serious first, with counts;
+2. for each group, the decision still needed, and who makes it;
+3. a draft message per group: what went wrong, what's true now, what we're doing, and how to reach a person;
+4. records to correct, with the old value and the new one;
+5. IDs you couldn't place in a group.
+
+Rules:
+- The counts must add up to the number of customers in the query.
+- Don't add or remove a customer.
+- Don't promise money, honor a decision, or admit fault. Write DECISION NEEDED.
+- Don't send anything.
+```
+
+### Checklist
+
+- [ ] Log deletion paused for the feature
+- [ ] The list came from a query, not from a model
+- [ ] Customers who spent money or missed a deadline handled first
+- [ ] Business owner and legal decided what each group gets
+- [ ] A person approved every message
+- [ ] Record corrections reviewed, with the old value kept
+- [ ] Open count reported each day until it reached zero
+- [ ] Case added to the evaluation set

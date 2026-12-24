@@ -17,7 +17,7 @@ Keep invented commitments out of the tracker. Sort what was said; don't summariz
 1. Sort each line into DECISIONS, COMMITMENTS, SUGGESTIONS or OPEN QUESTIONS, and quote the words with the speaker and time.
 2. Count a line as a commitment only when a person speaks about their own work with a date. "Could," "should," "probably" and "let's try" never make one, and one person promising another's work is a suggestion.
 3. Check the speaker on every commitment and decision. Transcripts often give a line to the wrong person when people talk over each other, so write SPEAKER UNKNOWN where the recording isn't clear.
-4. Mark each decision that changes scope, a date or a risk, since those go to their owner (Play 4.7), not straight into the tracker.
+4. Mark each decision that changes scope, a date or a risk, since those go to their owner (Play 4.6), not straight into the tracker.
 5. Draft one message per person with only the lines that name them, asking them to confirm, correct or reject each one.
 
 ## Output

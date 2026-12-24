@@ -10,17 +10,17 @@ Answer each question for the feature. Each yes adds the step in the second colum
 
 | Question | If yes |
 |---|---|
-| Does the feature use a tool, model, or vendor that isn't on the approved list? | Vendor intake first (Part 2, Play 5.12) |
+| Does the feature use a tool, model, or vendor that isn't on the approved list? | Vendor intake first (Part 2, Play 5.11) |
 | Does it fit an approved compliance pattern? | Checklist review with written sign-off; otherwise the full review (Part 3, Play 10.4) |
-| Does it send personal data or customer data to a model? | Privacy review and a data contract (Play 4.8) |
-| Does it read text that outsiders can write? | Threat model, and agents split by what they can read and write (Play 9.5) |
-| Does it bundle an AI SDK or a model file? | Component check (Part 5, Play 9.6) |
-| Does it run in more than one region? | Region table (Part 6, Play 14.5) |
+| Does it send personal data or customer data to a model? | Privacy review and a data contract |
+| Does it read text that outsiders can write? | Threat model, and agents split by what they can read and write (Play 9.3) |
+| Does it bundle an AI SDK or a model file? | Component check (Part 5) |
+| Does it run in more than one region? | Region table (Part 6, Play 14.4) |
 | Does it log prompts, responses, or agent transcripts? | Log rules (Part 7, Play 10.1) |
 | Does it answer about, rank, or decide something for a person? | Test results per group (Play 10.3), and ask legal about risk classification (Part 8) |
 | Does it launch in a market with AI regulation? | Regulatory milestones (Part 8, Play 10.5) |
 
-## Part 2: AI Vendor and Model Intake (Play 5.12)
+## Part 2: AI Vendor and Model Intake (Play 5.11)
 
 | Question | Answer | Source, such as the contract clause or vendor document |
 |---|---|---|
@@ -58,7 +58,7 @@ Answer each question for the feature. Each yes adds the step in the second colum
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-## Part 5: AI SDKs and Model Files (Play 9.6)
+## Part 5: AI SDKs and Model Files
 
 | Component | Source | License | Checksum | Format | Data it sends, where, and when | Approved |
 |---|---|---|---|---|---|---|
@@ -66,7 +66,7 @@ Answer each question for the feature. Each yes adds the step in the second colum
 
 Prefer model formats that store only weights, such as safetensors, over pickle-based PyTorch files, which can run code when loaded. The build verifies each checksum and blocks unapproved AI components (Play 9.1).
 
-## Part 6: Regions (Play 14.5)
+## Part 6: Regions (Play 14.4)
 
 | Region | Model endpoint | Hosting location | Approved data classes | Quota | Fallback | Approved |
 |---|---|---|---|---|---|---|
@@ -94,8 +94,8 @@ Legal decides which obligations apply. The owner checks the official sources eac
 
 ## Prompts
 
-- **Vendor terms (Play 5.12):** "Here are the vendor's terms and data processing addendum. For each intake question below, quote the clause that answers it, or write 'not found.' Don't infer an answer from what the terms leave out."
-- **Agent inventory (Play 9.5):** "List every agent in this configuration that reads text outsiders can write. For each, give the data it can reach and what it can write, citing the configuration line."
-- **Data flows (Play 9.6):** "From this SDK's documentation, list what data it sends, where, and when. Quote the documentation for each item, and list the questions the documentation doesn't answer."
+- **Vendor terms (Play 5.11):** "Here are the vendor's terms and data processing addendum. For each intake question below, quote the clause that answers it, or write 'not found.' Don't infer an answer from what the terms leave out."
+- **Agent inventory (Play 9.3):** "List every agent in this configuration that reads text outsiders can write. For each, give the data it can reach and what it can write, citing the configuration line."
+- **Data flows:** "From this SDK's documentation, list what data it sends, where, and when. Quote the documentation for each item, and list the questions the documentation doesn't answer."
 
-[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad privacy review and threat model (Plays 9.5, 10.1, 10.4, and 10.5). Both leave the legal basis to legal and stay unsigned until someone signs in writing.
+[Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad privacy review and threat model (Plays 9.3, 10.1, 10.4, and 10.5). Both leave the legal basis to legal and stay unsigned until someone signs in writing.
