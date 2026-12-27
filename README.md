@@ -10,11 +10,14 @@ Companion repository for the book by Debashish Ghosal. This repository is for th
 
 ## About the Book
 
-Not yet published.
+Launching January 4, 2027.
 
 AI made the code fast, and the launch still slipped. This book is for the people who have to fix that: technical program managers, program and project managers, release managers, release engineers, and the platform leads who run the build and deploy pipeline, along with the managers and directors who lead them. Programs still wait on unsigned specs, other teams' priorities, interface changes, release trains, reviews, and app stores. The book covers those waits before the build and after it, including the release of AI features themselves: prompts, models, evaluations, and the day a provider retires a model.
 
 It has 125 numbered plays in 17 chapters. Each one says what to do and why, gives numbered steps, and shows a worked example. Among them are plays for getting a commitment from a team that doesn't report to you, launching one feature across products and time zones, and correcting what an AI mistake has already done to customers. Scripts cover the hard conversations, and each chapter closes with a field card: what to start and stop, and a four-week rollout. Where a play meets the engineering side of a handoff, it points to the matching play in *The AI-Native Engineering Manager's Field Manual*.
+
+- Formats: Kindle e-book and paperback (6 x 9 in, 394 pages)
+- Paperback ISBN: 9798157373832
 
 <br clear="right">
 
