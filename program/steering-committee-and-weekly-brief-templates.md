@@ -114,7 +114,7 @@ After the room closes, the timeline is the input to the retrospective (Play 11.8
 
 **Projects compared:** [number before], [number now], of the same kind
 
-- **AI and build cost per delivered change (Play 7.1):**
+- **AI and build cost per merged change (Play 7.1):**
 - **Change failure rate and recovery time, by author type and kind of change (Play 12.4):**
 - **The wait to fix next, with its cost and expected effect:**
 - **PMO contribution:** waits removed, corrections in AI drafts, unknowns resolved before a decision, and launches held on evidence, each measured against the Play 1.1 baseline.

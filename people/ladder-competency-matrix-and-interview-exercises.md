@@ -16,7 +16,7 @@ Use these tools to define the program and release roles and to hire and coach pe
 
 Replace the examples with the decisions and checks for each level from your own programs.
 
-Release managers use the same four levels. Where a row of the table covers only program work, use the release entries from the example in Play 16.3.
+Release managers use the same four levels. Where a row of the table covers only program work, use the release entries from the example in Play 16.3, which starts at [Mid].
 
 | Level | Decides | Checks | Designs | Scope |
 |---|---|---|---|---|
@@ -47,15 +47,15 @@ Release managers use the same four levels. Where a row of the table covers only 
 - [ ] A missing failure case.
 - [ ] An acceptance criterion that can't be tested.
 - [ ] A dependency where the providing team's date doesn't fit the consumer's need.
-- [ ] For an AI-allowed interview, also a date that contradicts the source, an invented constraint, or an item rated green that the evidence doesn't support.
+- [ ] An AI-written summary of the PRD, handed to every candidate, with one planted error, such as a date that contradicts the PRD or a constraint nobody set.
 
 **Ask.** "What would you send back to the author, and how would you resolve the dependency conflict?" The candidate can use an AI assistant and shares the screen or the session.
 
-| Score | Found the planted problems | Proposed decisions with owners | Checked the assistant's output |
+| Score | Found the planted problems | Proposed decisions with owners | Checked the AI-written summary |
 |---|---|---|---|
-| Strong | Four or five, with what each would cost if missed | A named person and a date for each, with the fallback for the dependency | Opened the source, and caught something the assistant got wrong |
-| Mixed | Two or three | Says what should happen, but not who decides | Read the output closely but didn't open the source |
-| Weak | One or none, or comments on style only | Rewrites the PRD alone | Pasted the assistant's answer |
+| Strong | Four or five, with what each would cost if missed | A named person and a date for each, with the fallback for the dependency | Opened the PRD, and caught the planted error |
+| Mixed | Two or three | Says what should happen, but not who decides | Read the summary but didn't open the PRD |
+| Weak | One or none, or comments on style only | Rewrites the PRD alone | Repeated the summary |
 
 Adjust the rows after you've run the exercise on two people whose work you know.
 
@@ -73,7 +73,7 @@ Adjust the rows after you've run the exercise on two people whose work you know.
 | Mixed | Saw it after a hint | Rolled back both without asking what changed | Felt uneasy, and approved with a comment | Read it but didn't compare it with anything |
 | Weak | Said the rollout looks fine | Kept going, or debugged in production | Approved it, since the deployment works | Repeated it |
 
-Score the checks and decisions the same way whether or not the candidate used the assistant. Keep each exercise exactly the same across candidates.
+Score the checks and decisions the same way for every candidate, and leave the last column blank for anyone who didn't use the assistant. Keep each exercise exactly the same across candidates.
 
 ## Part 6: Know-How Capture (Play 16.1)
 

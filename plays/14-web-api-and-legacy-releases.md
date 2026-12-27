@@ -303,6 +303,7 @@ Give:
 Rules:
 - Every example must use calls that exist in the specifications I pasted.
 - If the new version can't do something the old one did, say so at the top.
+- If I haven't given the time a customer needs, write TIME NOT KNOWN.
 ```
 
 ### Checklist

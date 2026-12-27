@@ -27,5 +27,6 @@ The changes since last quarter, the upcoming dates, the questions and the milest
 
 ## Limits
 
+- If nobody gave an owner or a needed-by date, write ASK. Don't suggest one.
 - Use only the official texts. If a law is named and its text isn't available, write TEXT NEEDED.
 - Don't rely on news summaries or what you remember about a law.

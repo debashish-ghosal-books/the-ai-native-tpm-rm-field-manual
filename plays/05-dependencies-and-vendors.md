@@ -203,18 +203,20 @@ Rules:
 Build one release calendar for a feature that needs several products.
 
 For each product: release days, cutoff before each release, freezes, time zone and working hours, and the share of users on old versions after 30 days: [paste]
-What each product has to change, and which change needs another one live first: [paste]
+What each product has to change, the date its work will be finished, and which change needs another one live first: [paste]
 The date the business wants: [date]
 
 Give:
-1. a table by product: change, last day to finish, release date, and what it's waiting for;
+1. a table by product: change, the date its work will be finished, the cutoff for the release it can make, release date, and what it's waiting for;
 2. the first date every piece can be live, with the steps that lead to it;
 3. each mixed state customers could see before that date, such as new web with the old app, and what to test in it;
 4. hours when all sites are at work, and decisions that would wait overnight without a written handoff;
 5. working days left for a rollback and a soak before the next freeze.
 
 Rules:
-- Work out dates only from the calendars I pasted. If a release day or cutoff is missing, write MISSING and ask.
+- Work out dates only from the calendars I pasted. If a release day, a cutoff, or the date a product's work will be finished is missing, write MISSING and ask.
+- Count working days with code or a spreadsheet formula, and show it. If you can't run code here, list the days you counted.
+- A change that needs another one live first is released on a later day than that one.
 - Give every time with its time zone.
 - If the date the business wants can't be met, say which product's calendar rules it out.
 ```

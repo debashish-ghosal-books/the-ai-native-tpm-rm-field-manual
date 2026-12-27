@@ -187,6 +187,7 @@ Give:
 Rules:
 - Use only the pasted texts. If I name a law and haven't pasted it, write TEXT NEEDED.
 - Mark every date with its source and the day we read it.
+- If I haven't given an owner or a needed-by date, write ASK. Don't suggest one.
 ```
 
 ### Checklist

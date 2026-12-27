@@ -16,14 +16,14 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 Write the story for this table. The numbers are computed, so don't change them.
 
 Days per stage, before and now, with how many projects each: [paste]
-AI and build cost per delivered change: [paste]
+AI and build cost per merged change: [paste]
 Failure rate and recovery time, before and now, with counts: [paste]
 Options to remove a wait, with cost and expected effect: [paste]
 
 Give:
 1. the answer in three sentences an executive can repeat;
 2. stages that shrank, stages that grew, and the likely link between them;
-3. one recommendation, with what it costs and the date we'll know if it worked;
+3. one recommendation, with what it costs and how many weeks after the start we'll know if it worked;
 4. the two hardest questions they'll ask, with answers from the data;
 5. what the data can't show.
 

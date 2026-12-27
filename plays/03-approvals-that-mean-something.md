@@ -26,7 +26,7 @@ For each decision write one row:
 - whether a written threshold could decide it with no person, and what the threshold would be.
 
 Rules:
-- These always stay with a person: accepting a risk, changing a date another team owns, naming an owner, go or no-go, a promise to a customer, any sign-off.
+- These always stay with a person: accepting a risk, changing a date another team owns, naming an owner, go or no-go, a promise to a customer, a written sign-off. Approving a routine change that automatic checks can fully test isn't on this list, so give its threshold.
 - If nobody is named as decider in what I pasted, write NO DECIDER. Don't suggest a person.
 - Merge rows that are the same decision in different words, and show me which ones you merged.
 ```
