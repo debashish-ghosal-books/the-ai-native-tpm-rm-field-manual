@@ -69,7 +69,7 @@ Keep ten to twenty past inputs with outputs a person approved (a starting point)
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-Enforce the limits in your own service instead of relying on the provider's console. Test what happens at each limit, such as a shorter answer, a smaller model, a queue, or a clear message.
+Enforce the limits in your own service instead of relying on the provider's console. Test what happens at each limit, such as a shorter answer, a smaller model that passes the same checks, a queue, or a clear message.
 
 ## Part 6: AI Tool Seats and Duplicates (Play 7.2)
 
@@ -94,6 +94,8 @@ Tell the holder before reclaiming a seat. Don't rank people by their AI use, bec
 | | | | | | | | |
 
 ## Part 8: Debt Reserve
+
+The reserve is the share of each team's capacity set aside for cleanup, such as old flags and flaky tests.
 
 | Team | Debt measures tracked | Trend this quarter | Reserved share of capacity | Debt items on the critical path, with owner and date |
 |---|---|---|---|---|

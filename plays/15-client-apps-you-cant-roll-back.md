@@ -72,7 +72,7 @@ Rules:
 
 - [ ] Debug symbols uploaded, or the release fails
 - [ ] New version compared with the old one at the same stage
-- [ ] Thresholds trigger the halt through the store's API
+- [ ] Thresholds trigger the halt through the store's API, once the new version has enough sessions to compare
 - [ ] AI call failures watched as well as crashes
 - [ ] On Apple's store, a server switch ready, since a pause doesn't stop manual installs
 - [ ] Release owner paged with the group, not only the number

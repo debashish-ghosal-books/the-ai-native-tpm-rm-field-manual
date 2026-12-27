@@ -54,7 +54,7 @@ Pick one line after Day 90, for this program or the next one. Company-wide platf
 |---|---|---|
 | Requests sit before anyone decides | Intake tiers, business case, experiments with an end date | 4.7 to 4.9 |
 | Teams build features that conflict with each other | Weekly conflict check, decision records, interface registry | 4.4, 5.1 |
-| Dates slip without warning | Weekly forecast from finished items, leading signals, critical path | 6.2 to 6.4 |
+| Dates slip without warning | Weekly forecast from finished items, leading signals, critical path | 6.1 to 6.4 |
 | Finished code waits for review or for a machine | Limit on open agent changes, merge queue, retry cap, priority lanes | 8.3, 8.5, 8.6 |
 | Approvals take longer than the work | Standard changes approved in advance, compliance patterns, AI vendor intake | 5.11, 10.4, 11.12 |
 | Releases depend on one person's steps | Release steps as code, capture of know-how | 16.1 |

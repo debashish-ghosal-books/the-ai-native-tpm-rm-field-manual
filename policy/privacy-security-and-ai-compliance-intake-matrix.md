@@ -81,6 +81,7 @@ The pipeline checks this table before promoting to a region and blocks promotion
 | Prompts | | | | | | |
 | Responses | | | | | | |
 | Agent transcripts | | | | | | |
+| Record behind each answer (Play 10.2) | | | | | | |
 
 Agent transcripts often hold code and credentials, so classify them at least as high as the code they touch.
 

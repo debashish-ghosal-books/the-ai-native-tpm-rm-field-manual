@@ -56,6 +56,8 @@ Use this checklist for every mobile, desktop, TV, and console release. A build t
 
 ## Part 4: Staged Store Rollout (Play 15.2)
 
+The crash and AI error rates count only after [number] sessions on the new version (1,000 as a starting point).
+
 | Signal, compared with the last version at the same stage | Pause threshold | Halt threshold |
 |---|---|---|
 | Crash-free session rate | | |

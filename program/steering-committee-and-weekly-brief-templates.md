@@ -91,6 +91,8 @@ Both dates come from 10,000 simulated runs of a script you keep and run yourself
 
 ## Part 6: War Room
 
+Open one call and one chat channel for a launch day or a serious incident, and close them when the decider says so.
+
 - **Decider:** [name] · **Coordinator:** [name] · **Update interval:** [thirty minutes as a starting point]
 - **AI scribe:** keeps the timeline from the war room chat and drafts each update. Every timeline entry cites its source. The coordinator checks each draft against the chat before it goes out.
 

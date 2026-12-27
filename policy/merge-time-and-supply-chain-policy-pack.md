@@ -24,7 +24,7 @@ Start from the team's definition of done (EM Field Manual Play 3.11) and add the
 | The code host protects the paths for CI configuration, deployment files, and code owner files, and an agent change to them needs a named code owner's approval (Play 9.2) | Code host | None |
 | Agents may create branches, open and update their own pull requests, run tests, comment, and read the registry and context files (Play 3.2) | Code host and pipeline | None |
 | Agents may not approve, merge, change branch protection or pipeline secrets, or deploy to production (Play 3.2) | Code host and pipeline | None |
-| An agent change needs approval from a code owner who isn't the person who started the agent (Play 3.2) | Code host, with a required check on the Started-by trailer before merge, and the same check before deployment (Play 9.4) | None |
+| An agent change needs approval from a code owner who isn't the person who started the agent (Play 3.2) | The code host checks the Started-by trailer before merge. The pipeline checks the agent tool's own log before deployment (Play 9.4) | None |
 | A build moves toward release only when verification and evaluation results for its tier pass (Plays 8.4 and 13.2) | Pipeline | None |
 
 Test each rule by trying to pass a change that should fail it (EM Field Manual Play 5.9). Review the audit log each month for any merge or approval by an agent identity.
@@ -36,13 +36,13 @@ Test each rule by trying to pass a change that should fail it (EM Field Manual P
 | Every package install, in builds and on developer and agent machines, goes through the proxy registry (Play 9.1) | Network and package configuration | None |
 | The proxy blocks a new package if it's unknown or unapproved, has a license you don't accept, or came out within the last [days, seven as a starting point]. For npm 11.10 or later, `min-release-age=7` in `.npmrc` repeats the rule where agents run (Play 9.1) | Proxy registry, and the package manager's settings | Approved by [role] |
 | A person approves every new dependency, and a build fails when a dependency has no lockfile entry (Play 9.1) | Pipeline | None |
-| AI-written and agent changes go through a snippet-matching scan, and matches under restricted licenses go to legal or the open source office | Pipeline | Decision recorded with the change |
+| AI-written and agent changes go through a snippet-matching scan against public open source code. Matches under restricted licenses go to legal or the open source office | Pipeline | Decision recorded with the change |
 | Infrastructure code has no wildcard permissions and no public storage, and encryption is on by default (Play 9.2) | Pipeline policy check | Approved by the platform team |
 | Third-party CI actions point to an exact commit, through the code host's workflow lockfile or a full commit hash. Tokens get the least privilege the job needs, and no pattern runs untrusted code while secrets are available (Play 9.2) | Pipeline policy check | None |
 | The pull request includes the infrastructure plan, and a platform code owner approves every change to these paths (Play 9.2) | Pipeline and code host | None |
 | No long-lived secrets in pipelines. Jobs get credentials for one run through federation, and each agent task gets its own credential scoped to the task | CI and cloud identity | None |
 | Secret scanning runs on every change and on agent outputs, and a finding blocks the merge. Outside pipelines, rotate any long-lived secret an agent could ever read, such as one on a laptop | Pipeline | None |
-| No agent has all three: it reads text outsiders can write, it reaches private data, and it can write or send. Split the task where one does (Play 9.3) | Agent register and permissions | None |
+| An agent that reads text outsiders can write must not have both private data and a way to write or send. Split the task where one does (Play 9.3) | Agent register and permissions | Signed by security. The agent reads only what the signed-in user may see, and replies only to that user |
 | Every model file has a recorded source, license, checksum, and format, and the build verifies the checksum. Unapproved AI components block the build | Pipeline | None |
 | The pipeline signs every release artifact, and each artifact has two records. The build record lists the source commit, the build steps, and the AI configuration version. The source record shows who wrote, started, and approved each change, with agents named. Deployment blocks on a failed check, or when the starter and the approver are the same person (Play 9.4) | Pipeline, code host, and deployment | None |
 | The hotfix path keeps the package checks, policy checks, secret scanning, and signing. The pipeline logs every use, and a person reviews each one within a week (Play 9.5) | Pipeline | None |

@@ -445,6 +445,7 @@ Rules:
 - [ ] Partner's changes pass the same gates as our own
 - [ ] Contractors' access ends on the contract date
 - [ ] Second month missed in a row handled as a dependency at risk
+- [ ] Unapproved AI tool sent to security and privacy the day it's found
 - [ ] Model and version recorded in the contract register
 
 ## Play 5.11: Bring AI vendors and models in through one review path.

@@ -151,7 +151,7 @@ Rules:
 ### Checklist
 
 - [ ] Every agent that reads outside text is on the list
-- [ ] No agent has outside text, private data, and a way to send at once
+- [ ] No agent has outside text, private data, and a way to send at once, unless security signed the exception
 - [ ] Read step returns fixed fields, not free text, to the next step
 - [ ] Person approves anything that's sent or published
 - [ ] No long-lived secrets within the agent's reach
@@ -194,7 +194,7 @@ Rules:
 - [ ] Signature and build record created in the pipeline, stored with the artifact
 - [ ] Source commit in the record matches the release tag
 - [ ] Agent, starter, and approver on every agent change
-- [ ] Starter and approver are different people
+- [ ] Starter and approver are different people, with names taken from the agent tool's log and the code host's review record
 - [ ] AI configuration version included
 - [ ] Deployment stops when verification fails
 

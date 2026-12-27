@@ -13,8 +13,8 @@ Use this runbook for every web or API release (SaaS included) and for every AI c
 - [ ] A change that spans services has a release plan that gives the deploy order and the rollback order and lists which versions work together at each step. To add a field or a call, deploy the service that provides it first. To remove one, move every user off it first, and remove it last. For a new event, the consumers go out before anyone sends it. The new behavior turns on by flag only after every step is out (Play 14.5).
 - [ ] An agent-rewritten service has run on shadow traffic, with side effects switched off, and a person has explained every difference (Play 13.3).
 - [ ] Alerts exist for slow answers and for failed ones, and the switch to the fallback model works in both cases (Plays 11.4 and 12.3).
-- [ ] Web assets have content-hashed names. The server still serves the assets of the last three releases (a starting point), and it accepts requests from the page version before this one.
-- [ ] The drain wait covers the 99th percentile of AI session length, and each AI request has an ID so a retry can resume.
+- [ ] Web assets have content-hashed names, which change whenever the file does. The server still serves the assets of the last three releases (a starting point), and it accepts requests from the page version before this one.
+- [ ] The drain wait covers the 99th percentile of AI session length. (It's how long an old server stays up to finish open sessions.) Each AI request has an ID so a retry can resume.
 - [ ] Each region the rollout will reach has an approved entry in the region table (Play 14.4 and [Appendix D](../policy/privacy-security-and-ai-compliance-intake-matrix.md), Part 6).
 - [ ] Enterprise tenants have had their preview window, and each tenant's AI feature switch matches its contract (Play 14.7).
 
@@ -65,7 +65,7 @@ Synthetic AI journeys check what has to be true on every run. The answer has the
 5. Confirm the signals return to the baseline, and note what the rollback didn't undo, such as a completed migration step.
 6. Open the retrospective. Each finding becomes a check, a gate, or an evaluation case (Play 11.8).
 
-## Part 6: AI Incident Severity (Play 12.5)
+## Part 6: AI Incident Severity and Affected Customers (Plays 12.5 and 12.6)
 
 | AI failure | Harm and reach | Severity | Who gets paged | First action |
 |---|---|---|---|---|
@@ -75,6 +75,12 @@ Synthetic AI journeys check what has to be true on every run. The answer has the
 | An agent taking an action it shouldn't | | | | |
 
 The people allowed to turn an AI feature off without a meeting are [named people, per feature]. User reports of harmful answers from the product and from support go into the same intake as other incidents.
+
+List every customer the mistake reached from a query on the logs, and keep the incident open until the last column reaches zero.
+
+| Group | Customers | What they get | Decided by | Still open |
+|---|---|---|---|---|
+| | | | | |
 
 ## Part 7: During an Incident (Play 14.9)
 

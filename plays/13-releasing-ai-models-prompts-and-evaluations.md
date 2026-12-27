@@ -35,7 +35,7 @@ Rules:
 
 - [ ] Prompt, exact model, settings, and index in one file per feature
 - [ ] Nobody can edit a live prompt in a console
-- [ ] Version number in every answer's log line
+- [ ] Version number and the model that answered in every answer's log line
 - [ ] Index version recorded, so you know what the feature could read
 - [ ] Change goes through a pull request and the pipeline
 - [ ] Previous version restored once as a test

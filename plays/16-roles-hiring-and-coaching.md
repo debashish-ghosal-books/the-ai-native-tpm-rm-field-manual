@@ -111,7 +111,7 @@ Rules:
 
 **When:** once to publish, then at every review cycle
 
-**Who:** PMO lead
+**Who:** PMO lead, with HR
 
 **Use with:** [Ladder and interview exercises](../people/ladder-competency-matrix-and-interview-exercises.md)
 
