@@ -4,7 +4,7 @@ From *The AI-Native Technical Program Manager's Field Manual*, Appendix B.
 
 Use these templates for every dependency between teams and every interface that more than one team uses. Keep the contract as fields in the tracker and the interface entry in the registry. Then the status report, the conflict check, and the agents read one record. People supply the dates and the owners, and an AI session doesn't supply either one. See Chapters 5 and 14.
 
-## Dependency Contract (Plays 5.2 and 5.3)
+## Dependency Contract (Plays 5.2 to 5.5)
 
 | Field | Entry |
 |---|---|
@@ -21,7 +21,7 @@ Use these templates for every dependency between teams and every interface that 
 | *If used:* stub | [stub, its flag, and its removal task with owner and date] |
 | *Last confirmed by the provider* | [date] |
 
-Flag every link with under five working days of slack (a starting point) or unknown slack. [Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skill that builds the dependency table, computing slack only from dates that teams supplied.
+Flag every link with under five working days of slack (a starting point) or unknown slack. For a trade with a team that doesn't report to you, enter both halves of the trade as linked rows with their own owners and dates (Play 5.4). For a launch across products on different calendars, record each product's release cutoff, freeze window, and flag owner alongside its row (Play 5.5). [Appendix N](../ai-setups/sdlc-squad-setups-by-play.md) gives the sdlc-squad skill that builds the dependency table, computing slack only from dates that teams supplied.
 
 ## Escalation (Play 5.3)
 
@@ -29,7 +29,7 @@ An agent checks four triggers each morning and drafts the escalation when one tr
 
 | Trigger (starting points) | Who hears first | What you ask for |
 |---|---|---|
-| Slack under five working days, and the provider's work hasn't started | The provider's engineering manager | A start date, or the fallback |
+| Slack under five working days and the provider's work hasn't started, or slack under two working days in any state | The provider's engineering manager | A start date, or the fallback |
 | No confirmation of the date in 14 calendar days | The provider's named owner | A yes, or a new date |
 | The provider moves its date past the needed-by date | Both engineering managers | Which of the two dates moves |
 | The committed date passes without delivery | Their common leader | The fallback today, and who pays for the delay |
@@ -54,7 +54,7 @@ An agent can build the first consumer list from code search and the dependency g
 ## Breaking-Change Checklist (Plays 5.1 and 14.1 to 14.3)
 
 - [ ] The provider's pipeline compares every changed interface file with the registered version, using a tool built for the format, and fails on a break. For OpenAPI, `oasdiff breaking --fail-on ERR [registered file] [new file]`. For Protobuf, `buf breaking --against '.git#branch=main'`.
-- [ ] The check treats removed or renamed fields, changed types, new required inputs, changed error codes, and tighter limits as breaking (Play 14.1).
+- [ ] The check treats removed or renamed fields, changed types, new required inputs, changed error codes, and tighter limits as breaking (Play 14.1). A change of unit or meaning gets a new field name, because a schema check can't see a unit change in place (Play 5.1).
 - [ ] Every AI-generated field in a response has a published structure with types, allowed values, and maximum lengths, and a change in any of them is breaking. A response that fails validation returns the defined fallback (Play 14.2).
 - [ ] Each tool definition for customers' AI agents has a version number, and a removed tool or a renamed parameter is breaking. The evaluation set of agent tasks passes on the new definitions (Play 14.3).
 - [ ] An intended break goes out in steps. First add the new field or version, then move the consumers. Remove the old one after the registry and the call logs show that the consumers have all moved off it (Plays 5.1 and 14.5).

@@ -19,7 +19,7 @@ Find what a store reviewer would reject before they do. Quote the rule each time
 
 1. Compare today's rules with last quarter's copy, and list new or changed rules for the release checklist (Appendix J).
 2. Build a table: rule, quoted text, what the release does, and MEETS, DOESN'T MEET or ASK.
-3. Check that the consent screen, in-app reporting and privacy answers match the data each AI feature sends.
+3. Check that the consent screen, in-app reporting and privacy answers match the data each AI feature sends, and that declining consent leaves the rest of the app working with the non-AI path shown.
 4. List the screens a reviewer will need to see and how to reach them, and draft reviewer notes with a test account placeholder.
 5. List listing claims the feature doesn't support (Play 11.6).
 

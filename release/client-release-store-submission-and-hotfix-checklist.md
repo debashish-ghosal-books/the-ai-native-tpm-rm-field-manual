@@ -22,7 +22,7 @@ Use this checklist for every mobile, desktop, TV, and console release. A build t
 
 ## Part 2: Build Checks (Plays 15.1, 15.3, and 15.5 to 15.7)
 
-- [ ] Every new screen and AI feature has a server switch, tested off and on. The fallback works with the server unreachable (Play 15.1).
+- [ ] Every new screen and AI feature has a server switch, tested off and on. The fallback works with the server unreachable, and configuration-fetch fallbacks are counted (Plays 15.1 and 15.2).
 - [ ] Prompts, model choice, and AI settings come from the server with a version number. Each on-device model has a server switch that falls back to a server model or turns the feature off (Play 15.1).
 - [ ] The contract suite for each supported app version passed against the new server (Play 15.3).
 - [ ] Download size and startup time are within budget per platform, counting AI SDKs and on-device models. On-device models download on first use, with checksums verified.
@@ -44,7 +44,7 @@ Use this checklist for every mobile, desktop, TV, and console release. A build t
 - [ ] The pipeline uploads the build and metadata, and the listing text is in version control.
 - [ ] An agent drafted the "what's new" text from the merged changes, and a person approved it.
 - [ ] Every claim about an AI feature matches the evaluation results (Play 11.6).
-- [ ] For each AI feature, the data it sends and the provider it goes to match the consent screen and the in-app reporting, and the store privacy disclosures say the same.
+- [ ] For each AI feature, the data it sends and the provider it goes to match the consent screen and the in-app reporting, the store privacy disclosures say the same, and declining permission leaves the rest of the app working with the non-AI path shown.
 
 **Store AI rules,** re-read each quarter:
 
@@ -62,6 +62,7 @@ The crash and AI error rates count only after [number] sessions on the new versi
 |---|---|---|
 | Crash-free session rate | | |
 | New crash types | | |
+| Configuration-fetch fallback rate (Play 15.1) | | |
 | AI error rate | | |
 
 The pipeline pauses or halts the rollout through the store's API and pages the release owner. Google Play can halt a staged rollout. The App Store's phased release has only a pause, and it covers automatic updates only. Users can still install the build by hand. For a bad build there, use the server switch (Part 2) or a new build. An AI session groups new crash reports by cause, with the stack traces and the changes most likely behind each group, and an engineer confirms before the fix starts.
@@ -78,7 +79,7 @@ The pipeline pauses or halts the rollout through the store's API and pages the r
 ## Part 6: Emergency Hotfix (Plays 9.5, 15.1, 15.3, and 15.8)
 
 1. For an AI problem, turn the feature off with the server switch first (Play 15.1).
-2. If that isn't enough, take the hotfix path. It uses priority runners and runs the tests for the affected area, and it keeps every supply-chain check and signing step (Play 9.5).
+2. If that isn't enough, take the hotfix path. It uses priority runners and runs the tests for the affected area, and it keeps every supply-chain check and two-person signing step (Plays 9.4 and 9.5).
 3. An agent may draft the fix, and a person approves and merges it.
 4. Request the store's expedited review where it applies (Play 15.8).
 5. Roll out in stages with the halt rules from Part 4.

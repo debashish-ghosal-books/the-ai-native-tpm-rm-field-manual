@@ -16,7 +16,7 @@ Find unequal results and send them to the feature owner as defects. Don't say th
 
 ## Steps
 
-1. With code, compute each group's rate and divide it by the best group's. Mark groups under 80%. Where a group has few cases, say so, and double the sample before you call the gap a defect.
+1. With code, compute each group's rate and divide it by the best group's. Mark groups whose rate is under 80% of the best group's. Where a group has few cases, say so, and double the sample before calling a gap of five points or more a defect.
 2. Where you don't hold group data, build pairs: change only the wording, the name, or the language in each case, run both, and compare the answers.
 3. Group the failed cases by what they have in common, each pattern with a count and two quotes.
 4. For each pattern, name the likely cause (input handling, prompt, documents, or model) and the test that would tell.

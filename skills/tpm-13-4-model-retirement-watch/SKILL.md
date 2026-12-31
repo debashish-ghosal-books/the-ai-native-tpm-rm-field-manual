@@ -13,13 +13,14 @@ Make sure no feature learns of a model's retirement too late to move.
 - The dependency table's model rows, with retirement dates or promised notice periods (Play 5.7).
 - The provider's model and deprecation pages, or a pasted notice.
 - The features that use each model, with owner, evaluation scores, customer notice period, and holidays, freezes and release dates.
+- The working days each step of a move takes, and who decides on a freeze exception and on using the fallback.
 
 ## Steps
 
 1. List model names in configuration that aren't pinned to a dated or numbered version.
 2. Read each provider's page, compare it with the dependency table, and list new dates, changed dates and new successors, quoting the page and the day you read it.
 3. For a model with an end date, quote the last day it works and count the working days left, leaving out freezes.
-4. Plan each feature's move backward from that day: rollout, customer notice with results, shadow run, prompt changes, first evaluation on the successor.
+4. Plan each feature's move backward from that day: rollout, customer notice with results, fixing what the shadow run finds and rerunning the gate, shadow run, prompt changes, first evaluation on the successor.
 5. List spare days per feature, smallest first, and features the fallback could serve while the move finishes, with what they'd lose.
 
 ## Output
@@ -28,5 +29,6 @@ Unpinned names, provider changes, and for each retiring model the plan, the spar
 
 ## Limits
 
+- If a step's length, a notice period or the person who decides isn't given, write ASK. Don't suggest one.
 - If spare days are negative, say so in the first line.
 - Don't assume the successor works with today's prompt. Run the evaluation set on it.

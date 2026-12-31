@@ -12,7 +12,7 @@ Say whether the new version is worse, and where. An engineer confirms a cause be
 - Crash reports with symbolicated stack traces, device, system version and app version.
 - Sessions per version and stage.
 - The changes in the new version.
-- Your thresholds for crash-free sessions and AI error rates.
+- Your thresholds for crash-free sessions, configuration-fetch fallbacks, and AI error rates.
 
 ## Steps
 

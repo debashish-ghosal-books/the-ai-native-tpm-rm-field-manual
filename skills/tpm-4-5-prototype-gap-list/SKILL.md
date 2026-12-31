@@ -10,7 +10,7 @@ Read the prototype's code and say what it would take to make it real. Don't chan
 ## Inputs
 
 - The production checklist.
-- The prototype repository, with secrets removed.
+- The prototype repository, with secrets and personal data removed.
 - The demo script or recording, if there is one.
 
 ## Steps

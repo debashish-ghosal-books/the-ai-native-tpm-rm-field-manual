@@ -99,7 +99,7 @@ For 4, list ten requests a real customer of this feature might send that the spe
 
 Rules:
 - Don't propose numbers. Ask the question that would get the number, and say who would know.
-- If any entry is VAGUE or MISSING, end with: SPEC GATE: NOT PASSED.
+- The last line of your answer is SPEC GATE: PASSED or SPEC GATE: NOT PASSED. It's NOT PASSED if any entry is VAGUE or MISSING.
 
 Spec: [paste]
 ```
@@ -182,7 +182,7 @@ Rules:
 - Compare every pair that shares a field, endpoint, screen or customer group.
 - Mark each row CERTAIN or POSSIBLE.
 - Don't report two requirements that only use different words for the same thing.
-- End with the pairs you compared, as a count.
+- End with a list of the pairs you compared, then one count of that list.
 ```
 
 ### Checklist
@@ -209,7 +209,7 @@ Rules:
 Compare this prototype with our production checklist. Read the code. Don't change it.
 
 Production checklist: [paste]
-Prototype: [the repository, with secrets removed]
+Prototype: [the repository, with secrets and personal data removed]
 
 For each checklist item write:
 - MET, PARTLY, or MISSING;
@@ -228,7 +228,7 @@ Rules:
 
 ### Checklist
 
-- [ ] Secrets removed before an AI session opened the code
+- [ ] Secrets and personal data removed before an AI session opened the code
 - [ ] The question the prototype answers is written in one sentence
 - [ ] Each gap marked required for launch or deferrable
 - [ ] Required gaps sized by the engineering manager
@@ -391,7 +391,7 @@ Idea: [paste]
 
 - [ ] Pass mark and test cases agreed before the first result was seen
 - [ ] Cost limit set, with an alert before it's reached
-- [ ] Experiment kept off the committed roadmap and out of dependency contracts
+- [ ] Experiment kept off the committed roadmap, with a dependency contract only for work a customer trial needs from other teams
 - [ ] Decision made on the last day by the named person
 - [ ] At most one extension
 - [ ] Results attached to the intake request if it moved forward

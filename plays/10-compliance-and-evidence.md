@@ -74,7 +74,7 @@ Rules:
 ### Checklist
 
 - [ ] Pipeline writes the bundle at release time, with nothing typed by hand
-- [ ] Store is append-only, and the delivery teams can't edit it
+- [ ] Store is append-only for the retention period legal and your auditors set, and the delivery teams can't edit it
 - [ ] Author and approver differ on every change
 - [ ] Agent identities, prompt version, and model version included
 - [ ] Reports copied in, not only linked
@@ -102,7 +102,7 @@ Twenty failed cases from the lowest group, with personal data removed: [paste]
 
 Give:
 1. rate per group, and each rate divided by the best group's rate;
-2. groups under 80%, and groups with fewer than 100 cases, marked TOO FEW TO JUDGE;
+2. groups whose rate is under 80% of the best group's rate; groups five points or more below the best group's rate, marked DOUBLE THE SAMPLE; and groups with fewer than 100 cases, marked TOO FEW TO JUDGE;
 3. what the failed cases have in common, each pattern with a count and two quotes;
 4. for each pattern, whether the likely cause is the input handling, the prompt, the documents or the model, and the test that would tell;
 5. five cases to add to the evaluation set.
@@ -187,7 +187,7 @@ Give:
 Rules:
 - Use only the pasted texts. If I name a law and haven't pasted it, write TEXT NEEDED.
 - Mark every date with its source and the day we read it.
-- If I haven't given an owner or a needed-by date, write ASK. Don't suggest one.
+- If I haven't given an owner or a needed-by date, write ASK. An owner in the register is for that earlier feature, so don't carry the name over.
 ```
 
 ### Checklist

@@ -20,7 +20,7 @@ Use these templates for the weekly brief, the steering meeting, the handoff betw
 |---|---|---|---|
 | | | | |
 
-**Rating definitions.** Give these to the session before the data. Green is on track against the baseline and free of open risks. Yellow is a named risk with an open mitigation and a named mitigation owner. Red is a missed milestone or no credible path, and a risk without an open mitigation or a mitigation owner counts as red.
+**Rating definitions.** Give these to the session before the data. Green is no days late against the baseline and free of open risks. Yellow is a named risk with an open mitigation and a named mitigation owner. Red is a missed milestone or no credible path. A risk without an open mitigation or a mitigation owner counts as red, and so does a late item with no risk logged.
 
 **3. Every item in scope**
 
@@ -89,7 +89,7 @@ Both dates come from 10,000 simulated runs of a script you keep and run yourself
 |---|---|---|---|
 | | | | |
 
-## Part 6: War Room
+## Part 6: Launch and Incident War Room (Plays 11.7 and 12.5)
 
 Open one call and one chat channel for a launch day or a serious incident, and close them when the decider says so.
 

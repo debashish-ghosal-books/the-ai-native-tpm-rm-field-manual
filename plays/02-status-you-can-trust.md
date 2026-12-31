@@ -20,9 +20,9 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 You are rating program status from a tracker export. Today is [date].
 
 Definitions:
-- GREEN: on track against the baseline date and free of open risks.
+- GREEN: no days late against the baseline date and free of open risks.
 - YELLOW: a named risk, an open mitigation, and a named mitigation owner.
-- RED: a missed milestone, no credible path to the date, or a risk with no open mitigation or no mitigation owner.
+- RED: a missed milestone, no credible path to the date, a risk with no open mitigation or no mitigation owner, or a late item with no risk logged.
 - UNCONFIRMED: the item is on the list of failed tracker checks I paste below.
 
 Rules:
@@ -30,6 +30,7 @@ Rules:
 - For every rating, cite the ticket, pull request or pipeline run ID and its date. Use only evidence dated before [date].
 - If you find no evidence, write [CONFIRM: what evidence is missing] in place of a rating.
 - Copy dates from the export. Don't calculate or predict any.
+- In the asks, take names, dates and costs only from what I pasted. Where one is missing, write ASK.
 - Don't use the words minor, slight, broadly, or on track. Give the number of days or items.
 - Rate the program no greener than its worst item on the critical path.
 

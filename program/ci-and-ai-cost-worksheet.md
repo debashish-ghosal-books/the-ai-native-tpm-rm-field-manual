@@ -55,6 +55,8 @@ Each day, watch the queue wait time for release builds. Each week, review the ch
 
 ## Part 4: Model Routing for PMO Tasks (Play 7.1)
 
+Test whether a smaller, cheaper model passes your bar on routine PMO prompts before paying for a larger model on every run.
+
 | Task | Approved examples kept | Small model passes? | Large model passes? | Model chosen and version | Date tested |
 |---|---|---|---|---|---|
 | Status summary | | | | | |
@@ -93,7 +95,7 @@ Tell the holder before reclaiming a seat. Don't rank people by their AI use, bec
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
-## Part 8: Debt Reserve
+## Part 8: Debt Reserve (Optional)
 
 The reserve is the share of each team's capacity set aside for cleanup, such as old flags and flaky tests.
 

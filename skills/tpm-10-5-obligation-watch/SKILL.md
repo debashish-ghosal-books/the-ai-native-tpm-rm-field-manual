@@ -27,6 +27,6 @@ The changes since last quarter, the upcoming dates, the questions and the milest
 
 ## Limits
 
-- If nobody gave an owner or a needed-by date, write ASK. Don't suggest one.
+- If nobody gave an owner or a needed-by date, write ASK. An owner in the register is for that earlier feature, so don't carry the name over.
 - Use only the official texts. If a law is named and its text isn't available, write TEXT NEEDED.
 - Don't rely on news summaries or what you remember about a law.

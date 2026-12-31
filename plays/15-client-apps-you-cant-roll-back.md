@@ -31,7 +31,7 @@ Rules:
 
 - [ ] Every new screen and AI feature has a server switch
 - [ ] No prompt, model name, or provider key inside the app
-- [ ] Safe default shows something useful when the server can't be reached
+- [ ] Safe default shows something useful when the server can't be reached, and fallbacks are counted
 - [ ] Tested with the switch on, off, and the server down
 - [ ] On-device models have a switch too
 - [ ] Time from "turn it off" to "off on a phone" measured
@@ -73,7 +73,7 @@ Rules:
 - [ ] Debug symbols uploaded, or the release fails
 - [ ] New version compared with the old one at the same stage
 - [ ] Thresholds trigger the halt through the store's API, once the new version has enough sessions to compare
-- [ ] AI call failures watched as well as crashes
+- [ ] AI call failures and configuration-fetch fallbacks watched as well as crashes
 - [ ] On Apple's store, a server switch ready, since a pause doesn't stop manual installs
 - [ ] Release owner paged with the group, not only the number
 
@@ -180,7 +180,7 @@ Rules:
 ### Checklist
 
 - [ ] Store rules read from the official pages this quarter, with the date
-- [ ] Consent asked before personal data goes to another company's AI
+- [ ] Consent asked before personal data goes to another company's AI, and declining leaves the rest of the app working
 - [ ] In-app reporting built where the policy calls for it
 - [ ] Privacy answers match what the feature really sends
 - [ ] Person approved the listing text and release notes
@@ -319,7 +319,7 @@ Give:
 
 Rules:
 - Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
-- The date it arrives is the window, not our release date.
+- The date it arrives is the window, not our release date. If that window falls in the group's freeze, use the first window after the freeze.
 - Unknown facts go in a list of questions per group.
 ```
 

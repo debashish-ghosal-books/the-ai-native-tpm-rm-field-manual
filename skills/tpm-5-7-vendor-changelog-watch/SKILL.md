@@ -27,4 +27,4 @@ One draft ticket per notice for the owning team, with the search terms in each.
 ## Limits
 
 - Don't change code. The owning team confirms the impact and plans the work.
-- Model providers' notices go to Plays 5.7 and 13.4, not here.
+- A model provider's retirement notices go to the `tpm-13-4-model-retirement-watch` skill, not here.

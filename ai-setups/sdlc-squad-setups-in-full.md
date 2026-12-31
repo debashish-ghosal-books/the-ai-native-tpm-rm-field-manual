@@ -21,7 +21,7 @@ The kit's charter (`WHAT-THIS-IS.md`) sets the rules the skills follow. Each cla
 
 Each of the 30 skills has a recorded run. In the November 2026 field test on Claude Haiku, 25 of 30 skills passed on the first pass and all 30 after five rule fixes. The kit's own limits page says no real team has used version 0.1.3 on its own work yet. It also says the rules are instructions, which a model can still ignore. Review every artifact before you use it (`docs/REVIEWING-OUTPUT.md`).
 
-## Chapter 1
+## Chapter 2
 
 ### Play 2.1: Status rated from tracker exports
 
@@ -39,24 +39,7 @@ Each of the 30 skills has a recorded run. In the November 2026 field test on Cla
   - A risk with no open mitigation or no mitigation owner gets the red rating.
   - The program's rating can't be better than the rating of its worst item on the critical path.
 - **Check:** the skill's read-back pass checks its own format, dates, IDs, and owners, and its handoff block lists every open `[CONFIRM]` item. Neither proves a rating is true, so check every red and yellow row and a sample of green rows against the export.
-- **Not in the tested skill:** pull request and pipeline exports as extra evidence. That's this book's suggestion, and the skill's listed inputs are tracker data.
-
-### Play 16.1: Release steps drafted from scripts and history
-
-- **Redact first:** before the agent reads the scripts and the exported shell history, replace tokens, keys, and connection strings with `[REDACTED]` and internal hostnames with `[INTERNAL-URL]`, using the table in the kit's `docs/EXPORTS.md`, section "Redaction." The deploy skill has no redaction step of its own.
-- **Plan the gates:** `Use the sdlc-squad skill sde/deploy-plan-and-release`. It returns the ordered gates and a canary ladder with promote criteria and an approver for each step. It also lists rollback triggers for each guardrail metric, with automatic triggers preferred. The skill has no schema file, and its columns are in its output skeleton.
-- **Not in the kit:** a skill that writes pipeline code. Use the plan and the scanned history as the input for the pipeline draft, and review that code as in Play 9.2.
-
-### Play 3.1: Decision rights for agents
-
-- **Read:** `shared/raci.md`, a table of 30 decisions across eight roles. Its standing rule matches Play 3.1. The accountable role writes the artifact and recommends, and the person running the session ratifies every decision.
-- **Load for go/no-go:** `Use the sdlc-squad skill tpm/release-readiness-check`. It returns a launch checklist and a recommendation of GO, NO-GO, or GO-WITH-CONDITIONS for a person to ratify. A verbal sign-off stays marked `[CONFIRM: verbal → written]` until the person signs in writing.
-
-### Play 4.9: Experiments on live users
-
-- **Load:** `Use the sdlc-squad skill dat/design-experiment-and-readback`. Schema: `shared/output-schemas/experiment.md`.
-- **Returns:** a hypothesis with primary and guardrail metrics, and the randomization unit and split. It fixes the stop rules and computes the sample size from your own baseline and traffic, with the formula shown. Run it again with the results pasted in for the read-back.
-- **Not covered:** offline evaluation of a model or a prompt. Chapter 13 covers evaluation sets.
+- **Not in the tested skill:** pull request and pipeline exports as extra evidence. That's this book's suggestion, and the skill's listed inputs are tracker data. The rule that a late item with no risk logged is red comes from this book too, so paste it in with the export.
 
 ### Play 2.1: Shared schemas and IDs
 
@@ -64,6 +47,26 @@ Each of the 30 skills has a recorded run. In the November 2026 field test on Cla
 - **IDs:** `shared/system-conventions.md`, section "ID prefixes." One artifact type numbers each kind of ID, and every other artifact quotes it unchanged. The roadmap numbers milestones (`MS-n`) and dependencies (`DEP-n`).
 - **Format check:** each skill's read-back pass checks its output against the skill's rules, including the registered ID prefixes and an owner that's a named person, never a team. It can't judge whether a value is true.
 - **Unknowns list:** each skill's handoff block lists every `[CONFIRM]` item in the artifact word for word, blocking items first.
+
+### Play 2.2: Unknowns, format, and blocker ages
+
+- **Load:** `Use the sdlc-squad skill tpm/program-status-review` (see Play 2.1), with the export of every item in scope.
+- **Unknowns:** the skill's handoff block lists every `[CONFIRM]` item word for word, blocking items first, and the report's header counts the rows marked `[CONFIRM: evidence]`. Neither judges the content.
+- **Format:** the skill's read-back pass checks its tables, dates, IDs, and owners against its output skeleton.
+- **Blockers:** `Use the sdlc-squad skill sdm/standup-execution` (see Play 8.1), with the board and yesterday's blockers pasted. Its blocker log gives each blocker's age, owner, next step, and escalation.
+- **Not in the skills:** the row count against the export, which you do, as Play 2.2 says. The status skill is told to give every item in scope a row, and the count shows when the model didn't.
+
+### Play 2.6: Handoffs between sites
+
+- **Load:** `Use the sdlc-squad skill sre/write-runbook-and-handoff`, and ask for the handoff. It returns open incidents, alerts to watch, carried risk, and changes in flight, and marks any unknown command or link `[CONFIRM]`.
+- **Not in the tested skill:** a program handoff and agent tasks still running. The skill was written for on-call shifts. Using its handoff for a program, with agent tasks listed as changes in flight, is this book's suggestion.
+
+## Chapter 3
+
+### Play 3.1: Decision rights for agents
+
+- **Read:** `shared/raci.md`, a table of 30 decisions across eight roles. Its standing rule matches Play 3.1. The accountable role writes the artifact and recommends, and the person running the session ratifies every decision.
+- **Load for go/no-go:** `Use the sdlc-squad skill tpm/release-readiness-check`. It returns a launch checklist and a recommendation of GO, NO-GO, or GO-WITH-CONDITIONS for a person to ratify. A verbal sign-off stays marked `[CONFIRM: verbal → written]` until the person signs in writing.
 
 ## Chapter 4
 
@@ -73,6 +76,13 @@ Each of the 30 skills has a recorded run. In the November 2026 field test on Cla
 - **Returns:** one epic and stories ordered by risk and value, each naming the requirement (`REQ-n`) it serves, with Given/When/Then acceptance criteria and dependencies quoted from the roadmap's `DEP-n`. A line marks where the minimum viable product ends.
 - **Then load:** `Use the sdlc-squad skill sde/generate-test-ideas-and-cases`, with the stories pasted. Schema: `shared/output-schemas/test-plan-and-cases.md`. It returns test cases (`TC-n`) traced to the requirements and criteria, and coverage notes that say what isn't tested and why.
 - **Check:** a criterion that no test case traces to fails Play 4.2's test-outline check. The test skill lists in its coverage notes each requirement or criterion that no test case covers, with the reason. The slice skill's read-back requires every story to name the requirement it serves.
+
+### Play 4.2: AI requirements in the PRD
+
+- **Load:** `Use the sdlc-squad skill pmt/draft-prd`. Schema: `shared/output-schemas/confluence-prd-or-rfc.md`.
+- **Returns:** a PRD with testable requirements (`REQ-n`), edge cases (`EC-n`), and open questions. Each non-functional requirement, such as performance, privacy, cost, or compliance, carries its source or `[CONFIRM]`. The skill never sets milestone or release dates, and points to the roadmap's instead.
+- **Paste:** the response time, cost per request, evaluation thresholds, and refusals from Play 4.2 as needs in the input. The skill writes one requirement per need, and a need that describes only an exception becomes an edge case.
+- **Not in the tested skill:** an AI section. The skill doesn't ask for evaluation thresholds or refusals, so a PRD drafted without them won't flag them as missing. Play 4.2's spec check does.
 
 ### Play 4.3: Review of AI-written PRDs
 
@@ -87,16 +97,9 @@ Each of the 30 skills has a recorded run. In the November 2026 field test on Cla
 - **Returns:** themes with counts, verbatim quotes, and a label on each theme that says whether it's a signal or an anecdote.
 - **Check:** read the quotes behind every theme that will change scope, as Play 4.3 says.
 
-### Play 4.2: AI requirements in the PRD
-
-- **Load:** `Use the sdlc-squad skill pmt/draft-prd`. Schema: `shared/output-schemas/confluence-prd-or-rfc.md`.
-- **Returns:** a PRD with testable requirements (`REQ-n`), edge cases (`EC-n`), and open questions. Each non-functional requirement, such as performance, privacy, cost, or compliance, carries its source or `[CONFIRM]`. The skill never sets milestone or release dates, and points to the roadmap's instead.
-- **Paste:** the response time, cost per request, evaluation thresholds, and refusals from Play 4.2 as needs in the input. The skill writes one requirement per need, and a need that describes only an exception becomes an edge case.
-- **Not in the tested skill:** an AI section. The skill doesn't ask for evaluation thresholds or refusals, so a PRD drafted without them won't flag them as missing. Play 4.2's spec check does.
-
 ### Play 4.5: Prototype gap list
 
-- **Redact first:** before the agent reads the prototype's code, replace tokens, keys, connection strings, and internal hostnames, using the table in the kit's `docs/EXPORTS.md`, section "Redaction." The design skill's first step asks you to remove any credentials or internal hostnames it still finds, but by then the code has reached the AI provider.
+- **Redact first:** before the agent reads the prototype's code, remove customer or personal data and replace tokens, keys, connection strings, and internal hostnames, using the table in the kit's `docs/EXPORTS.md`, section "Redaction." The design skill's first step asks you to remove any credentials or internal hostnames it still finds, but by then the code has reached the AI provider.
 - **Load:** `Use the sdlc-squad skill sde/technical-design-and-breakdown`, with the prototype folder and the PRD as input. Schema: `shared/output-schemas/technical-design-doc.md`.
 - **Returns:** a design that cites affected modules by file path and symbol, or marks them `[CONFIRM]`. It lists contract changes, failure modes each with a way to detect it, an ordered rollback, and sub-tasks (`T-n`) traced to the requirements.
 - **Use as a gap list:** failure modes with no way to detect them, contracts with no owner, and every `[CONFIRM]` are the prototype's readiness gaps. That reading is this book's. The skill writes a design.
@@ -114,11 +117,11 @@ Each of the 30 skills has a recorded run. In the November 2026 field test on Cla
 - **Check:** the skill shows the arithmetic and the basis for every factor, and a factor the input doesn't carry stays `[CONFIRM]`. With no effort supplied, it ranks by reach, impact, and confidence alone and labels the ranking "final rank pending effort." Recompute a few scores from your own numbers.
 - **Not in the tested skill:** the intake tiers and the AI and data questions in Play 4.8. Answer them before the ranking.
 
-### Play 6.6: Risk log and threat model
+### Play 4.9: Experiments on live users
 
-- **Load:** `Use the sdlc-squad skill tpm/risk-raid-and-mitigations`. Schema: `shared/output-schemas/raid-log.md`. It rates each risk by likelihood and impact on fixed scales, with early-warning signals, mitigations, fallbacks, and named owners.
-- **Load:** `Use the sdlc-squad skill sec/threat-model-and-security-review`. Schema: `shared/output-schemas/threat-model.md`. It returns the trust boundaries, a STRIDE grid for each boundary, and threats (`TM-n`) mapped to the design's tasks or failure modes. Its sign-off line stays unsigned until a written sign-off is supplied.
-- **Not in the tested skills:** AI failure modes such as prompt injection, a model provider outage, or answers that drift. Paste them in from the pre-mortem as candidate risks and threats.
+- **Load:** `Use the sdlc-squad skill dat/design-experiment-and-readback`. Schema: `shared/output-schemas/experiment.md`.
+- **Returns:** a hypothesis with primary and guardrail metrics, and the randomization unit and split. It fixes the stop rules and computes the sample size from your own baseline and traffic, with the formula shown. Run it again with the results pasted in for the read-back.
+- **Not covered:** offline evaluation of a model or a prompt. Chapter 13 covers evaluation sets.
 
 ## Chapter 5
 
@@ -128,25 +131,33 @@ Each of the 30 skills has a recorded run. In the November 2026 field test on Cla
 - **Returns:** a milestones table with each owning team's own dates, and a dependency table (`DEP-n`) with owners, needed-by dates, and slack. It marks the critical path and flags links with zero or unknown slack. The roadmap numbers the `DEP-n` IDs, and every other artifact quotes them unchanged.
 - **Not in the tested skill:** the interface file, the check that runs against it, and the cost of a week's delay. Keep the file in the contract registry (Play 5.1) under the same `DEP-n`, and the cost in the contract.
 
-### Play 11.5: End-to-end cases for the dry run
-
-- **Load:** `Use the sdlc-squad skill sde/generate-test-ideas-and-cases` (see Play 8.4), with the acceptance criteria from every team's stories in the launch.
-- **Use:** the end-to-end and smoke layer gives the flows for the dry run to script. The coverage notes list what can't run end to end and why, which shows where the dry run needs a real integration instead of a stub. Using the failure-injection layer for the AI provider's rate limits and timeouts is this book's suggestion.
-- **Not in the tested skill:** running the tests. The skill plans the cases and doesn't run them or report results, so the agent run and the failure log in Play 11.5 are separate steps.
-
 ### Play 5.7: AI vendors in the dependency table
 
 - **Load:** `Use the sdlc-squad skill tpm/program-roadmap-and-deps` (see Play 5.2).
 - **Not in the tested skill:** external vendors. The skill was tested on dependencies between teams. Enter each AI vendor as a `DEP-n` with an internal owner, and add the model's retirement date as a program risk with its early-warning signal. That's this book's suggestion.
 
+## Chapter 6
+
+### Play 6.3: Completion and carry-over by sprint
+
+- **Load:** `Use the sdlc-squad skill sdm/sprint-retro`, with two sprints' done-ticket exports and the two sprint plans.
+- **Returns:** completion against commitment, carry-over, and the reopen rate, with each went-well, hurt, or change item citing ticket keys.
+- **Use:** it reads two sprints at a time, so run it over the sprints since the team's AI tools and practices last changed, once for each kind of work, as Play 6.3 says.
+- **Then load:** `Use the sdlc-squad skill tpm/program-roadmap-and-deps` (see Play 5.2), with each team's confirmed dates. It records the dates each team supplies and computes slack only from them, so a missing date leaves `[CONFIRM: slack]`.
+- **Not in the skills:** the forecast. No skill gives you a date. Play 6.3 simulates the remaining work from the items finished in recent weeks, and the team confirms the result.
+
+### Play 6.4: Leading signals as early warnings
+
+- **Load:** `Use the sdlc-squad skill tpm/risk-raid-and-mitigations` (see Play 6.6). Each risk gets early-warning signals, a mitigation, a fallback, and a named owner. Each assumption gets the person who verifies it, the method, and a date.
+- **Use:** enter the leading signals from Play 6.4 as the early-warning signals of the milestone's risks.
+
+### Play 6.6: Risk log and threat model
+
+- **Load:** `Use the sdlc-squad skill tpm/risk-raid-and-mitigations`. Schema: `shared/output-schemas/raid-log.md`. It rates each risk by likelihood and impact on fixed scales, with early-warning signals, mitigations, fallbacks, and named owners.
+- **Load:** `Use the sdlc-squad skill sec/threat-model-and-security-review`. Schema: `shared/output-schemas/threat-model.md`. It returns the trust boundaries, a STRIDE grid for each boundary, and threats (`TM-n`) mapped to the design's tasks or failure modes. Its sign-off line stays unsigned until a written sign-off is supplied.
+- **Not in the tested skills:** AI failure modes such as prompt injection, a model provider outage, or answers that drift. Paste them in from the pre-mortem as candidate risks and threats.
+
 ## Chapter 7
-
-### Play 8.5: Retry loops and flaky tests
-
-- **Load:** `Use the sdlc-squad skill sdm/operational-health-review`.
-- **Paste:** the review period, the bug and ticket exports, toil hours, and flaky-test runs with failure counts and blocked merges.
-- **Returns:** clusters of recurring bugs, toil, and flaky tests ranked by the capacity each one takes, and remediation tasks (`T-n`) with owners.
-- **Not in the tested skill:** agent reruns per merged change by author type. Add the rerun counts from your CI export as flaky-test evidence, which is this book's suggestion.
 
 ### Play 7.2: Duplicate AI tools
 
@@ -159,34 +170,6 @@ Each of the 30 skills has a recorded run. In the November 2026 field test on Cla
 - **Load:** `Use the sdlc-squad skill pmt/define-success-metrics`. It returns a north-star metric with its denominator, up to three supporting metrics, guardrails with thresholds, the events each metric needs, and a dated decision rule after launch. Baselines and targets come from you or stay `[CONFIRM]`.
 - **Load:** `Use the sdlc-squad skill dat/design-experiment-and-readback`, with the holdout results pasted. It reports the rate in each group, the difference, and the guardrails, and makes no claim of significance without the numbers to support it.
 - **Not in the tested skills:** cost per request as a guardrail. Add it to the guardrails yourself.
-
-## Chapter 2
-
-### Play 2.2: Unknowns, format, and blocker ages
-
-- **Load:** `Use the sdlc-squad skill tpm/program-status-review` (see Play 2.1), with the export of every item in scope.
-- **Unknowns:** the skill's handoff block lists every `[CONFIRM]` item word for word, blocking items first, and the report's header counts the rows marked `[CONFIRM: evidence]`. Neither judges the content.
-- **Format:** the skill's read-back pass checks its tables, dates, IDs, and owners against its output skeleton.
-- **Blockers:** `Use the sdlc-squad skill sdm/standup-execution` (see Play 8.1), with the board and yesterday's blockers pasted. Its blocker log gives each blocker's age, owner, next step, and escalation.
-- **Not in the skills:** the row count against the export, which you do, as Play 2.2 says. The status skill is told to give every item in scope a row, and the count shows when the model didn't.
-
-### Play 6.4: Leading signals as early warnings
-
-- **Load:** `Use the sdlc-squad skill tpm/risk-raid-and-mitigations` (see Play 6.6). Each risk gets early-warning signals, a mitigation, a fallback, and a named owner. Each assumption gets the person who verifies it, the method, and a date.
-- **Use:** enter the leading signals from Play 6.4 as the early-warning signals of the milestone's risks.
-
-### Play 2.6: Handoffs between sites
-
-- **Load:** `Use the sdlc-squad skill sre/write-runbook-and-handoff`, and ask for the handoff. It returns open incidents, alerts to watch, carried risk, and changes in flight, and marks any unknown command or link `[CONFIRM]`.
-- **Not in the tested skill:** a program handoff and agent tasks still running. The skill was written for on-call shifts. Using its handoff for a program, with agent tasks listed as changes in flight, is this book's suggestion.
-
-### Play 6.3: Completion and carry-over by sprint
-
-- **Load:** `Use the sdlc-squad skill sdm/sprint-retro`, with two sprints' done-ticket exports and the two sprint plans.
-- **Returns:** completion against commitment, carry-over, and the reopen rate, with each went-well, hurt, or change item citing ticket keys.
-- **Use:** it reads two sprints at a time, so run it over the sprints since the team's AI tools and practices last changed, once for each kind of work, as Play 6.3 says.
-- **Then load:** `Use the sdlc-squad skill tpm/program-roadmap-and-deps` (see Play 5.2), with each team's confirmed dates. It records the dates each team supplies and computes slack only from them, so a missing date leaves `[CONFIRM: slack]`.
-- **Not in the skills:** the forecast. No skill gives you a date. Play 6.3 simulates the remaining work from the items finished in recent weeks, and the team confirms the result.
 
 ## Chapter 8
 
@@ -209,6 +192,39 @@ Each of the 30 skills has a recorded run. In the November 2026 field test on Cla
 - **Returns:** test cases across the unit, integration, contract, end-to-end, and failure-injection layers, traced to requirements, acceptance criteria, and the design's failure modes. Coverage notes say what isn't tested and why.
 - **Use:** compare the agent's tests with these cases. A criterion with no case is a criterion nobody tested.
 
+### Play 8.5: Retry loops and flaky tests
+
+- **Load:** `Use the sdlc-squad skill sdm/operational-health-review`.
+- **Paste:** the review period, the bug and ticket exports, toil hours, and flaky-test runs with failure counts and blocked merges.
+- **Returns:** clusters of recurring bugs, toil, and flaky tests ranked by the capacity each one takes, and remediation tasks (`T-n`) with owners.
+- **Not in the tested skill:** agent reruns per merged change by author type. Add the rerun counts from your CI export as flaky-test evidence, which is this book's suggestion.
+
+## Chapter 9
+
+### Play 9.3: Where untrusted text enters
+
+- **Load:** `Use the sdlc-squad skill sec/threat-model-and-security-review` (see Play 6.6), with the agent's design: what it reads, what it can reach, and what it can write. Its trust boundaries show where outside text enters, and its STRIDE grid covers what an attacker could do from there.
+- **Not in the skills:** a check of the text itself for prompt injection. That's why Play 9.3 takes write access and secrets away from any agent that reads outside text.
+
+## Chapter 10
+
+### Play 10.1: Personal data in AI logs
+
+- **Load:** `Use the sdlc-squad skill sec/privacy-review` (see Play 10.4), and include the prompt logs, response logs, and agent transcripts in the change you describe.
+- **Returns:** a section on personal data in logs and telemetry, and a deletion and retention table with a row for every place each `PD-n` is stored or sent. A place the deletion path doesn't reach is listed as a gap.
+- **Not invented:** retention is the period you give, or `[CONFIRM: retention]`. The skill doesn't know a provider's retention terms, so check them yourself, as Play 10.1 says.
+
+### Play 10.4: Privacy review and threat model
+
+- **Load:** `Use the sdlc-squad skill sec/privacy-review`. Schema: `shared/output-schemas/privacy-review.md`. It returns an inventory of personal data (`PD-n`) with where it's kept, who can reach it, and how long it's retained. It leaves the lawful basis as `[CONFIRM: legal]`, finds personal data in logs, events, and caches, and gives the deletion path for each place the data goes. Its sign-off line stays unsigned until a written sign-off is supplied.
+- **Load:** `Use the sdlc-squad skill sec/threat-model-and-security-review` (see Play 6.6).
+- **Not in the tested skills:** the model provider as a place personal data goes, and AI threats such as prompt injection. List the provider as a destination for the data, and add the AI threats to the input. Neither skill claims legal compliance.
+
+### Play 10.5: Regulatory obligations
+
+- **Load:** `Use the sdlc-squad skill sec/privacy-review` (see Play 10.4). It leaves the lawful basis as `[CONFIRM: legal]` and never claims legal compliance.
+- **Not in the kit:** a skill that lists the obligations a regulation sets or their dates. Legal decides which obligations apply, as Play 10.5 says.
+
 ## Chapter 11
 
 ### Play 11.1: Go/no-go recommendation
@@ -222,6 +238,12 @@ Each of the 30 skills has a recorded run. In the November 2026 field test on Cla
 - **Load:** `Use the sdlc-squad skill sec/threat-model-and-security-review` (see Play 6.6), with the AI feature's design.
 - **Use:** the trust boundaries and the STRIDE grid show where untrusted input enters and what an attacker could reach, which is where the red team starts. Each threat (`TM-n`) maps to a task or failure mode in the design, or becomes a proposal for the design.
 - **Not in the tested skill:** AI-specific attacks, such as prompt injection, leaking the system prompt, or harmful output. The skill works through STRIDE and doesn't name them, so add them from the OWASP list as candidate threats, as Play 11.3 says. Residual risk is for a person to accept, and the sign-off line stays unsigned until someone signs in writing.
+
+### Play 11.5: End-to-end cases for the dry run
+
+- **Load:** `Use the sdlc-squad skill sde/generate-test-ideas-and-cases` (see Play 8.4), with the acceptance criteria from every team's stories in the launch.
+- **Use:** the end-to-end and smoke layer gives the flows for the dry run to script. The coverage notes list what can't run end to end and why, which shows where the dry run needs a real integration instead of a stub. Using the failure-injection layer for the AI provider's rate limits and timeouts is this book's suggestion.
+- **Not in the tested skill:** running the tests. The skill plans the cases and doesn't run them or report results, so the agent run and the failure log in Play 11.5 are separate steps.
 
 ### Play 11.8: Blameless postmortem
 
@@ -276,33 +298,15 @@ Each of the 30 skills has a recorded run. In the November 2026 field test on Cla
 - **Load:** `Use the sdlc-squad skill sde/deploy-plan-and-release` (see Play 12.1) for the ordered gates, the migrations, and the rollout ladder.
 - **Not in the tested skills:** one change split across several services. Write one plan per service and the order between them, which is this book's suggestion.
 
-## Chapter 10
-
-### Play 9.3: Where untrusted text enters
-
-- **Load:** `Use the sdlc-squad skill sec/threat-model-and-security-review` (see Play 6.6), with the agent's design: what it reads, what it can reach, and what it can write. Its trust boundaries show where outside text enters, and its STRIDE grid covers what an attacker could do from there.
-- **Not in the skills:** a check of the text itself for prompt injection. That's why Play 9.3 takes write access and secrets away from any agent that reads outside text.
-
-### Play 10.1: Personal data in AI logs
-
-- **Load:** `Use the sdlc-squad skill sec/privacy-review` (see Play 10.4), and include the prompt logs, response logs, and agent transcripts in the change you describe.
-- **Returns:** a section on personal data in logs and telemetry, and a deletion and retention table with a row for every place each `PD-n` is stored or sent. A place the deletion path doesn't reach is listed as a gap.
-- **Not invented:** retention is the period you give, or `[CONFIRM: retention]`. The skill doesn't know a provider's retention terms, so check them yourself, as Play 10.1 says.
-
-### Play 10.4: Privacy review and threat model
-
-- **Load:** `Use the sdlc-squad skill sec/privacy-review`. Schema: `shared/output-schemas/privacy-review.md`. It returns an inventory of personal data (`PD-n`) with where it's kept, who can reach it, and how long it's retained. It leaves the lawful basis as `[CONFIRM: legal]`, finds personal data in logs, events, and caches, and gives the deletion path for each place the data goes. Its sign-off line stays unsigned until a written sign-off is supplied.
-- **Load:** `Use the sdlc-squad skill sec/threat-model-and-security-review` (see Play 6.6).
-- **Not in the tested skills:** the model provider as a place personal data goes, and AI threats such as prompt injection. List the provider as a destination for the data, and add the AI threats to the input. Neither skill claims legal compliance.
-
-### Play 10.5: Regulatory obligations
-
-- **Load:** `Use the sdlc-squad skill sec/privacy-review` (see Play 10.4). It leaves the lawful basis as `[CONFIRM: legal]` and never claims legal compliance.
-- **Not in the kit:** a skill that lists the obligations a regulation sets or their dates. Legal decides which obligations apply, as Play 10.5 says.
-
 ## Chapter 16
 
 ### Play 16.1: Agent instructions from written know-how
 
 - **Example:** `roles/tpm.md` is a role file an AI session loads. It has sections for decision rights, failure modes and corrections, boundaries, and session behavior, which is the shape Play 16.1 asks of an agent instruction file.
 - **Template:** `roles/_TEMPLATE.md` has the empty sections for a role file of your own.
+
+### Play 16.1: Release steps drafted from scripts and history
+
+- **Redact first:** before the agent reads the scripts and the exported shell history, replace tokens, keys, and connection strings with `[REDACTED]` and internal hostnames with `[INTERNAL-URL]`, using the table in the kit's `docs/EXPORTS.md`, section "Redaction." The deploy skill has no redaction step of its own.
+- **Plan the gates:** `Use the sdlc-squad skill sde/deploy-plan-and-release`. It returns the ordered gates and a canary ladder with promote criteria and an approver for each step. It also lists rollback triggers for each guardrail metric, with automatic triggers preferred. The skill has no schema file, and its columns are in its output skeleton.
+- **Not in the kit:** a skill that writes pipeline code. Use the plan and the scanned history as the input for the pipeline draft, and review that code as in Play 9.2.

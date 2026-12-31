@@ -27,7 +27,7 @@ For each decision write one row:
 
 Rules:
 - These always stay with a person: accepting a risk, changing a date another team owns, naming an owner, go or no-go, a promise to a customer, a written sign-off. Approving a routine change that automatic checks can fully test isn't on this list, so give its threshold.
-- If nobody is named as decider in what I pasted, write NO DECIDER. Don't suggest a person.
+- If nobody is named as decider in what I pasted, write NO DECIDER, even where a threshold could decide it. Don't suggest a person or a role.
 - Merge rows that are the same decision in different words, and show me which ones you merged.
 ```
 
@@ -59,7 +59,7 @@ Rules:
 ```text
 Review this month's pipeline audit log for agent actions that only people may take.
 
-Agent identities: [paste]
+Agent identities, each with the date of its last action: [paste]
 Actions agents may take: create a branch, open and update their own pull request, run tests, comment, read the registry and context files.
 Everything else is not allowed.
 
@@ -67,7 +67,7 @@ List:
 1. Every action by an agent identity that isn't on the allowed list: time, identity, action, target, link.
 2. Every pull request approved by the person who started the agent that wrote it.
 3. Every merge with no approval from a code owner.
-4. Every agent identity with no action in 30 days.
+4. Every agent identity whose last action was more than 60 days ago (and warn separately at 30 days). One with no date goes in this list as DATE NOT GIVEN.
 
 Rules:
 - Quote the log line for each finding.
@@ -80,7 +80,7 @@ Audit log: [paste]
 
 - [ ] Each agent has its own service identity and short-lived credentials
 - [ ] The code host refuses an approval or merge by an agent identity, and you tested it
-- [ ] Approval must come from someone other than the person who started the agent, enforced by a required check before merge
+- [ ] Approval must come from someone other than the person who started the agent, enforced on every submitted review and in the merge queue against the agent tool's own log
 - [ ] Agents can't change branch protection, pipeline secrets, or production
 - [ ] Rules that merge without a person, such as version bumps, are approved in writing and dated
 - [ ] This month's log has been read, and findings sent to the agents' owners
@@ -92,13 +92,13 @@ Compare our agent register with what's running.
 
 Register (agent, owner, identity, permissions, instruction file, systems, monthly cost): [paste]
 Service accounts and API keys found in the code host, pipeline and tracker: [paste]
-Activity in the last 90 days: [paste]
+Activity in the last 60 days: [paste]
 Current staff list: [paste]
 
 List:
 1. Accounts or keys with agent activity that aren't in the register.
 2. Agents whose owner isn't on the staff list.
-3. Agents with no activity in 90 days.
+3. Agents with no activity in 60 days.
 4. Agents whose permissions go beyond what the register says.
 5. Agents whose cost rose by more than [25%] on last quarter.
 
@@ -138,6 +138,7 @@ Suggest five errors to plant. For each one give:
 
 Rules:
 - Use errors that happen in real drafts: a date that contradicts its source, a missing row, a score below its limit, a sign-off by someone who hasn't signed, a risk with no owner.
+- If the sample already fails one of the checks, say so first, and don't use that as a planted error.
 - No trick wording, and no error the approver couldn't find from the evidence they were given.
 - Don't suggest errors in audit, regulatory or safety records.
 ```

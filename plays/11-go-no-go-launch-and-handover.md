@@ -10,6 +10,8 @@ The prompts and checklists for this chapter of *The AI-Native Technical Program 
 
 **Use with:** [Go/no-go scorecard](../release/launch-readiness-and-go-no-go-scorecard.md) · [Rollout and rollback runbook](../release/staged-rollout-and-rollback-runbook.md) · [sdlc-squad setup](../ai-setups/sdlc-squad-setups-by-play.md)
 
+**Skill:** [`tpm-11-1-go-no-go`](../skills/tpm-11-1-go-no-go/SKILL.md)
+
 **Skill:** [`tpm-11-1-release-notes`](../skills/tpm-11-1-release-notes/SKILL.md)
 
 ### Prompt
@@ -188,7 +190,7 @@ Rules:
 - [ ] Peak worked out in tokens a minute, not only in users
 - [ ] Provider limit read on our own account page, with the date
 - [ ] Tested at twice the expected peak
-- [ ] Slow provider tested as well as provider down
+- [ ] Slow provider and provider-down failover tested at expected peak load
 - [ ] Customer's screen checked in every failure, not only the logs
 - [ ] Backup restored and timed
 - [ ] Every accepted result has a name next to it

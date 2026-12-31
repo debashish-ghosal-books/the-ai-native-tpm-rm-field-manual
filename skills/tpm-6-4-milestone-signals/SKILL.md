@@ -17,7 +17,7 @@ Tell the milestone owner a signal moved, with the items behind it. Don't predict
 ## Steps
 
 1. Find the signals that crossed their limits today.
-2. For each, draft an alert of at most six lines: the signal, the limit and today's value, when it started to move, the three items that add most to it with links, and the question: expected, watching or a risk?
+2. For each, draft an alert of at most six lines: the signal, the limit and today's value, when it started to move (the week and its value from the list), the three items that add most to it with links, and the question: expected, watching or a risk?
 3. Say if the same signal fired in the last five days.
 4. Count how often each signal fired with nothing behind it, from the owners' replies, and list any that reached five.
 

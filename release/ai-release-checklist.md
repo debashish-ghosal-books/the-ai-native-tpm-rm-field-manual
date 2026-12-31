@@ -95,6 +95,7 @@ Fill the dates in from the bottom up, starting from the provider's date.
 | Evaluation set run on the successor, within a week | | |
 | Prompts adjusted, and the set passes by category | | |
 | Shadow run on live requests (Play 13.3) | | |
+| Fix what the shadow run finds, and rerun the evaluation gate | | |
 | Customer notice sent, with the results from the shadow run (Play 11.14) | | |
 | Switch through the rollout stages ([Appendix H](staged-rollout-and-rollback-runbook.md)), finished at least two weeks early (a starting point) | | |
 | Provider's retirement date | | |

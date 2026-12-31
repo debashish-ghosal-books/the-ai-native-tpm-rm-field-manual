@@ -21,7 +21,7 @@ List the conflicts. Don't resolve them: the product managers and the TPM decide.
 
 ## Output
 
-A table of conflicts, then the count of pairs compared.
+A table of conflicts, then a list of the pairs compared and one count of that list.
 
 ## Limits
 

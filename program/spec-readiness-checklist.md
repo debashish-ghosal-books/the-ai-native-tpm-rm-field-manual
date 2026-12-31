@@ -46,8 +46,8 @@ Fill this in before an AI program gets people or budget, on one page.
 - [ ] **AI feature section.** Each AI feature has all five entries in the table below, and a missing entry fails the gate (Play 4.2).
 - [ ] **Conflicts.** This week's conflict check included the PRDs that touch the same services, data, or screens. A person decided each conflict it found and wrote the decision into both PRDs (Play 4.4).
 - [ ] **Prototype.** A prototype came in with the question it answers and a readiness gap list. An AI prototype also has evaluation results on data that looks like production, or a plan to get them (Play 4.5).
-- [ ] **Shared decisions and data.** Each shared technical choice has a decision record, and each shared dataset has a data contract. The files the teams' agents load as context link to both.
-- [ ] **Accessibility, localization, and platforms.** Accessibility requirements are observable checks, user-facing strings go through the translation system, each supported language has an evaluation set, and the spec includes the parity table.
+- [ ] **Shared decisions and data.** Each shared technical choice has a written decision, and each shared dataset has a named owner and format. The files the teams' agents load as context link to both.
+- [ ] **Accessibility, localization, and platforms.** Accessibility requirements are observable checks, user-facing strings go through the translation system, each supported language has an evaluation set, and the spec states which platforms get which features at launch.
 - [ ] **Top tier only.** The team has held the pre-mortem, and each remaining risk has an early-warning signal, a mitigation, a fallback, and a named owner. A feature that reads untrusted input has a threat model (Play 6.6).
 
 ## Data Check (Play 4.1)

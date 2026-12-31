@@ -90,7 +90,7 @@ One row per dependency: ID, deliverable, interface file and version, providing t
 
 Rules:
 - Fill the committed date only if someone on the providing team stated it. Quote them. Otherwise write UNCONFIRMED.
-- Never fill an owner, a cost, or a date from your own reasoning. Write ASK [team].
+- Never fill an owner, a cost, or a date from your own reasoning. Write ASK [team]. The person who wrote a message isn't the owner unless the notes say so.
 - A fallback is an action, such as "ship behind a flag with the old flow". "Monitor closely" isn't one.
 - List anything in the notes that sounds like a dependency and has no providing team.
 ```
@@ -121,10 +121,10 @@ Rules:
 ```text
 Check dependency contracts against four triggers. Today is [date].
 
-1. Slack under 5 working days, and the provider's work hasn't started.
-2. No confirmation of the date in 14 calendar days.
-3. The provider's date moved past the needed-by date.
-4. The committed date passed without delivery.
+1. Slack under 5 working days and the provider's work hasn't started, or slack under 2 working days in any state. Goes to the provider's engineering manager. Ask for a start date, or the fallback.
+2. No confirmation of the date in 14 calendar days. Goes to the provider's named owner. Ask for a yes, or a new date.
+3. The provider's date moved past the needed-by date. Goes to both engineering managers. Ask which of the two dates moves.
+4. The committed date passed without delivery. Goes to the leader both teams share. Ask for the fallback today, and who pays for the delay.
 
 Contracts, with slack already computed: [paste]
 
@@ -134,6 +134,8 @@ For each one that trips:
 - a message of at most six lines to the person the trigger names, with one question and a reply-by time.
 
 Rules:
+- When trigger 3 or 4 trips, skip the message for trigger 1.
+- If the contract doesn't name the person a trigger goes to, address the message to the role and write NAME NEEDED.
 - If the cost field is empty, write COST MISSING and draft a message to the product owner too.
 - State facts. No blame, and no words like urgent or critical.
 - Don't send anything.
@@ -397,7 +399,7 @@ Write for a leader with two minutes:
 4. The one decision that would change this, who makes it, and by when.
 
 Rules:
-- Every program you name must be in the chain. Every number must be copied from it.
+- Every program you name must be in the chain. Every number must be copied from it, apart from the days moved in line 1.
 - Don't add causes or reassurance.
 ```
 
@@ -522,7 +524,7 @@ Rules:
 - [ ] Sponsor ranked which features move first
 - [ ] Map has one owner and was refreshed this quarter
 
-## Play 5.13: Run a week with the agents switched off, and see which dates move.
+## Play 5.13: Plan a week with the agents switched off, and test half a day for real.
 
 **When:** twice a year, never in a release week or a freeze
 

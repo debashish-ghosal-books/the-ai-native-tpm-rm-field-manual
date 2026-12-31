@@ -179,7 +179,7 @@ Items behind it: [paste]
 
 Write at most six lines:
 - the signal, the limit, and today's value;
-- when it started to move;
+- when it started to move, as the week and its value from my list;
 - the three items that contribute most, with links;
 - the question: expected, watching, or a risk?
 

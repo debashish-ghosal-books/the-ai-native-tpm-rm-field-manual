@@ -10,14 +10,15 @@ Check that the records answer who made each change, under whose instruction, and
 ## Inputs
 
 - The build record, such as SLSA build provenance, and the signature verification result.
+- The agent tool's authenticated task log (commit or pull request, agent identity, starter).
 - The commits since the last release, with author, trailer lines and review approvals.
 - For AI features, the AI configuration version and its evaluation result (Play 13.1).
 - The release tag.
 
 ## Steps
 
-1. For each commit, give: written by a person or which agent, started by, approved by, and whether the approver is a different person.
-2. List commits with a missing or unclear field.
+1. For each commit, give: written by a person or which agent, started by (from the agent tool's log, never from a commit trailer alone), approved by (from the review approvals), and whether the approver is a different person.
+2. List commits with a missing or unclear field, or where a commit trailer disagrees with the agent tool's log.
 3. List commits where the starter and the approver are the same.
 4. Check that the build record's source commit matches the release tag, and that the signature and provenance verified.
 5. For AI features, check that the configuration version is in the record.

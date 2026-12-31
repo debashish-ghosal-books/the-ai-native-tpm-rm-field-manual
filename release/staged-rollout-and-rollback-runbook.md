@@ -13,7 +13,7 @@ Use this runbook for every web or API release (SaaS included) and for every AI c
 - [ ] A change that spans services has a release plan that gives the deploy order and the rollback order and lists which versions work together at each step. To add a field or a call, deploy the service that provides it first. To remove one, move every user off it first, and remove it last. For a new event, the consumers go out before anyone sends it. The new behavior turns on by flag only after every step is out (Play 14.5).
 - [ ] An agent-rewritten service has run on shadow traffic, with side effects switched off, and a person has explained every difference (Play 13.3).
 - [ ] Alerts exist for slow answers and for failed ones, and the switch to the fallback model works in both cases (Plays 11.4 and 12.3).
-- [ ] Web assets have content-hashed names, which change whenever the file does. The server still serves the assets of the last three releases (a starting point), and it accepts requests from the page version before this one.
+- [ ] Web assets use filenames that change whenever the file does. The server still serves the assets of the last three releases (a starting point) so open browser tabs don't break mid-deploy, and it accepts requests from the page version before this one.
 - [ ] The drain wait covers the 99th percentile of AI session length. (It's how long an old server stays up to finish open sessions.) Each AI request has an ID so a retry can resume.
 - [ ] Each region the rollout will reach has an approved entry in the region table (Play 14.4 and [Appendix D](../policy/privacy-security-and-ai-compliance-intake-matrix.md), Part 6).
 - [ ] Enterprise tenants have had their preview window, and each tenant's AI feature switch matches its contract (Play 14.7).
@@ -43,7 +43,7 @@ Compare each signal with the last release on the same stage (not with the stage 
 | Cost per request (Play 11.2) | | | |
 | Evaluation scores on a sample of live requests | | | |
 | Synthetic journeys, including AI journeys (Play 12.1) | All pass | Any failure stops the rollout | |
-| Interrupted streams per deploy | | | |
+| Interrupted AI streams per deploy | | | |
 | Provider error and latency rate, per region (Play 14.4) | | | |
 
 Synthetic AI journeys check what has to be true on every run. The answer has the required structure and cites a source where it should. It refuses what it must refuse and stays under the latency and cost limits.

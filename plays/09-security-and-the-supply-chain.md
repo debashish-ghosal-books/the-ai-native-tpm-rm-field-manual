@@ -40,7 +40,7 @@ Rules:
 - [ ] Older than the minimum age
 - [ ] License on the allowed list
 - [ ] A person approved the new dependency, by name
-- [ ] Lockfile entry in the same change
+- [ ] Lockfile entry in the same change, with lockfiles and package settings protected by code owners
 - [ ] Blocked requests reviewed weekly for names agents keep suggesting
 
 ## Play 9.2: Check AI-written pipeline and infrastructure code before it merges.
@@ -175,15 +175,17 @@ Rules:
 Check that this release's records answer an auditor's questions. Use only the records pasted here.
 
 Build record: [paste]
+Agent tool's task log (commit or pull request, agent identity, starter): [paste]
 Commits since the last release, with trailer lines and review approvals: [paste]
 AI configuration version and evaluation result, if any: [paste]
 
-For each commit give: written by a person or which agent, started by, approved by, and whether the approver is a different person.
+For each commit give: written by a person or which agent, started by (from the agent tool's log, never from a commit trailer alone), approved by (from the review approvals), and whether the approver is a different person.
 Then list:
 1. commits with a missing or unclear field;
 2. commits where the starter and the approver are the same;
-3. whether the build record's source commit matches the release tag;
-4. the questions these records can't answer.
+3. commits where the Started-by trailer disagrees with the agent tool's log;
+4. whether the build record's source commit matches the release tag;
+5. the questions these records can't answer.
 
 Rules:
 - Don't fill a gap from commit style or wording. Write MISSING.

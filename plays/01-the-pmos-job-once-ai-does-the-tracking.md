@@ -85,6 +85,7 @@ Output: a table with task, the four answers, the placement, and for AGENT DRAFTS
 - [ ] The list comes from a real week, not from the job description
 - [ ] Every task with a customer, a date, or a risk in it stays with a person or is checked by one
 - [ ] Each task that moves has a named checker and a way to undo a mistake
+- [ ] Output of tasks given fully to an agent sampled once a month
 - [ ] One task moved this week, and the rest wait until that one works
 - [ ] The time saved and the errors found are written down for the next review
 
@@ -101,7 +102,7 @@ You are helping a PMO lead draft a one-page charter.
 
 Facts I will give you:
 - Sponsor's goals, in their words: [paste]
-- Baseline waits from recent programs: [paste the table from Play 1.1]
+- Baseline waits and defect or interface-break counts from recent programs: [paste from Plays 1.1 and 5.1]
 - Requests the PMO received in the last quarter, with who asked: [paste]
 - AI tools the PMO uses, and the class of data each is approved for: [paste]
 

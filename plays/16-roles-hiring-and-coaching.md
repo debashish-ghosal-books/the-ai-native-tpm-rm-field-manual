@@ -165,9 +165,10 @@ A real PRD or release record from us, with names and numbers changed: [paste]
 Give:
 1. a version of about one page that reads naturally;
 2. four planted problems: one claim with no source, one missing failure case, one thing that can't be tested, one date that conflicts;
-3. where each is, and why someone might miss it;
-4. a score sheet: what a full, half and zero answer look like;
-5. two follow-up questions per problem that don't give it away.
+3. a half-page AI-written summary of the document with one wrong date planted in it, and where that date sits;
+4. where each planted problem is, and why someone might miss it;
+5. a score sheet: what a full, half and zero answer look like;
+6. two follow-up questions per problem that don't give it away.
 
 Then solve the exercise yourself as a candidate's assistant would, and list which problems you'd miss.
 
@@ -248,12 +249,13 @@ Give:
 1. pages per shift, and how many outside working hours, by month;
 2. alerts that led to no action, by name and count;
 3. pages tied to agent changes, and the hour those changes deployed;
-4. groups of alerts that always arrive together;
+4. groups of alerts that always arrive within five minutes of each other, comparing the times themselves and not rounded ones;
 5. the three changes that would remove the most night pages, with how many each would have removed;
 6. shifts with more than [number] night pages, without naming people.
 
 Rules:
 - Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
+- Group pages by the date a shift starts, with the time of day removed.
 - Use only the log. Don't estimate.
 - Deleting an alert needs the service owner's yes. Say who to ask.
 ```

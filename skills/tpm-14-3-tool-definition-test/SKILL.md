@@ -12,13 +12,13 @@ Find out whether agents still pick the right tool with the right inputs after th
 - The current tool definitions: name, description and input schema.
 - The proposed definitions.
 - Common things customers ask for.
-- Access to one or more common agent frameworks and a model to run them.
+- Access to at least two common agent frameworks and a model to run them.
 
 ## Steps
 
 1. Write 20 tasks the way customers talk, each with the right tool and inputs, or NO TOOL. Add five tasks where two tools look right, and tasks the tools should refuse.
 2. Run every task against both sets of definitions, three times each, and record the tool and inputs the agent chose.
-3. Count tasks where the choice got worse or better, and quote the description words that likely changed it.
+3. Count tasks where the choice got worse or better, check Play 13.2's paired comparison (`worse - better > 2 * sqrt(worse + better)`), and quote the description words that likely changed it.
 4. List changes that break a saved call: a removed tool, or a renamed or newly required input.
 5. List calls that change data where a retrying agent could act twice, and the idempotency key that would prevent it.
 

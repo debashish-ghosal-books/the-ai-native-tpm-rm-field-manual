@@ -80,7 +80,7 @@ Last, name the one command the reviewer should rerun, the one closest to this ch
 ### Checklist
 
 - [ ] Flag for every behavior change, tested on and off
-- [ ] Release note a customer or support agent could read
+- [ ] Release note a customer or support rep could read
 - [ ] Rollback note, including what a rollback won't undo
 - [ ] Contract check passed for interface changes
 - [ ] Person who started the agent named as author, with a different approver

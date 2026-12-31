@@ -69,7 +69,7 @@ A prompt and a checklist for each of the 125 plays in *The AI-Native Technical P
 | 5.10 | [Hold AI vendors, delivery partners, and contractors to written service levels](05-dependencies-and-vendors.md#play-510-hold-ai-vendors-delivery-partners-and-contractors-to-written-service-levels) | Each month with every vendor, and at every renewal |
 | 5.11 | [Bring AI vendors and models in through one review path](05-dependencies-and-vendors.md#play-511-bring-ai-vendors-and-models-in-through-one-review-path) | Every time a team asks for a new AI tool, model, or vendor |
 | 5.12 | [Find the one model that would take down five programs at once](05-dependencies-and-vendors.md#play-512-find-the-one-model-that-would-take-down-five-programs-at-once) | Each quarter, and the hour a provider's notice or outage arrives |
-| 5.13 | [Run a week with the agents switched off, and see which dates move](05-dependencies-and-vendors.md#play-513-run-a-week-with-the-agents-switched-off-and-see-which-dates-move) | Twice a year, never in a release week or a freeze |
+| 5.13 | [Plan a week with the agents switched off, and test half a day for real](05-dependencies-and-vendors.md#play-513-plan-a-week-with-the-agents-switched-off-and-test-half-a-day-for-real) | Twice a year, never in a release week or a freeze |
 
 ### [Chapter 6: Schedule, Risk, and Dates](06-schedule-risk-and-dates.md)
 

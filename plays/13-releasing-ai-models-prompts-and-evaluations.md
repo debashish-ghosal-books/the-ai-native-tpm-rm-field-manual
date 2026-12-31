@@ -29,6 +29,7 @@ Give:
 Rules:
 - Copy prompts exactly. Don't improve them.
 - A default the code relies on counts as a setting. List it.
+- In the single file, where two places disagree or nothing sets a value, write CHOOSE with the values found. Don't pick one.
 ```
 
 ### Checklist
@@ -62,13 +63,14 @@ Give:
 1. per category: cases, live passes, candidate passes, threshold, pass or fail;
 2. cases that got worse and cases that got better, by category;
 3. for each category, worse minus better, and 2 times the square root of (worse plus better), with the sum shown;
-4. BLOCK if any category is under its threshold, any must-refuse case failed, or worse minus better is over the limit. Otherwise PASS;
+4. BLOCK if any category with 50 cases or more is under its threshold, any must-refuse case failed, or worse minus better is over the limit. Otherwise PASS;
 5. what the worse cases have in common, with IDs;
 6. cases that changed result between runs of the same version.
 
 Rules:
 - Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas, leave the results blank, and start with NOT DECIDED: run the formulas first. One exception: if a must-refuse case failed at least two of its three runs, start with BLOCK and its ID, because that needs no sum.
 - Use the majority of three runs as the result.
+- In a category with fewer than 50 cases, don't block on the threshold. List every changed answer for two people to read.
 - Don't report an overall average.
 ```
 
@@ -176,10 +178,12 @@ Provider's notice, pasted in full: [paste]
 Features that use the model, with owner, evaluation scores and customer notice period: [paste]
 Successor and fallback scores we have: [paste]
 Holidays, freezes and release dates until the end date: [paste]
+Working days each step takes us, from the evaluation to the last day of the rollout: [paste]
+Who decides on a freeze exception, and on using the fallback: [paste]
 
 Give:
 1. the last day the model works, quoted from the notice, and the days left;
-2. a plan per feature, worked backward: rollout, customer notice with the results in it, shadow run, prompt changes, evaluation;
+2. a plan per feature, worked backward: rollout, customer notice with the results in it, fixing what the shadow run finds and rerunning the gate, shadow run, prompt changes, evaluation;
 3. spare days per feature, smallest first;
 4. features where the fallback could serve while we finish, and what they'd lose;
 5. the decision needed this week, and who makes it.
@@ -189,6 +193,7 @@ Rules:
 - Count working days. Leave out freezes, unless the owner has approved the move as an exception.
 - If the spare days are negative, say so in the first line.
 - Don't assume the successor works with today's prompt.
+- If I haven't given a step's length, a notice period or who decides, write ASK. Don't suggest one.
 ```
 
 ### Checklist

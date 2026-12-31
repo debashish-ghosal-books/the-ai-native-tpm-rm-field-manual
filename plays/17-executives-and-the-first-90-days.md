@@ -56,7 +56,7 @@ Rules:
 Build the case for a policy from our own history.
 
 Bypasses last quarter: what was skipped, who asked, what followed, days or money lost: [paste]
-The three rules we want: [paste]
+The four rules we want: [paste]
 Exceptions we'd expect people to need: [paste]
 
 Give:
@@ -75,7 +75,7 @@ Rules:
 
 ### Checklist
 
-- [ ] Policy fits on half a page and names the three rules
+- [ ] Policy fits on half a page and names the four rules
 - [ ] Costs come from real bypasses, with the harmless ones included
 - [ ] Exception path has one decider, a time to answer, and an end date
 - [ ] Gate's own turnaround published
@@ -106,6 +106,7 @@ Then list:
 
 Rules:
 - Group by what the AI does to a person. Don't group by technology.
+- Where the position is no, write NONE for the error and the harm.
 - Don't soften item 3.
 ```
 
@@ -178,7 +179,7 @@ What we can measure today, and where each number comes from: [paste]
 People available, with days per week: [paste]
 
 Give:
-1. a plan of at most 15 rows: days, what, owner, done when;
+1. a plan of at most 15 rows: calendar days, what, owner, days of work, done when;
 2. the five baselines, with the query or source for each, all before day 30;
 3. two weeks of warnings for each gate before it blocks;
 4. rows that clash with a release or a freeze, moved;
@@ -187,7 +188,7 @@ Give:
 
 Rules:
 - Work out every number with code or a spreadsheet formula, and show it. If you can't run code here, give me the formulas and leave the results blank.
-- Add up the days of work per person. If it's over what's available, cut rows.
+- Put work on working days only. Add up the days of work per person. If it's over what's available, cut rows.
 - No gate turns on before its baseline exists.
 ```
 
@@ -221,6 +222,7 @@ Give:
 Rules:
 - No list of AI tools or adoption numbers.
 - If a cause isn't confirmed, write "cause not known yet."
+- If a risk has no action or date in my notes, write NOT SET. Don't suggest one.
 - Plain words. A board member may not know any of our terms.
 ```
 

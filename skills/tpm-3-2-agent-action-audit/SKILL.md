@@ -10,7 +10,7 @@ Find the actions in the audit log that only people may take. Don't change any pe
 ## Inputs
 
 - A month of audit log from the code host and the pipeline.
-- The list of agent identities, and who can start each one.
+- The list of agent identities, who can start each one, and the date of its last action. A month of log can't show 60 days without activity.
 - The list of actions agents may take, by default to create a branch, open and update their own pull request, run tests, comment, and read the registry and context files. Everything else isn't allowed.
 - Any rule the release team approved in writing for automatic merges, such as dependency bumps that pass their required checks.
 
@@ -19,7 +19,7 @@ Find the actions in the audit log that only people may take. Don't change any pe
 1. List every action by an agent identity that isn't on the allowed list: time, identity, action, target, link. An automatic merge under an approved rule goes in its own list, with the rule.
 2. List every pull request approved by the person who started the agent that wrote it.
 3. List every merge with no approval from a code owner.
-4. List every agent identity with no action in 30 days, for the register review (Play 3.2).
+4. List every agent identity whose last action was more than 60 days ago for removal at the register review (Play 3.2), and flag 30 days idle as an early warning.
 
 ## Output
 

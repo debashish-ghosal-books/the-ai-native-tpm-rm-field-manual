@@ -60,7 +60,7 @@ Limits on the caller's side, such as column lengths: [paste]
 Give:
 1. a JSON schema: types, allowed values, longest length, required or optional;
 2. outputs in my sample that would fail it, with the reason;
-3. the fallback response when an output fails;
+3. the fallback response when an output fails, which must pass the schema too;
 4. evaluation cases that try to break the structure: very long input, another language, empty input, a request for a different format;
 5. which later changes to this schema would be breaking.
 
@@ -153,7 +153,7 @@ Rules:
 - [ ] Data classes approved for that location
 - [ ] Limit covers the region's expected peak
 - [ ] Fallback tested in the region, under the same data rules
-- [ ] Pipeline reads the table and stops on a gap
+- [ ] Pipeline reads the table and stops on a gap unless the AI feature's switch is off in that region
 
 ## Play 14.5: Split changes that span several services into steps that each deploy alone.
 
@@ -220,6 +220,7 @@ Then give:
 
 Rules:
 - If a decision depends on fresh data, such as a payment, don't serve it from a copy.
+- If I haven't named an owner for a manual step, write ASK. Don't suggest one.
 - Don't propose replacing the core system.
 ```
 

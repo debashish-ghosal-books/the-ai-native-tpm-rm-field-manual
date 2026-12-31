@@ -9,7 +9,7 @@ This is the plan for one program, in the order of Play 17.5. It has fifteen rows
 | # | Item | Done when | Plays | Owner | Date |
 |---|---|---|---|---|---|
 | 1 | Pick the program, with a willing sponsor, a launch four to nine months away, and an AI feature | Sponsor has said yes in writing | 17.5 | | |
-| 2 | Write the policy, three rules on half a page, and have the sponsor send it | Every team lead has it, with the date the gates turn on | 17.2 | | |
+| 2 | Write the policy, four rules on half a page, and have the sponsor announce it | Every team lead has it, with the Day 31 date the gates turn on | 17.2 | | |
 | 3 | List what each group loses, and plan the conversations | You've asked each group, and answered the question about jobs | 17.4 | | |
 | 4 | Give every agent its own identity, owner, and permission list ([Appendix F](../policy/merge-time-and-supply-chain-policy-pack.md), Part 4) | No agent uses a person's account | 3.2 | | |
 | 5 | Take the five baselines below | Each baseline has a value, with its source and count | 1.1, 2.3, 4.2, 5.1, 7.1 | | |
